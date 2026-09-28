@@ -5,6 +5,19 @@ fichero. BASE tiene un ciclo SemVer independiente de CORE.
 
 ## [Unreleased]
 
+## [1.4.8] - 2026-09-28
+
+### Cambiado
+
+- La configuración propia de `navMegamenu01` vive en un sniper compartido por
+  navegador y footer, de modo que cada proyecto puede personalizar enlaces,
+  bloques sociales y contacto sin bloquear las mejoras del recurso en CORE.
+- El ejemplo inicial conserva Blog y Commerce según la navegación pública
+  habilitada, incorpora un único enlace ancla al contenido principal y mantiene
+  desactivadas las sedes hasta que cada proyecto aporte sus datos.
+- Los catálogos y sus semillas incluyen en español y euskera el nuevo enlace
+  de salto al contenido.
+
 ## [1.4.7] - 2026-09-24
 
 ### Corregido

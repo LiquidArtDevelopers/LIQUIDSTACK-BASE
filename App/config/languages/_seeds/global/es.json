@@ -47,6 +47,13 @@
     "navMegamenu01_00_contactText": {
         "text": "Contacto"
     },
+    "navMegamenu01_00_contentAnchor": {
+        "title": "Ir al contenido principal",
+        "href": "#smooth-content"
+    },
+    "navMegamenu01_00_contentAnchorText": {
+        "text": "Contenido principal"
+    },
     "navMegamenu01_00_login": {
         "title": "Acceso privado",
         "href": "login"

@@ -422,8 +422,8 @@ final class StarterContractTest extends TestCase
         $footer = (string) file_get_contents(
             $root . '/App/includes/_footer.php'
         );
-        $controller = (string) file_get_contents(
-            $root . '/App/controllers/navMegamenu01.php'
+        $megamenu = (string) file_get_contents(
+            $root . '/App/includes/_navMegamenu01.php'
         );
 
         $expected = [
@@ -437,6 +437,7 @@ final class StarterContractTest extends TestCase
                     'blog' => 'blog',
                     'commerce' => 'comercio',
                     'contactLink' => 'contacto',
+                    'contentAnchor' => '#smooth-content',
                 ],
             ],
             'eu' => [
@@ -449,6 +450,7 @@ final class StarterContractTest extends TestCase
                     'blog' => 'blog',
                     'commerce' => 'merkataritza',
                     'contactLink' => 'kontaktua',
+                    'contentAnchor' => '#smooth-content',
                 ],
             ],
         ];
@@ -510,27 +512,38 @@ final class StarterContractTest extends TestCase
 
         foreach ([$navigation, $footer] as $publicInclude) {
             self::assertStringContainsString(
-                "'show_private_access' => false",
+                "require __DIR__ . '/_navMegamenu01.php'",
                 $publicInclude
             );
-            self::assertStringContainsString(
-                "../config/public-navigation.php",
-                $publicInclude
-            );
-            self::assertStringContainsString(
-                '$liquidstackPublicNavigation(',
+            self::assertStringNotContainsString(
+                'public_link_keys',
                 $publicInclude
             );
         }
 
         self::assertStringContainsString(
-            "\$publicLinkKey['href']",
-            $controller
+            "../config/public-navigation.php",
+            $megamenu
         );
-
-        self::assertLessThan(
-            strpos($controller, 'contactLink'),
-            strpos($controller, '$publicLinkKeys')
+        self::assertStringContainsString(
+            '$liquidstackPublicNavigation(',
+            $megamenu
+        );
+        self::assertStringContainsString(
+            '...$liquidstackPublicItems',
+            $megamenu
+        );
+        self::assertSame(
+            1,
+            substr_count($megamenu, "'href' => '#smooth-content'")
+        );
+        self::assertStringContainsString(
+            "'link_key' => 'contentAnchor'",
+            $megamenu
+        );
+        self::assertStringContainsString(
+            "'text_key' => 'contentAnchorText'",
+            $megamenu
         );
     }
 
@@ -747,18 +760,21 @@ final class StarterContractTest extends TestCase
         $footer = (string) file_get_contents(
             $root . '/App/includes/_footer.php'
         );
-        $controller = (string) file_get_contents(
-            $root . '/App/controllers/navMegamenu01.php'
+        $megamenu = (string) file_get_contents(
+            $root . '/App/includes/_navMegamenu01.php'
         );
 
-        self::assertStringContainsString("'offices' => []", $navigation);
-        self::assertStringContainsString("'offices' => []", $footer);
         self::assertStringContainsString(
-            "is_array(\$params['offices'] ?? null)",
-            $controller
+            "require __DIR__ . '/_navMegamenu01.php'",
+            $navigation
         );
-        self::assertStringNotContainsString('maps.app.goo.gl', $controller);
-        self::assertStringNotContainsString("'label' =>", $controller);
+        self::assertStringContainsString(
+            "require __DIR__ . '/_navMegamenu01.php'",
+            $footer
+        );
+        self::assertStringContainsString("'offices' => []", $megamenu);
+        self::assertStringNotContainsString('maps.app.goo.gl', $megamenu);
+        self::assertStringNotContainsString("'label' =>", $megamenu);
     }
 
     public function testBlogIndexIsACompleteProjectOwnedStarterShell(): void

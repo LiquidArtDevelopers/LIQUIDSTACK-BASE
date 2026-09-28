@@ -49,6 +49,13 @@
     "navMegamenu01_00_contactText": {
         "text": "Contacto"
     },
+    "navMegamenu01_00_contentAnchor": {
+        "title": "Ir al contenido principal",
+        "href": "#smooth-content"
+    },
+    "navMegamenu01_00_contentAnchorText": {
+        "text": "Contenido principal"
+    },
     "navMegamenu01_00_logo_business": {
         "src": "assets/img/logos/logo-black.svg",
         "alt": "Liquid Stack",

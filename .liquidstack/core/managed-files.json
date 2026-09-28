@@ -790,7 +790,7 @@
         "App/controllers/navMegamenu01.php": {
             "source": "stubs/App/controllers/navMegamenu01.php",
             "fingerprints": [
-                "sha256:27a124d8c32a354a3d670ab58dc557a1f1b4ab3526d03ebdbf91eed0129b5d95"
+                "sha256:a81427de45dfec092a214525b8bb33aa02f516663bf7fa62e9ca219e08185be3"
             ],
             "group": "resource:navMegamenu01"
         },
@@ -1646,7 +1646,7 @@
         "App/templates/_navMegamenu01.html": {
             "source": "stubs/App/templates/_navMegamenu01.html",
             "fingerprints": [
-                "sha256:c5d76fb3be648a31a38b44b5c92ef51a3876ffdfb481d7800677205a9b81e769"
+                "sha256:72c0d3959cb3ea1f070eae3d5431516ae62c581a993466ab823276958ecf263e"
             ],
             "group": "resource:navMegamenu01"
         },
@@ -1837,7 +1837,7 @@
         "App/tools/update-languages.php": {
             "source": "stubs/App/tools/update-languages.php",
             "fingerprints": [
-                "sha256:08e1aa92842796987a2dcbb2053501d066394f41434f5c708756e87eda0eac86"
+                "sha256:28693d81d5bacb266cbc349de327adbe9a785c6c536d04a5f49ad22257e5eb74"
             ],
             "group": null
         },
@@ -3013,8 +3013,7 @@
         "src/js/resources/_navMegamenu01.js": {
             "source": "resources/js/_navMegamenu01.js",
             "fingerprints": [
-                "sha256:5b143394d4f6dc2897edeb0b14091a5073dc0ee39bdcf548d2909888648ea2e1",
-                "sha256:7938e075cdfb759f66042d0dd1e9ac4f4c8de5815993186be74766963461d993"
+                "sha256:65470d44a04d6ccfa52f6ee56d4ee636bc90e11fa86c1394577269e279edd165"
             ],
             "group": "resource:navMegamenu01"
         },
@@ -3990,7 +3989,7 @@
         "src/scss/resources/_navMegamenu01.scss": {
             "source": "resources/scss/_navMegamenu01.scss",
             "fingerprints": [
-                "sha256:2cce1b55c9cf9c8cb635e31044d1bce3aec6ef39567b7dc93ee76dea9d153a30"
+                "sha256:6762e5d70d9ca5574e39814ff67386fbf2506b3cda678b3fa4b0c5744ed55be3"
             ],
             "group": "resource:navMegamenu01"
         },

@@ -47,6 +47,13 @@
     "navMegamenu01_00_contactText": {
         "text": "Kontaktua"
     },
+    "navMegamenu01_00_contentAnchor": {
+        "title": "Eduki nagusira joan",
+        "href": "#smooth-content"
+    },
+    "navMegamenu01_00_contentAnchorText": {
+        "text": "Eduki nagusia"
+    },
     "navMegamenu01_00_login": {
         "title": "Sarbide pribatua",
         "href": "login"
