@@ -5,6 +5,13 @@ fichero. BASE tiene un ciclo SemVer independiente de CORE.
 
 ## [Unreleased]
 
+## [1.4.9] - 2026-09-28
+
+### Corregido
+
+- BASE fija CORE `v1.35.10` en su lock y recibe el SCSS normalizado del
+  megamenú, sin alterar el sniper propio publicado en `v1.4.8`.
+
 ## [1.4.8] - 2026-09-28
 
 ### Cambiado

@@ -3989,7 +3989,7 @@
         "src/scss/resources/_navMegamenu01.scss": {
             "source": "resources/scss/_navMegamenu01.scss",
             "fingerprints": [
-                "sha256:6762e5d70d9ca5574e39814ff67386fbf2506b3cda678b3fa4b0c5744ed55be3"
+                "sha256:3469d4a17916a1bd465539577c7190912cd2f496614f56f064593e6d26ec0aef"
             ],
             "group": "resource:navMegamenu01"
         },
