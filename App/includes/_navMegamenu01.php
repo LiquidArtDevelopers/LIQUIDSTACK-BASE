@@ -91,6 +91,35 @@ $liquidstackLegalItems = [
 ];
 
 echo controller('navMegamenu01', 0, [
+    'catalog_dynamic_complete' => true,
+    'catalog_contract' => [
+        'items' => [
+            [
+                'link_key' => 'blog',
+                'text_key' => 'blogText',
+            ],
+            [
+                'link_key' => 'commerce',
+                'text_key' => 'commerceText',
+                'href' => '__runtime__',
+            ],
+            [
+                'link_key' => 'col02link_01',
+                'text_key' => 'col02span2_01',
+                'href' => '__runtime__',
+            ],
+            [
+                'link_key' => 'col02link_02',
+                'text_key' => 'col02span2_02',
+                'href' => '__runtime__',
+            ],
+            [
+                'link_key' => 'col02link_03',
+                'text_key' => 'col02span2_03',
+                'href' => '__runtime__',
+            ],
+        ],
+    ],
     'col1' => [
         'intro_key' => 'content_of_this_website',
         'items' => [

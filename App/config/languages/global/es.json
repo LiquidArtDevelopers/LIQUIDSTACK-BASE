@@ -8,50 +8,47 @@
         "title": ">"
     },
     "navMegamenu01_00_home": {
-        "title": "Inicio",
-        "href": ""
+        "title": "Inicio"
     },
     "navMegamenu01_00_homeText": {
         "text": "Inicio"
     },
     "navMegamenu01_00_services": {
-        "title": "Servicios",
-        "href": "servicios"
+        "href": "servicios",
+        "title": "Servicios"
     },
     "navMegamenu01_00_servicesText": {
         "text": "Servicios"
     },
     "navMegamenu01_00_servicesItem0": {
-        "title": "Servicio",
-        "href": "servicios/servicio"
+        "href": "servicios/servicio",
+        "title": "Servicio"
     },
     "navMegamenu01_00_servicesItem0Text": {
         "text": "Servicio"
     },
     "navMegamenu01_00_blog": {
-        "title": "Blog",
-        "href": "blog"
+        "href": "blog",
+        "title": "Blog"
     },
     "navMegamenu01_00_blogText": {
         "text": "Blog"
     },
     "navMegamenu01_00_commerce": {
-        "title": "Tienda",
-        "href": "comercio"
+        "title": "Tienda"
     },
     "navMegamenu01_00_commerceText": {
         "text": "Tienda"
     },
     "navMegamenu01_00_contactLink": {
-        "title": "Contacto",
-        "href": "contacto"
+        "href": "contacto",
+        "title": "Contacto"
     },
     "navMegamenu01_00_contactText": {
         "text": "Contacto"
     },
     "navMegamenu01_00_contentAnchor": {
-        "title": "Ir al contenido principal",
-        "href": "#smooth-content"
+        "title": "Ir al contenido principal"
     },
     "navMegamenu01_00_contentAnchorText": {
         "text": "Contenido principal"
@@ -72,27 +69,6 @@
         "src": "assets/img/system/mail.svg",
         "alt": "Correo electrónico",
         "title": "Correo electrónico"
-    },
-    "navMegamenu01_00_tel_link": {
-        "title": "Teléfono de contacto"
-    },
-    "navMegamenu01_00_tel_img": {
-        "src": "assets/img/system/tel.svg",
-        "alt": "Teléfono",
-        "title": "Teléfono"
-    },
-    "navMegamenu01_00_mp_img": {
-        "src": "assets/img/system/mp.svg",
-        "alt": "Móvil",
-        "title": "Móvil"
-    },
-    "navMegamenu01_00_ubicacion_link": {
-        "title": "Ubicación"
-    },
-    "navMegamenu01_00_ubicacion_img": {
-        "src": "assets/img/system/wp.svg",
-        "alt": "Ubicación",
-        "title": "Ubicación"
     },
     "navMegamenu01_00_content_of_this_website": {
         "text": "Contenido de esta web"
@@ -144,98 +120,11 @@
     "navMegamenu01_00_col02span2_03": {
         "text": "Aviso legal"
     },
-    "navMegamenu01_00_linkGroup0": {
-        "href": "",
-        "title": "link"
-    },
-    "navMegamenu01_00_linkGroup0Item0": {
-        "href": ""
-    },
-    "navMegamenu01_00_linkGroup0Item1": {
-        "href": ""
-    },
-    "navMegamenu01_00_linkGroup0Item2": {
-        "href": ""
-    },
-    "navMegamenu01_00_linkGroup0Item3": {
-        "href": ""
-    },
-    "navMegamenu01_00_linkGroup0Item4": {
-        "href": ""
-    },
-    "navMegamenu01_00_linkGroup0Item5": {
-        "href": ""
-    },
-    "navMegamenu01_00_linkGroup0Item6": {
-        "href": ""
-    },
-    "navMegamenu01_00_linkGroup0Item7": {
-        "href": ""
-    },
-    "navMegamenu01_00_linkGroup0Item8": {
-        "href": ""
-    },
-    "navMegamenu01_00_linkGroup1": {
-        "href": "",
-        "title": "link"
-    },
-    "navMegamenu01_00_linkGroup1Item0": {
-        "href": ""
-    },
-    "navMegamenu01_00_linkGroup1Item1": {
-        "href": ""
-    },
-    "navMegamenu01_00_linkGroup1Item2": {
-        "href": ""
-    },
-    "navMegamenu01_00_linkGroup2": {
-        "href": "",
-        "title": "link"
-    },
-    "navMegamenu01_00_linkGroup2Item0": {
-        "href": ""
-    },
-    "navMegamenu01_00_linkGroup2Item1": {
-        "href": ""
-    },
-    "navMegamenu01_00_linkGroup2Item2": {
-        "href": ""
-    },
-    "navMegamenu01_00_linkGroup2Item3": {
-        "href": ""
-    },
-    "navMegamenu01_00_linkGroup2Item4": {
-        "href": ""
-    },
-    "navMegamenu01_00_linkGroup2Item5": {
-        "href": ""
-    },
-    "navMegamenu01_00_linkGroup2Item6": {
-        "href": ""
-    },
-    "navMegamenu01_00_linkGroup2Item7": {
-        "href": ""
-    },
-    "navMegamenu01_00_linkGroup2Item8": {
-        "href": ""
-    },
-    "navMegamenu01_00_linkGroup2Item9": {
-        "href": ""
-    },
-    "navMegamenu01_00_linkGroup2Item10": {
-        "href": ""
-    },
     "navMegamenu01_00_col02link_01": {
         "title": "link"
     },
-    "navMegamenu01_00_col02span_01": {
-        "text": ""
-    },
     "navMegamenu01_00_col02link_02": {
         "title": "link"
-    },
-    "navMegamenu01_00_col02span_02": {
-        "text": ""
     },
     "navMegamenu01_00_rrss_yt": {
         "title": "link"
@@ -269,8 +158,6 @@
         "alt": "",
         "title": "link"
     },
-    "navMegamenu01_00_col02link_01_href": "",
-    "navMegamenu01_00_col02link_02_href": "",
     "navMegamenu01_00_rrss_yt_href": "",
     "navMegamenu01_00_rrss_in_href": "",
     "navMegamenu01_00_rrss_fb_href": "",
@@ -288,46 +175,7 @@
         "content": "nofollow, noindex, max-snippet:-1, max-video-preview:-1, max-image-preview:large"
     },
 
-    "navMegamenu01_00_login": {
-        "title": "Acceso privado",
-        "href": "login"
-    },
-    "navMegamenu01_00_loginText": {
-        "text": "Acceso privado"
-    },
-    "navMegamenu01_00_link0": {
-        "title": "Área privada",
-        "href": ""
-    },
-    "navMegamenu01_00_link0Text": {
-        "text": "Área privada"
-    },
-    "navMegamenu01_00_link4": {
-        "title": "Perfil",
-        "href": ""
-    },
-    "navMegamenu01_00_link4Text": {
-        "text": "Perfil"
-    },
-    "navMegamenu01_00_link1": {
-        "title": "Contenido privado",
-        "href": ""
-    },
-    "navMegamenu01_00_link1Text": {
-        "text": "Contenido privado"
-    },
-    "navMegamenu01_00_link2": {
-        "title": "Preferencias",
-        "href": ""
-    },
-    "navMegamenu01_00_link2Text": {
-        "text": "Preferencias"
-    },
-    "navMegamenu01_00_link3": {
-        "title": "Cerrar sesión",
-        "href": ""
-    },
-    "navMegamenu01_00_link3Text": {
-        "text": "Cerrar sesión"
+    "navMegamenu01_00_col02link_03": {
+        "title": "The system is watching."
     }
 }

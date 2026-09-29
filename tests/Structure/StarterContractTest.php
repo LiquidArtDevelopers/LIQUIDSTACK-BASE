@@ -435,9 +435,7 @@ final class StarterContractTest extends TestCase
                 'catalog_hrefs' => [
                     'services' => 'servicios',
                     'blog' => 'blog',
-                    'commerce' => 'comercio',
                     'contactLink' => 'contacto',
-                    'contentAnchor' => '#smooth-content',
                 ],
             ],
             'eu' => [
@@ -448,9 +446,7 @@ final class StarterContractTest extends TestCase
                 'catalog_hrefs' => [
                     'services' => 'serbitzuak',
                     'blog' => 'blog',
-                    'commerce' => 'merkataritza',
                     'contactLink' => 'kontaktua',
-                    'contentAnchor' => '#smooth-content',
                 ],
             ],
         ];
@@ -475,6 +471,12 @@ final class StarterContractTest extends TestCase
                 self::assertSame(
                     $href,
                     $catalog["navMegamenu01_00_{$key}"]['href']
+                );
+            }
+            foreach (['home', 'commerce', 'contentAnchor'] as $fixedLink) {
+                self::assertArrayNotHasKey(
+                    'href',
+                    $catalog["navMegamenu01_00_{$fixedLink}"]
                 );
             }
         }
@@ -533,6 +535,24 @@ final class StarterContractTest extends TestCase
             '...$liquidstackPublicItems',
             $megamenu
         );
+        self::assertStringContainsString(
+            "'catalog_dynamic_complete' => true",
+            $megamenu
+        );
+        self::assertSame(1, substr_count(
+            $megamenu,
+            "'link_key' => 'blog'"
+        ));
+        self::assertSame(1, substr_count(
+            $megamenu,
+            "'link_key' => 'commerce'"
+        ));
+        foreach (['01', '02', '03'] as $legalSuffix) {
+            self::assertSame(2, substr_count(
+                $megamenu,
+                "'link_key' => 'col02link_{$legalSuffix}'"
+            ));
+        }
         self::assertSame(
             1,
             substr_count($megamenu, "'href' => '#smooth-content'")

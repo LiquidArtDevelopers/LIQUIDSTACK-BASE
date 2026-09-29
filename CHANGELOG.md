@@ -5,6 +5,16 @@ fichero. BASE tiene un ciclo SemVer independiente de CORE.
 
 ## [Unreleased]
 
+## [1.4.10] - 2026-09-29
+
+### Corregido
+
+- BASE fija CORE `v1.35.13`, recibe la persistencia inline de enlaces escalares
+  y sincroniza el catálogo del megamenú con altas y bajas explícitas.
+- El sniper declara el contrato completo de sus enlaces dinámicos de Blog,
+  Commerce y páginas legales para que la poda retire solo claves realmente
+  obsoletas sin duplicar elementos renderizados.
+
 ## [1.4.9] - 2026-09-28
 
 ### Corregido

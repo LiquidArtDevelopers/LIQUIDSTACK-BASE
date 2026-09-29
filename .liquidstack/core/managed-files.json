@@ -1837,7 +1837,7 @@
         "App/tools/update-languages.php": {
             "source": "stubs/App/tools/update-languages.php",
             "fingerprints": [
-                "sha256:28693d81d5bacb266cbc349de327adbe9a785c6c536d04a5f49ad22257e5eb74"
+                "sha256:4a57fa4264fbf5f8bded2300235bc07bcd2725b3b44623b00bac9ee113a86e81"
             ],
             "group": null
         },
@@ -1956,7 +1956,7 @@
         "README.LIQUIDSTACK.md": {
             "source": "stubs/README.LIQUIDSTACK.md",
             "fingerprints": [
-                "sha256:2b7b6a0f355a768c29e0c4390199b9230646dcaa2b17cafd68f64b89b7e39f31"
+                "sha256:36fd730a85544d0fe49d9cc5130e26280225b590f9f254f14caac863b9033d71"
             ],
             "group": null
         },
@@ -2942,7 +2942,7 @@
         "src/js/resources/_inlineEditor.js": {
             "source": "resources/js/_inlineEditor.js",
             "fingerprints": [
-                "sha256:3282ede73706d83f408f79e69ff68f54a9e5c9f4b3df435b17f5230833731dab"
+                "sha256:35ac78e47e60b58e6562187cf99565701fec74de92f9f81d122d24e50ff702d5"
             ],
             "group": "runtime:inline-editor"
         },
