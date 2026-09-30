@@ -5,6 +5,23 @@ fichero. BASE tiene un ciclo SemVer independiente de CORE.
 
 ## [Unreleased]
 
+## [1.4.11] - 2026-09-30
+
+### Corregido
+
+- BASE actualiza su lock y sus recursos gestionados a CORE `v1.36.0`, con el
+  posicionamiento adaptable de los submenús del megamenú y la corrección Sass
+  de `art18`.
+- Los catálogos globales de español y euskera declaran una imagen social de
+  ejemplo localizada para Open Graph y Twitter, sin interferir con las
+  portadas publicadas de Blog.
+
+### Documentación
+
+- La guía operativa distribuida explica la precedencia y configuración de
+  `social_image` para páginas estáticas y su conservación al actualizar
+  idiomas.
+
 ## [1.4.10] - 2026-09-29
 
 ### Corregido

@@ -1837,7 +1837,7 @@
         "App/tools/update-languages.php": {
             "source": "stubs/App/tools/update-languages.php",
             "fingerprints": [
-                "sha256:4a57fa4264fbf5f8bded2300235bc07bcd2725b3b44623b00bac9ee113a86e81"
+                "sha256:8252c3eb50e5404551d12a976d1d9fcace0bbbf15a31376ed3fcaf9389b82a02"
             ],
             "group": null
         },
@@ -1956,7 +1956,7 @@
         "README.LIQUIDSTACK.md": {
             "source": "stubs/README.LIQUIDSTACK.md",
             "fingerprints": [
-                "sha256:36fd730a85544d0fe49d9cc5130e26280225b590f9f254f14caac863b9033d71"
+                "sha256:c8968b5e4689886f344f46fadca2b93076df78c644d3dcbfb5ccabec2fe91428"
             ],
             "group": null
         },
@@ -3013,7 +3013,7 @@
         "src/js/resources/_navMegamenu01.js": {
             "source": "resources/js/_navMegamenu01.js",
             "fingerprints": [
-                "sha256:65470d44a04d6ccfa52f6ee56d4ee636bc90e11fa86c1394577269e279edd165"
+                "sha256:f1ad5e73ccafb65d7c75ba287e72f93b5b7c6b859e126d9fa4f0132f8c0c1a60"
             ],
             "group": "resource:navMegamenu01"
         },
@@ -3394,7 +3394,7 @@
         "src/scss/resources/_art18.scss": {
             "source": "resources/scss/_art18.scss",
             "fingerprints": [
-                "sha256:ebf80119e23278f8660662df544a66d7265248034548eeaca14b7ad4817eddb8"
+                "sha256:3dc81f232bdfe829fc38d70282b7ddcf57c8cda63a0c93bd408f8599a80eb684"
             ],
             "group": "resource:art18"
         },
@@ -3989,7 +3989,7 @@
         "src/scss/resources/_navMegamenu01.scss": {
             "source": "resources/scss/_navMegamenu01.scss",
             "fingerprints": [
-                "sha256:3469d4a17916a1bd465539577c7190912cd2f496614f56f064593e6d26ec0aef"
+                "sha256:e95b2cb9b254d8ddd95195374588c1cb64b9625c60cf64f8943f58ee14bbc92b"
             ],
             "group": "resource:navMegamenu01"
         },
