@@ -5,6 +5,18 @@ fichero. BASE tiene un ciclo SemVer independiente de CORE.
 
 ## [Unreleased]
 
+## [1.5.0] - 2026-12-23
+
+### Añadido
+
+- Adopción de Core 1.37, sus dieciocho recursos y el showroom actualizado. WebAdmin incorpora Calendar y Forms. Accounts sigue disponible por selección explícita.
+- Formulario de ejemplo condicional sin envío, registro de acciones, rutas POST y catálogos ES, EU y EN.
+- Equivalencias de idioma en las rutas de ejemplo, metadatos de navegación reactiva y opciones de prefijo y barra pública final.
+
+### Actualización
+
+- PHPMailer 7.5 y dependencias de compilación actualizadas. El snapshot de ejemplo se migra con las instrucciones del manual y la confirmación de copia para la migración 0008.
+
 ## [1.4.11] - 2026-09-30
 
 ### Corregido

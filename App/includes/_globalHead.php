@@ -91,6 +91,37 @@ $appConfig = [
         $_ENV['ES_SIMPLIFICADO'] ?? false
     ),
 ];
+// Share the SSR route map, including the project-defined language equivalents.
+$urlPolicy = new \App\Core\Routing\PublicUrlPolicy($_ENV);
+$appConfig['omitDefaultLanguagePrefix'] = $urlPolicy->omitsDefaultLanguagePrefix();
+$appConfig['usesTrailingSlash'] = $urlPolicy->usesTrailingSlash();
+$appConfig['canonical'] = $metaUrl;
+$appConfig['languagePages'] = [];
+$headRoutes = require __DIR__ . '/../config/routes/get.php';
+foreach (require __DIR__ . '/../config/langs.php' as $headLocale) {
+    $equivalent = is_array($languageAlternates ?? null)
+        ? ($languageAlternates[$headLocale] ?? null)
+        : getMatchRouteByLang($currentPath, $headLocale);
+    if (!is_string($equivalent) || $equivalent === '') {
+        continue;
+    }
+    $alternateUrl = str_starts_with($equivalent, '/') ? $rootUrl . $equivalent : $equivalent;
+    if (!str_starts_with($alternateUrl, $rootUrl . '/')) {
+        continue;
+    }
+    $alternatePath = substr($alternateUrl, strlen($rootUrl));
+    $appConfig['languagePages'][$headLocale] = [
+        'url' => $alternateUrl,
+        'route' => $headRoutes[$headLocale][$alternatePath]['content'] ?? $appConfig['route'],
+    ];
+}
+$appConfig['reactiveLanguage'] = (bool) ($languageReactive ?? (
+    count($appConfig['languagePages']) > 1
+    && in_array($resources ?? '', ['home', 'servicio', 'servicios', 'contacto', 'blog'], true)
+));
+$appConfig['preserveLanguageQuery'] = (bool) ($languagePreserveQuery ?? (($resources ?? '') !== 'blog'));
+$appConfig['cacheLanguageDocument'] = ($languageDocumentCache ?? false) === true;
+unset($headRoutes, $headLocale, $equivalent, $alternateUrl, $alternatePath, $urlPolicy);
 $jsonScriptFlags = JSON_UNESCAPED_SLASHES
     | JSON_UNESCAPED_UNICODE
     | JSON_HEX_TAG

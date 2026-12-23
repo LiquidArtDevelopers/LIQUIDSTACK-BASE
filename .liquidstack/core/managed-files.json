@@ -5,7 +5,7 @@
         "App/app/_moduleBlogPublicArticle.php": {
             "source": "modules/blog/resources/project/App/app/_moduleBlogPublicArticle.php",
             "fingerprints": [
-                "sha256:7b89f11eecfe49aa65139c30ee9c3b088754ddc4fbf8d729564f9f21caad657e"
+                "sha256:1aa92444b484a0e0061b3e6acaedfdf564d70784195ea808f82362360c57b86f"
             ],
             "group": "module:blog:public-article-support"
         },
@@ -23,12 +23,47 @@
             ],
             "group": "module:blog:public-index-support"
         },
+        "App/app/_moduleCalendarPublicCollections.php": {
+            "source": "modules/webadmin/resources/project/App/app/_moduleCalendarPublicCollections.php",
+            "fingerprints": [
+                "sha256:dd7ff3d9198c3d0d2eba5e5af7a1402324a6c86e9bd4fd5d18080891ff2f3b37"
+            ],
+            "group": "module:webadmin:calendar-public-support"
+        },
+        "App/app/_moduleCalendarPublicEvent.php": {
+            "source": "modules/webadmin/resources/project/App/app/_moduleCalendarPublicEvent.php",
+            "fingerprints": [
+                "sha256:cda8c9d6b0aaa539e29c79522724fb8d005e44185060e2ef10a12f4b9156668d"
+            ],
+            "group": "module:webadmin:calendar-public-support"
+        },
+        "App/app/_moduleCalendarPublicIndex.php": {
+            "source": "modules/webadmin/resources/project/App/app/_moduleCalendarPublicIndex.php",
+            "fingerprints": [
+                "sha256:4513a0b5352dfabd7f23b8722c7f91c18fa216ff512bd2530619844ecab587f4"
+            ],
+            "group": "module:webadmin:calendar-public-support"
+        },
+        "App/app/_moduleCalendarPublicShell.php": {
+            "source": "modules/webadmin/resources/project/App/app/_moduleCalendarPublicShell.php",
+            "fingerprints": [
+                "sha256:aff520244090b2c87104945144f5c312ef940019e0777a88255d347ea85d18b2"
+            ],
+            "group": "module:webadmin:calendar-public-support"
+        },
         "App/app/_moduleCommercePublic.php": {
             "source": "modules/commerce/resources/project/App/app/_moduleCommercePublic.php",
             "fingerprints": [
-                "sha256:e0714b245ff6051e5ea57440b3f2b55a9ad8def13cb684fbaaa8595038421501"
+                "sha256:23748569c65a5675a404f5fa955e8193a9dfa7c172d0dd0b239879d7ba874972"
             ],
             "group": "module:commerce:commerce-public-support"
+        },
+        "App/app/_moduleFormPublic.php": {
+            "source": "stubs/App/app/_moduleFormPublic.php",
+            "fingerprints": [
+                "sha256:3a80f3954e60bc4b71960a841ef03236f299134564792fda3b6b1994ac61fbf7"
+            ],
+            "group": "resource:moduleForm01"
         },
         "App/app/_phpmailer.php": {
             "source": "stubs/App/app/_phpmailer.php",
@@ -40,7 +75,7 @@
         "App/app/commerce/CommercePresentationAdapter.php": {
             "source": "modules/commerce/resources/project/App/app/commerce/CommercePresentationAdapter.php",
             "fingerprints": [
-                "sha256:122807d4dd6134a23c2d3a24cfedb029c8b9b642ddc409dc32d52e1bbbcfb022"
+                "sha256:306443b5893c62ec8f33568aac67b67e3bf7c959ac1241c95ab2ae48450faeaf"
             ],
             "group": "module:commerce:commerce-public-support"
         },
@@ -51,10 +86,31 @@
             ],
             "group": "runtime:mail"
         },
+        "App/app/formPublicInline.php": {
+            "source": "stubs/App/app/formPublicInline.php",
+            "fingerprints": [
+                "sha256:a63658ea5ae173fdbbd291563a5f9bd9e18177e2e99f415dff12a16ae271d65a"
+            ],
+            "group": "resource:moduleForm01"
+        },
+        "App/app/formPublicSubmit.php": {
+            "source": "stubs/App/app/formPublicSubmit.php",
+            "fingerprints": [
+                "sha256:6287af0c0c41540041ecf310cd782351d594f3bf57a24e372ba6b89a7a3a94ba"
+            ],
+            "group": "resource:moduleForm01"
+        },
+        "App/app/showroom/calendarDemo.php": {
+            "source": "modules/webadmin/resources/project/App/app/showroom/calendarDemo.php",
+            "fingerprints": [
+                "sha256:73d3082f052d291a900ffe5cd96167a625386d262219faa18e9332c86b1f1412"
+            ],
+            "group": "module:webadmin:calendar-public-support"
+        },
         "App/app/updateLanguage.php": {
             "source": "stubs/App/app/updateLanguage.php",
             "fingerprints": [
-                "sha256:684b230275602c9ec5839c6257e734baad16ec498dd4371f5857a8d1bd1498ff"
+                "sha256:495051768629785667bb347274cec8467a3fec136b61504885ea43b54be0dfd8"
             ],
             "group": "runtime:inline-editor"
         },
@@ -72,10 +128,17 @@
             ],
             "group": "runtime:bootstrap"
         },
+        "App/controllers/_calendarResources.php": {
+            "source": "modules/webadmin/resources/project/App/controllers/_calendarResources.php",
+            "fingerprints": [
+                "sha256:855d0346dda789fda487428f94d574962387aa40503c7e870922a7baf480aafb"
+            ],
+            "group": "module:webadmin:calendar-public-support"
+        },
         "App/controllers/_moduleBlogResources.php": {
             "source": "modules/blog/resources/project/App/controllers/_moduleBlogResources.php",
             "fingerprints": [
-                "sha256:9367e39931d635383f9317decd455da47f060901bca535d703db0466bd561b54"
+                "sha256:6c81ec8c80d767b58c3fd51a481193d6939b8bc58b74894b5346cf940d80493c"
             ],
             "group": "module:blog:resource-support"
         },
@@ -412,7 +475,7 @@
         "App/controllers/artForm01.php": {
             "source": "stubs/App/controllers/artForm01.php",
             "fingerprints": [
-                "sha256:511c72cddb16ca8505e085bbfdf4219daa91879ce4e9def410d11a09239a1ee4"
+                "sha256:1850ce05177d3ae3f304c0b185d6b9fbac80e6d39ba0652c7fe41b90f9bbc887"
             ],
             "group": "resource:artForm01"
         },
@@ -454,7 +517,7 @@
         "App/controllers/artSlider01.php": {
             "source": "stubs/App/controllers/artSlider01.php",
             "fingerprints": [
-                "sha256:828d2324c08c262a46956241de0dae8dd76a914fc91293e177ed1c7511cd19f9"
+                "sha256:22704e541df4280238e84d142d5b83907e156fe9998a067433c20202755361bf"
             ],
             "group": "resource:artSlider01"
         },
@@ -482,7 +545,7 @@
         "App/controllers/artWorksSkew01.php": {
             "source": "stubs/App/controllers/artWorksSkew01.php",
             "fingerprints": [
-                "sha256:b609518ef6e88360c50f91790c3a6bd343448146e033cec62ea6887172bf0f5f"
+                "sha256:3b721af90a1521fd7ad8650199788577a1a8159692d1c1d945a06198290672e9"
             ],
             "group": "resource:artWorksSkew01"
         },
@@ -492,6 +555,13 @@
                 "sha256:5536cb42007f24fdd2a086e99d58bded98e9bcb91d5973227b23f21a575c6004"
             ],
             "group": "resource:artZipper"
+        },
+        "App/controllers/footerClub01.php": {
+            "source": "stubs/App/controllers/footerClub01.php",
+            "fingerprints": [
+                "sha256:df428ce4eb56fe3f7ef0a9f10735d8dcdf5aeff9efd597a331467bf4f1824f5d"
+            ],
+            "group": "resource:footerClub01"
         },
         "App/controllers/footerInfo01.php": {
             "source": "stubs/App/controllers/footerInfo01.php",
@@ -552,9 +622,30 @@
         "App/controllers/hero07.php": {
             "source": "stubs/App/controllers/hero07.php",
             "fingerprints": [
-                "sha256:27324c0e9049c0a0dfd2fb3e28e5d4efe0044ce60791593b49867e0caf66fc3b"
+                "sha256:5f72d7508fb94365f309cd3fafdb414bab3a64f341f1a2ad31b494442cd887af"
             ],
             "group": "resource:hero07"
+        },
+        "App/controllers/heroCalendar01.php": {
+            "source": "modules/webadmin/resources/project/App/controllers/heroCalendar01.php",
+            "fingerprints": [
+                "sha256:dc3fac54c37b24ebbe2fd94f9723e3eace0b95286049957b54bd48d79d2b73a0"
+            ],
+            "group": "module:webadmin:resource-heroCalendar01"
+        },
+        "App/controllers/heroSports01.php": {
+            "source": "stubs/App/controllers/heroSports01.php",
+            "fingerprints": [
+                "sha256:32109da8ebbeae7cefbed53470fa3fc27bd3df1e895eb5b8d2bcf5f8381f62f4"
+            ],
+            "group": "resource:heroSports01"
+        },
+        "App/controllers/moduleBirthCategory01.php": {
+            "source": "stubs/App/controllers/moduleBirthCategory01.php",
+            "fingerprints": [
+                "sha256:e529801fa3c64794219dc5b22803a225993472b298d5da15b67fe3b28c9dff90"
+            ],
+            "group": "resource:moduleBirthCategory01"
         },
         "App/controllers/moduleBlogArchive01.php": {
             "source": "modules/blog/resources/project/App/controllers/moduleBlogArchive01.php",
@@ -580,7 +671,7 @@
         "App/controllers/moduleBlogGrid02.php": {
             "source": "modules/blog/resources/project/App/controllers/moduleBlogGrid02.php",
             "fingerprints": [
-                "sha256:18404fc037504ba66c828549f809874fcda01ed829190c8332bc95f6cffc61af"
+                "sha256:6597846d98164f1e2b5c227b2159467430caabfb8adc97115924122b6a6cede9"
             ],
             "group": "module:blog:resource-moduleBlogGrid02"
         },
@@ -615,7 +706,7 @@
         "App/controllers/moduleButtonType02.php": {
             "source": "stubs/App/controllers/moduleButtonType02.php",
             "fingerprints": [
-                "sha256:aceaf82903e3a31f3c01867c00ddcb228542d04f888fd3c3d6498808669659e2"
+                "sha256:6dde166f4b185d9254ce3fd91beba3c72dff04ab5a8f21427c06c450e2cb8bdc"
             ],
             "group": "resource:moduleButtonType02"
         },
@@ -632,6 +723,41 @@
                 "sha256:dc19f5fd04cde773d3add55f2012960641915d3c34884da1bfcd7c452594c156"
             ],
             "group": "resource:moduleButtonType04"
+        },
+        "App/controllers/moduleCalendarGrid01.php": {
+            "source": "modules/webadmin/resources/project/App/controllers/moduleCalendarGrid01.php",
+            "fingerprints": [
+                "sha256:52aac18bb92dbc0d221fd3b0b0b983adfab29401678156fec9a59c381072e970"
+            ],
+            "group": "module:webadmin:resource-moduleCalendarGrid01"
+        },
+        "App/controllers/moduleContacts01.php": {
+            "source": "stubs/App/controllers/moduleContacts01.php",
+            "fingerprints": [
+                "sha256:d05b9ed217d48dbc62fa374c716b2bb199a8f935e8794b85723f2886f687213b"
+            ],
+            "group": "resource:moduleContacts01"
+        },
+        "App/controllers/moduleEditorialBody01.php": {
+            "source": "stubs/App/controllers/moduleEditorialBody01.php",
+            "fingerprints": [
+                "sha256:3c7a7abff24f70d13345f5b07df8c7bef32350ae8d4bc311f4af297fb27f7cb0"
+            ],
+            "group": "resource:moduleEditorialBody01"
+        },
+        "App/controllers/moduleEditorialTable01.php": {
+            "source": "stubs/App/controllers/moduleEditorialTable01.php",
+            "fingerprints": [
+                "sha256:be96ca8b22324b9ab73b58ef874d4841a2d97ee8f069a227e41fdc84102f1b1f"
+            ],
+            "group": "resource:moduleEditorialTable01"
+        },
+        "App/controllers/moduleForm01.php": {
+            "source": "stubs/App/controllers/moduleForm01.php",
+            "fingerprints": [
+                "sha256:c4c04b0bcf1c181454afb29054c11368fd97b8a10e9077d7ced66c6a99cf0b51"
+            ],
+            "group": "resource:moduleForm01"
         },
         "App/controllers/moduleFormAuthLogin01.php": {
             "source": "stubs/App/controllers/moduleFormAuthLogin01.php",
@@ -738,10 +864,17 @@
             ],
             "group": "resource:moduleH2Type02"
         },
+        "App/controllers/moduleImageGrid01.php": {
+            "source": "stubs/App/controllers/moduleImageGrid01.php",
+            "fingerprints": [
+                "sha256:90c63bcdf3d002534b5f995b8b3d53bb0da2706cf0364ab67b647f2cd92b9ef1"
+            ],
+            "group": "resource:moduleImageGrid01"
+        },
         "App/controllers/moduleImgType01.php": {
             "source": "stubs/App/controllers/moduleImgType01.php",
             "fingerprints": [
-                "sha256:7d2aac0ebfda56821f5d8aef457d7029c6364983448dbaf133c0f7b104256f3b"
+                "sha256:c55f3e5e3b8d922a530d63bd5182ac72ae52efe623c315e8736a02853e3182ab"
             ],
             "group": "resource:moduleImgType01"
         },
@@ -759,6 +892,13 @@
             ],
             "group": "resource:moduleLoader01"
         },
+        "App/controllers/moduleMap01.php": {
+            "source": "stubs/App/controllers/moduleMap01.php",
+            "fingerprints": [
+                "sha256:9301cd6c07c5f29a7c569b033950c4440ec14a94ebcc832bab5e9f624bc88657"
+            ],
+            "group": "resource:moduleMap01"
+        },
         "App/controllers/moduleParrafo01.php": {
             "source": "stubs/App/controllers/moduleParrafo01.php",
             "fingerprints": [
@@ -766,10 +906,17 @@
             ],
             "group": "resource:moduleParrafo01"
         },
+        "App/controllers/moduleSportsFixtures01.php": {
+            "source": "stubs/App/controllers/moduleSportsFixtures01.php",
+            "fingerprints": [
+                "sha256:8912c156ba3baba7941b293cfe06a6576e1cb2c7d20a4623fdc918e730300206"
+            ],
+            "group": "resource:moduleSportsFixtures01"
+        },
         "App/controllers/moduleTable01.php": {
             "source": "stubs/App/controllers/moduleTable01.php",
             "fingerprints": [
-                "sha256:8731591f8a7f60767a400102bf9e637dddd8730a24dd7ca9a63c9ffd2f748e0d"
+                "sha256:dece7aa37ee88e8db44aca0ed3fc88cdab7028509bb72c725bf7dca907f692e3"
             ],
             "group": "resource:moduleTable01"
         },
@@ -783,14 +930,14 @@
         "App/controllers/moduleVideo01.php": {
             "source": "stubs/App/controllers/moduleVideo01.php",
             "fingerprints": [
-                "sha256:7f7851523750926c107ad0e79bea5cbc3174cf440254700ea6fb0d82bf3be183"
+                "sha256:09c66d5fe87f7a3fc7d637e8774a06ed71677bc9b6c9595b69d98abfa8a0b071"
             ],
             "group": "resource:moduleVideo01"
         },
         "App/controllers/navMegamenu01.php": {
             "source": "stubs/App/controllers/navMegamenu01.php",
             "fingerprints": [
-                "sha256:a81427de45dfec092a214525b8bb33aa02f516663bf7fa62e9ca219e08185be3"
+                "sha256:4fe7f7fcfa6f76be935f9b855a66f33c42e83e6deca9f3dd64ee097c9c8f8d9b"
             ],
             "group": "resource:navMegamenu01"
         },
@@ -818,7 +965,7 @@
         "App/controllers/sectionBlogCatalog01.php": {
             "source": "modules/blog/resources/project/App/controllers/sectionBlogCatalog01.php",
             "fingerprints": [
-                "sha256:fc86eca5a1937b1bc74d9016b90cf973e14cd1d5878c505ae265923373bbd49c"
+                "sha256:ebc1b2c95f1bbbf124b072a33932b102a9ce44bdb16a2ac5d445586295e16394"
             ],
             "group": "module:blog:resource-sectionBlogCatalog01"
         },
@@ -860,7 +1007,7 @@
         "App/controllers/sectionBlogSlider01.php": {
             "source": "modules/blog/resources/project/App/controllers/sectionBlogSlider01.php",
             "fingerprints": [
-                "sha256:263f000b1783e3712f584e5dd0225b51c93e0b823d399c508117cf50e0639661"
+                "sha256:8682c2c82f001ae8b936c7710e4faf3c7597fe7ecdabfe082da6f447e7d6e983"
             ],
             "group": "module:blog:resource-sectionBlogSlider01"
         },
@@ -877,6 +1024,27 @@
                 "sha256:ec9a07bf9c57d8823f5e57ba38c676649cd49c6ed73d951bc4693f9ae2c94eb1"
             ],
             "group": "module:blog:resource-sectionBlogStack01"
+        },
+        "App/controllers/sectionCalendar01.php": {
+            "source": "modules/webadmin/resources/project/App/controllers/sectionCalendar01.php",
+            "fingerprints": [
+                "sha256:263d3ec7c0cb293714b7ee71cbe297249ad23f10a2582b8105d35eeef8a889a2"
+            ],
+            "group": "module:webadmin:resource-sectionCalendar01"
+        },
+        "App/controllers/sectionCalendarEvent01.php": {
+            "source": "modules/webadmin/resources/project/App/controllers/sectionCalendarEvent01.php",
+            "fingerprints": [
+                "sha256:408d01a1186bdaa82c81362e1cb334f7202a0f712a110a609af64ac1ab77a4a5"
+            ],
+            "group": "module:webadmin:resource-sectionCalendarEvent01"
+        },
+        "App/controllers/sectionCalendarSlider01.php": {
+            "source": "modules/webadmin/resources/project/App/controllers/sectionCalendarSlider01.php",
+            "fingerprints": [
+                "sha256:7cda28aa08c5d3acf8d872c4e1b47c52e5a8e3d729e8eeaa7c3890768408f1db"
+            ],
+            "group": "module:webadmin:resource-sectionCalendarSlider01"
         },
         "App/controllers/sectionCommerceCatalog01.php": {
             "source": "modules/commerce/resources/project/App/controllers/sectionCommerceCatalog01.php",
@@ -912,6 +1080,27 @@
                 "sha256:5bf8b503c9684f3bf009eee7587cd73ab0bcb4f35c551a0d9e5746f4858e7818"
             ],
             "group": "resource:sectionDiskSlider01"
+        },
+        "App/controllers/sectionDocumentLibrary01.php": {
+            "source": "stubs/App/controllers/sectionDocumentLibrary01.php",
+            "fingerprints": [
+                "sha256:feacde056398c02c1a52dce714fe0c23d5405412ceffc51e58ec8ad631df702d"
+            ],
+            "group": "resource:sectionDocumentLibrary01"
+        },
+        "App/controllers/sectionEditorial01.php": {
+            "source": "stubs/App/controllers/sectionEditorial01.php",
+            "fingerprints": [
+                "sha256:f70ee9a7ae1cb1a42f7eb2edbd02ca2ea323fb65812a84b57c7fc6e88992a1f9"
+            ],
+            "group": "resource:sectionEditorial01"
+        },
+        "App/controllers/sectionEventAgenda01.php": {
+            "source": "stubs/App/controllers/sectionEventAgenda01.php",
+            "fingerprints": [
+                "sha256:21687cd899526f7b1fdcf8eaaada4bea1616a4a414dc1199b0248c71e895bb77"
+            ],
+            "group": "resource:sectionEventAgenda01"
         },
         "App/controllers/sectionHScroll01.php": {
             "source": "stubs/App/controllers/sectionHScroll01.php",
@@ -1250,8 +1439,22 @@
         "App/templates/_artForm01.html": {
             "source": "stubs/App/templates/_artForm01.html",
             "fingerprints": [
-                "sha256:5fddc19d99944439d35c6e88a07e486379936ae07c4de52a83fbd01720317501",
-                "sha256:9d7857e2217af08a53428b18e0fda3a840ab0b68780f90fa1a1ebf5146e4472b"
+                "sha256:55a3de0a661d76e5ae4c766d4e330eaefb9e1717c9734e8779426a791a0205c5"
+            ],
+            "group": "resource:artForm01"
+        },
+        "App/templates/_artForm01LegacyDetails.html": {
+            "source": "stubs/App/templates/_artForm01LegacyDetails.html",
+            "fingerprints": [
+                "sha256:1a73db1d904085a1d0706a5b295237c6cddeac4dbc3613714d97647c8930ef33",
+                "sha256:e9e93847a0066797a2d77ee18afa8fbc88107164248853529cff7c24cf9357b4"
+            ],
+            "group": "resource:artForm01"
+        },
+        "App/templates/_artForm01LegacyForm.html": {
+            "source": "stubs/App/templates/_artForm01LegacyForm.html",
+            "fingerprints": [
+                "sha256:983b63f2ee3235480c065b874498acb0dc873a7a8dc7e1b08ed5757b87861afd"
             ],
             "group": "resource:artForm01"
         },
@@ -1293,8 +1496,7 @@
         "App/templates/_artSlider01.html": {
             "source": "stubs/App/templates/_artSlider01.html",
             "fingerprints": [
-                "sha256:36c842cd446ad2d798258e2ae2343f4a174e3d4b70107de9d0c90219630f6123",
-                "sha256:72f16f0d2b18e27c88f8de277b4208d701b82ef0b1523744cf57a21b2234369a"
+                "sha256:f8ae2fc55948a44f28a18c2d2ff7640dfc39084a459b150ab12e9f9976250cfd"
             ],
             "group": "resource:artSlider01"
         },
@@ -1323,7 +1525,7 @@
         "App/templates/_artWorksSkew01.html": {
             "source": "stubs/App/templates/_artWorksSkew01.html",
             "fingerprints": [
-                "sha256:9235321b11c29f98063d5eb918049ef689068e58af11e0fa7a1e7d9bf40d088d"
+                "sha256:249af07490a664a6c4281cb796e5ece08cde93d538c4451ad6dc5ff65da84393"
             ],
             "group": "resource:artWorksSkew01"
         },
@@ -1333,6 +1535,13 @@
                 "sha256:8d30c34fee009a67acc06acedf6c46295288da7ee4bab853631fa809e33e406b"
             ],
             "group": "resource:artZipper"
+        },
+        "App/templates/_footerClub01.html": {
+            "source": "stubs/App/templates/_footerClub01.html",
+            "fingerprints": [
+                "sha256:7628cc086271a407a0b0a4bf67303124d3e2df8c16de5bca14b7443fd4f6a349"
+            ],
+            "group": "resource:footerClub01"
         },
         "App/templates/_footerInfo01.html": {
             "source": "stubs/App/templates/_footerInfo01.html",
@@ -1397,6 +1606,27 @@
             ],
             "group": "resource:hero07"
         },
+        "App/templates/_heroCalendar01.html": {
+            "source": "modules/webadmin/resources/project/App/templates/_heroCalendar01.html",
+            "fingerprints": [
+                "sha256:a192c38df1ae252d48168ff205f5098ea1cc9509c12795a5c803f1b878ad4506"
+            ],
+            "group": "module:webadmin:resource-heroCalendar01"
+        },
+        "App/templates/_heroSports01.html": {
+            "source": "stubs/App/templates/_heroSports01.html",
+            "fingerprints": [
+                "sha256:f2d5eb2796209ff5577613c2e0bed866be5409b609057a48b67e01aaacfe393f"
+            ],
+            "group": "resource:heroSports01"
+        },
+        "App/templates/_moduleBirthCategory01.html": {
+            "source": "stubs/App/templates/_moduleBirthCategory01.html",
+            "fingerprints": [
+                "sha256:4f4f56a03f14405421afd670f102231a8f4fe0e0419007e17d3dab7b38408a91"
+            ],
+            "group": "resource:moduleBirthCategory01"
+        },
         "App/templates/_moduleBlogArchive01.html": {
             "source": "modules/blog/resources/project/App/templates/_moduleBlogArchive01.html",
             "fingerprints": [
@@ -1421,7 +1651,7 @@
         "App/templates/_moduleBlogGrid02.html": {
             "source": "modules/blog/resources/project/App/templates/_moduleBlogGrid02.html",
             "fingerprints": [
-                "sha256:76480569a278ab636be4f19f4c8fbef569a9787484ee5906eca0505a8f3c8013"
+                "sha256:9a1b15f042006dd9e336bfd55120ea351aa2ba854de3f10fb1b49b8eb94db563"
             ],
             "group": "module:blog:resource-moduleBlogGrid02"
         },
@@ -1457,7 +1687,7 @@
         "App/templates/_moduleButtonType02.html": {
             "source": "stubs/App/templates/_moduleButtonType02.html",
             "fingerprints": [
-                "sha256:58fd549deab4990383c2572f44f44a2240be7df3ca6dbf99fef5989c56a4e3dd"
+                "sha256:400df2f27af5967862922d357d974cd2a023309600687264f1c3b0ab8c65c541"
             ],
             "group": "resource:moduleButtonType02"
         },
@@ -1474,6 +1704,41 @@
                 "sha256:46dd09238a4f317c8324bd4db8c6f2da07f1a943a6c7dcb6cd304015b12717db"
             ],
             "group": "resource:moduleButtonType04"
+        },
+        "App/templates/_moduleCalendarGrid01.html": {
+            "source": "modules/webadmin/resources/project/App/templates/_moduleCalendarGrid01.html",
+            "fingerprints": [
+                "sha256:e143489dadc10393a916110680dc0139beb1ce3f021ab0519cdc950a5dea187d"
+            ],
+            "group": "module:webadmin:resource-moduleCalendarGrid01"
+        },
+        "App/templates/_moduleContacts01.html": {
+            "source": "stubs/App/templates/_moduleContacts01.html",
+            "fingerprints": [
+                "sha256:6916043729515a3a75fdd11cce8b3d626488e2d61ceb6063dc819fb262e5a85e"
+            ],
+            "group": "resource:moduleContacts01"
+        },
+        "App/templates/_moduleEditorialBody01.html": {
+            "source": "stubs/App/templates/_moduleEditorialBody01.html",
+            "fingerprints": [
+                "sha256:2b3b25e86b49a498d8779d87d481b251f8b63420f0f4edb0409288091a3f5f7f"
+            ],
+            "group": "resource:moduleEditorialBody01"
+        },
+        "App/templates/_moduleEditorialTable01.html": {
+            "source": "stubs/App/templates/_moduleEditorialTable01.html",
+            "fingerprints": [
+                "sha256:72cf800b5feaa9d1951201034a6302f26c0120a65f937200a5adbad3eb3babb1"
+            ],
+            "group": "resource:moduleEditorialTable01"
+        },
+        "App/templates/_moduleForm01.html": {
+            "source": "stubs/App/templates/_moduleForm01.html",
+            "fingerprints": [
+                "sha256:456ea3245f7e21c6d90e2f441ed8a13eb6d1a13a2a16346ae0f622fd0607cf6e"
+            ],
+            "group": "resource:moduleForm01"
         },
         "App/templates/_moduleFormAuthLogin01.html": {
             "source": "stubs/App/templates/_moduleFormAuthLogin01.html",
@@ -1593,10 +1858,17 @@
             ],
             "group": "resource:moduleH2Type02"
         },
+        "App/templates/_moduleImageGrid01.html": {
+            "source": "stubs/App/templates/_moduleImageGrid01.html",
+            "fingerprints": [
+                "sha256:728d5d31931b20b860a8647a813eaf96edd7c206976283685092397631032197"
+            ],
+            "group": "resource:moduleImageGrid01"
+        },
         "App/templates/_moduleImgType01.html": {
             "source": "stubs/App/templates/_moduleImgType01.html",
             "fingerprints": [
-                "sha256:f0ab99c860e24c80dab5c8ff5c330ee6844f4d91c5af939dc7b9d6ce2a14b168"
+                "sha256:fb6a2437115fb96496ebc265b390e38f625054225b6204dccfff862ce67cf511"
             ],
             "group": "resource:moduleImgType01"
         },
@@ -1614,6 +1886,13 @@
             ],
             "group": "resource:moduleLoader01"
         },
+        "App/templates/_moduleMap01.html": {
+            "source": "stubs/App/templates/_moduleMap01.html",
+            "fingerprints": [
+                "sha256:14af889600b4f2aa2ca3f108f8b59e277977885bde6ab4c687f3757fc4f0981f"
+            ],
+            "group": "resource:moduleMap01"
+        },
         "App/templates/_moduleParrafo01.html": {
             "source": "stubs/App/templates/_moduleParrafo01.html",
             "fingerprints": [
@@ -1621,10 +1900,17 @@
             ],
             "group": "resource:moduleParrafo01"
         },
+        "App/templates/_moduleSportsFixtures01.html": {
+            "source": "stubs/App/templates/_moduleSportsFixtures01.html",
+            "fingerprints": [
+                "sha256:651a518eadd369ce01df5a220e9168d4944cd8ba03e8ed4b43ac320294faec76"
+            ],
+            "group": "resource:moduleSportsFixtures01"
+        },
         "App/templates/_moduleTable01.html": {
             "source": "stubs/App/templates/_moduleTable01.html",
             "fingerprints": [
-                "sha256:a9dbb41b68b1dc7c79762680ea31f9caa42eaa814d713eb9fb8c32b34421fabe"
+                "sha256:81a6b9f9c020d9d2a50cbca6c02a48730ff7109d6a521680d7ca8800c8b6bf7d"
             ],
             "group": "resource:moduleTable01"
         },
@@ -1639,14 +1925,14 @@
         "App/templates/_moduleVideo01.html": {
             "source": "stubs/App/templates/_moduleVideo01.html",
             "fingerprints": [
-                "sha256:7249913eb1ada23ec439fbd1157fae83a6da4b03ee2b1d55bda872489a1effb8"
+                "sha256:5bb5638df4e2585a4f5b3279c9d56bad204e5c81afd3514b860da80677cbe6a1"
             ],
             "group": "resource:moduleVideo01"
         },
         "App/templates/_navMegamenu01.html": {
             "source": "stubs/App/templates/_navMegamenu01.html",
             "fingerprints": [
-                "sha256:72c0d3959cb3ea1f070eae3d5431516ae62c581a993466ab823276958ecf263e"
+                "sha256:0b978ddc3da613e873397225c62c886693e8fbef58a4a831e968f6eb9fdea9de"
             ],
             "group": "resource:navMegamenu01"
         },
@@ -1675,8 +1961,8 @@
         "App/templates/_sectionBlogCatalog01.html": {
             "source": "modules/blog/resources/project/App/templates/_sectionBlogCatalog01.html",
             "fingerprints": [
-                "sha256:49b9859cf2d5601398344983bc33e3fa78a0607dc392cc18e10bae2c42f1a9aa",
-                "sha256:af95f5b1240a3b299b3b691f529ea4718326461e00a4599c4b8bc6e1c80d6f96"
+                "sha256:01aa0ef78ad9ed0c05c0003e84292e4407a6c0e1886957bd4f47477d6a129e49",
+                "sha256:13599b9307bf74c43ff0421e9e4ca03f24816425ba51c4aebcccb8b320173aa8"
             ],
             "group": "module:blog:resource-sectionBlogCatalog01"
         },
@@ -1718,7 +2004,7 @@
         "App/templates/_sectionBlogSlider01.html": {
             "source": "modules/blog/resources/project/App/templates/_sectionBlogSlider01.html",
             "fingerprints": [
-                "sha256:4dbad8b4d4ac0735004b0c8ba5ba61fc1178443fd1d3988b596d3b501f0e6252"
+                "sha256:3b2256ae1d2dd3a1aed33a9a9c93dc3bd2bc76552843b2366bbbdfb4f42454d2"
             ],
             "group": "module:blog:resource-sectionBlogSlider01"
         },
@@ -1735,6 +2021,27 @@
                 "sha256:76c05cda2de08d75833c3738e7e0943af289f20b3a46d8a466e0fea9a7da8cdd"
             ],
             "group": "module:blog:resource-sectionBlogStack01"
+        },
+        "App/templates/_sectionCalendar01.html": {
+            "source": "modules/webadmin/resources/project/App/templates/_sectionCalendar01.html",
+            "fingerprints": [
+                "sha256:8d0ca44f4b40bc71c2d7c7d4088041cc55db32c40375c7d572d754f121bd4fab"
+            ],
+            "group": "module:webadmin:resource-sectionCalendar01"
+        },
+        "App/templates/_sectionCalendarEvent01.html": {
+            "source": "modules/webadmin/resources/project/App/templates/_sectionCalendarEvent01.html",
+            "fingerprints": [
+                "sha256:2717bb7b7221a2fe4dc6a4ab5eb38395b2c6b22b09043c58ecf8df2a46f6b504"
+            ],
+            "group": "module:webadmin:resource-sectionCalendarEvent01"
+        },
+        "App/templates/_sectionCalendarSlider01.html": {
+            "source": "modules/webadmin/resources/project/App/templates/_sectionCalendarSlider01.html",
+            "fingerprints": [
+                "sha256:2bf8caf91808bffc55fdbc5ed0e4645795ca507778613f79df9c787c3bbeccfe"
+            ],
+            "group": "module:webadmin:resource-sectionCalendarSlider01"
         },
         "App/templates/_sectionCommerceCatalog01.html": {
             "source": "modules/commerce/resources/project/App/templates/_sectionCommerceCatalog01.html",
@@ -1770,6 +2077,27 @@
                 "sha256:fe31d09baeee032206882108496ad7a047f25c2aea8e127288863d349a595e07"
             ],
             "group": "resource:sectionDiskSlider01"
+        },
+        "App/templates/_sectionDocumentLibrary01.html": {
+            "source": "stubs/App/templates/_sectionDocumentLibrary01.html",
+            "fingerprints": [
+                "sha256:7467ac08911ed782f85ae167f9c1d19ddf5735312266d388539d5fd7c8fb6ac3"
+            ],
+            "group": "resource:sectionDocumentLibrary01"
+        },
+        "App/templates/_sectionEditorial01.html": {
+            "source": "stubs/App/templates/_sectionEditorial01.html",
+            "fingerprints": [
+                "sha256:3b2061378e50ff5c9bbc8775f58e83e0a3104e91727ace300c364644d06bb978"
+            ],
+            "group": "resource:sectionEditorial01"
+        },
+        "App/templates/_sectionEventAgenda01.html": {
+            "source": "stubs/App/templates/_sectionEventAgenda01.html",
+            "fingerprints": [
+                "sha256:06ad39db1952d14715ee56ef19cba6d1e48d3bbe626508e4bd03d7476250499f"
+            ],
+            "group": "resource:sectionEventAgenda01"
         },
         "App/templates/_sectionHScroll01.html": {
             "source": "stubs/App/templates/_sectionHScroll01.html",
@@ -1844,7 +2172,7 @@
         "App/views/_showroom.php": {
             "source": "stubs/App/views/_showroom.php",
             "fingerprints": [
-                "sha256:f0b8eeb3de8925b9d6c47a7a4e0db911a5ccf1ae114f294ff548524a49c93a9c"
+                "sha256:2522e6217a1ca49c71969e2968a2b9ed9a7a78df2c55bd6a0d2d57bb83d70d13"
             ],
             "group": "catalog:showroom"
         },
@@ -1861,6 +2189,20 @@
                 "sha256:be8a4d1fea8b98ff9a2937f788891991e9f9c7d02d5409bf0b1b075c68271069"
             ],
             "group": "module:blog:public-article-shell"
+        },
+        "App/views/calendar-event.php": {
+            "source": "modules/webadmin/resources/project/App/views/calendar-event.php",
+            "fingerprints": [
+                "sha256:a9c470f45622bf48d2b0b0c0fa7372e85138bef0a2f94d8a25d03f58c7b832f6"
+            ],
+            "group": "module:webadmin:calendar-public-support"
+        },
+        "App/views/calendar-index.php": {
+            "source": "modules/webadmin/resources/project/App/views/calendar-index.php",
+            "fingerprints": [
+                "sha256:f3a934d02b41c56c05b94a187510505a27c39c539372f472b3e9c4fd919540b9"
+            ],
+            "group": "module:webadmin:calendar-public-support"
         },
         "App/views/commerce-inquiry.php": {
             "source": "modules/commerce/resources/project/App/views/commerce-inquiry.php",
@@ -1907,14 +2249,14 @@
         "App/views/showroom/_common.php": {
             "source": "stubs/App/views/showroom/_common.php",
             "fingerprints": [
-                "sha256:1f6cadf919c6391139393b17f793147704376f4bcff6b0b7a7106cbe530eb29a"
+                "sha256:68f5b4ddaf251957efbd49864b9d91265345f41a5d5fdd0fd32a669d8fb26d03"
             ],
             "group": "catalog:showroom"
         },
         "App/views/showroom/_forms-interactive.php": {
             "source": "stubs/App/views/showroom/_forms-interactive.php",
             "fingerprints": [
-                "sha256:d335075a7096d2c502ab579c903eaa493f1d65eb1cd1b8b2f8aacf624c78f996"
+                "sha256:069bc91b3450f59405716fe65d6117dc4f69842fad86384627efdbc0eacd5369"
             ],
             "group": "catalog:showroom"
         },
@@ -1928,7 +2270,7 @@
         "App/views/showroom/_heroes.php": {
             "source": "stubs/App/views/showroom/_heroes.php",
             "fingerprints": [
-                "sha256:a20129e13381faba94bae92dfa15f71da7ccc2e60958c5526d997782be487c9e"
+                "sha256:b6fd53ced6c07e9ec7bbb44b697e9038ad540973f77940f61ac3f04212716f23"
             ],
             "group": "catalog:showroom"
         },
@@ -1942,7 +2284,7 @@
         "App/views/showroom/_modules-sections.php": {
             "source": "stubs/App/views/showroom/_modules-sections.php",
             "fingerprints": [
-                "sha256:0e214a960e6be0e2374b0555a0fffac5c9e44685073d90b8a77f62b3b641c16d"
+                "sha256:7b965cacce19eeff89fe9398a80f0ddf4c3488a3d8a38c9c7d68e9343c5824c1"
             ],
             "group": "catalog:showroom"
         },
@@ -1956,7 +2298,7 @@
         "README.LIQUIDSTACK.md": {
             "source": "stubs/README.LIQUIDSTACK.md",
             "fingerprints": [
-                "sha256:c8968b5e4689886f344f46fadca2b93076df78c644d3dcbfb5ccabec2fe91428"
+                "sha256:dd55ef68664d342b29366c78a9bd78076652d96e2295f17e35a753a565e99190"
             ],
             "group": null
         },
@@ -2551,7 +2893,7 @@
         "public/assets/modules/blog/blog-admin.css": {
             "source": "modules/blog/published/assets/blog-admin.css",
             "fingerprints": [
-                "sha256:403a6d106470d96d1710e5b143a91c8fafbcd5f0f87831a64c651ee96199f9cb"
+                "sha256:b378f96ab5f601146737aeff83e9b61d478f097e93a1e07cc32884050fe4450d"
             ],
             "group": "module:blog:public/assets/modules/blog"
         },
@@ -2565,7 +2907,7 @@
         "public/assets/modules/blog/blog-editor.js": {
             "source": "modules/blog/published/assets/blog-editor.js",
             "fingerprints": [
-                "sha256:60fbd4177bcead6e8c39e57bb8deda3a0bb3fa42445dd194c104a9fcc9b89240"
+                "sha256:83c5efa30778a10fa3856ede12c624580b30418c2edd1aa37ce6ebd9e33996e4"
             ],
             "group": "module:blog:public/assets/modules/blog"
         },
@@ -2632,31 +2974,66 @@
             ],
             "group": "module:blog:public/assets/modules/blog"
         },
+        "public/assets/modules/webadmin/forms-admin.css": {
+            "source": "modules/webadmin/published/assets/forms-admin.css",
+            "fingerprints": [
+                "sha256:2aebe45646d6ce0cf0f0a46c04da0ab55bb0abef748efe056d19e726fbf5ed27"
+            ],
+            "group": "module:webadmin:public/assets/modules/webadmin"
+        },
+        "public/assets/modules/webadmin/forms-admin.js": {
+            "source": "modules/webadmin/published/assets/forms-admin.js",
+            "fingerprints": [
+                "sha256:3f7356af543d1bd39cf1096c3a0e2239281b501bcb2d276b9fff48c33315ef5f"
+            ],
+            "group": "module:webadmin:public/assets/modules/webadmin"
+        },
+        "public/assets/modules/webadmin/webadmin-calendar.css": {
+            "source": "modules/webadmin/published/assets/webadmin-calendar.css",
+            "fingerprints": [
+                "sha256:f8276ec4e009ae1fb3235375563c1b6668b11f73f4b4473e0696a3ee942b7bc4"
+            ],
+            "group": "module:webadmin:public/assets/modules/webadmin"
+        },
+        "public/assets/modules/webadmin/webadmin-calendar.js": {
+            "source": "modules/webadmin/published/assets/webadmin-calendar.js",
+            "fingerprints": [
+                "sha256:2e536e40567d8a2118d8f5f08128e2e8bb3c623dc1655247f30762ef7f90bdbb"
+            ],
+            "group": "module:webadmin:public/assets/modules/webadmin"
+        },
+        "public/assets/modules/webadmin/webadmin-dashboard.css": {
+            "source": "modules/webadmin/published/assets/webadmin-dashboard.css",
+            "fingerprints": [
+                "sha256:adc7bce9c14040ef967ec6cf4bcef57c4480513386b4aaa51ec9a6df0087f518"
+            ],
+            "group": "module:webadmin:public/assets/modules/webadmin"
+        },
         "public/assets/modules/webadmin/webadmin-media-picker.css": {
             "source": "modules/webadmin/published/assets/webadmin-media-picker.css",
             "fingerprints": [
-                "sha256:899fcd8cd615fb6f626b552d3b082c875c64e19673783a5ab5954d2855523fec"
+                "sha256:dad64eb4055a161cadf76a86c76bad6d2129049caac9ae731bd347ff842ed255"
             ],
             "group": "module:webadmin:public/assets/modules/webadmin"
         },
         "public/assets/modules/webadmin/webadmin-media-picker.js": {
             "source": "modules/webadmin/published/assets/webadmin-media-picker.js",
             "fingerprints": [
-                "sha256:b8676fdc18e5ea52b0a8110bd18298721c193ddc3c26f43ab8e93e9f2799b59f"
+                "sha256:d8961a8b81ebc7deb7687b40ddf389e98596eb09b1666bbf9ca5b997b4cc0568"
             ],
             "group": "module:webadmin:public/assets/modules/webadmin"
         },
         "public/assets/modules/webadmin/webadmin.css": {
             "source": "modules/webadmin/published/assets/webadmin.css",
             "fingerprints": [
-                "sha256:d48ff189abf44106dc9e348d402e6efa34910b14e42b709e268a933a83b97818"
+                "sha256:58ca2abb925b179267118130e7ccb1df8ae61ca8119f4355af736bfde9ec3927"
             ],
             "group": "module:webadmin:public/assets/modules/webadmin"
         },
         "public/assets/modules/webadmin/webadmin.js": {
             "source": "modules/webadmin/published/assets/webadmin.js",
             "fingerprints": [
-                "sha256:16e0001577912fdc5ca78e2d2bbba77db3c308ead231f257fa2ac45231ddc67f"
+                "sha256:75362da8859459fa857b7471984e272d45bc6244a31d3637038991c71cf6d772"
             ],
             "group": "module:webadmin:public/assets/modules/webadmin"
         },
@@ -2708,6 +3085,13 @@
                 "sha256:4765143c31d2eb5305859d17258b16c447f079685f6ec4a3bfd49bcd069d3ea9"
             ],
             "group": "module:blog:public-article-shell"
+        },
+        "src/js/calendar.js": {
+            "source": "modules/webadmin/resources/project/src/js/calendar.js",
+            "fingerprints": [
+                "sha256:cf9f1bd65e45f4c74cf50d0e1ab38b82e1772405eb8df2df7f3a8a4c144d4b5f"
+            ],
+            "group": "module:webadmin:calendar-public-support"
         },
         "src/js/commerce.js": {
             "source": "modules/commerce/resources/project/src/js/commerce.js",
@@ -2818,7 +3202,7 @@
         "src/js/resources/_artSlider01.js": {
             "source": "resources/js/_artSlider01.js",
             "fingerprints": [
-                "sha256:263e35a4be34377c2b15291861c35c745b9744160c0762ca599fb7c02f9bc7ef"
+                "sha256:939aa1c865425f2cc107289e7c6e724a826d89d476a6526264e40931c1582f4e"
             ],
             "group": "resource:artSlider01"
         },
@@ -2833,7 +3217,7 @@
         "src/js/resources/_artWorksSkew01.js": {
             "source": "resources/js/_artWorksSkew01.js",
             "fingerprints": [
-                "sha256:c537efa9e2d836c67ca342cc87712e83ca12a873e3184331821d9027c2179a97"
+                "sha256:f51fe340371acdf95ffd4675fecd989bd116a8df65ba0b35f7a04d95f659d998"
             ],
             "group": "resource:artWorksSkew01"
         },
@@ -2843,6 +3227,13 @@
                 "sha256:40218fa0537d1bca9dd9748df84f9529fb01b52f279c19c411d928ccfbedb1b7"
             ],
             "group": "resource:artZipper"
+        },
+        "src/js/resources/_calendarInlineEditing.js": {
+            "source": "resources/js/_calendarInlineEditing.js",
+            "fingerprints": [
+                "sha256:35e65fabe1babb100400b68175948b280142e4b427274ff4e252434ba9860721"
+            ],
+            "group": "resource:calendarInlineEditing"
         },
         "src/js/resources/_commerce.js": {
             "source": "modules/commerce/resources/project/src/js/resources/_commerce.js",
@@ -2874,6 +3265,20 @@
                 "sha256:e0bec5384614355427b97ac239dc9d1954377135d68cd0703ef8e3ca151eb1a6"
             ],
             "group": "resource:downloadFiles"
+        },
+        "src/js/resources/_formBirthPolicy.mjs": {
+            "source": "resources/js/_formBirthPolicy.mjs",
+            "fingerprints": [
+                "sha256:852dd2f0a51b98082dccbf0d9de200b04ea5859001767bf7b30fee4e2a9cc9ca"
+            ],
+            "group": null
+        },
+        "src/js/resources/_formInlineEditing.js": {
+            "source": "resources/js/_formInlineEditing.js",
+            "fingerprints": [
+                "sha256:6378878324a815e390c6717a83ea0cb174055446ce4706a1e9a5cee535dd05f4"
+            ],
+            "group": "resource:formInlineEditing"
         },
         "src/js/resources/_formLogin.js": {
             "source": "resources/js/_formLogin.js",
@@ -2914,7 +3319,7 @@
         "src/js/resources/_gsapScroll.js": {
             "source": "resources/js/_gsapScroll.js",
             "fingerprints": [
-                "sha256:9ac0e367a44fd8d5906b35771c947a375b46cf8bd24c3b322b9fd7cc8780e2a3"
+                "sha256:aa76e1b6696f4750793b1f7584a493ce58c4f259ad2bd8b56958e149285e1eb3"
             ],
             "group": "resource:gsapScroll"
         },
@@ -2939,10 +3344,24 @@
             ],
             "group": "resource:hero05"
         },
+        "src/js/resources/_heroSports01.js": {
+            "source": "resources/js/_heroSports01.js",
+            "fingerprints": [
+                "sha256:1e066780251afde84859ceb1f28f8afac50045b6320f59b2536050b99dbac58f"
+            ],
+            "group": "resource:heroSports01"
+        },
+        "src/js/resources/_inlineEditProviders.mjs": {
+            "source": "resources/js/_inlineEditProviders.mjs",
+            "fingerprints": [
+                "sha256:d2f2d23743da91e5ae180ae991cb21842847c6da184bbafda6bbabe5d903dd93"
+            ],
+            "group": null
+        },
         "src/js/resources/_inlineEditor.js": {
             "source": "resources/js/_inlineEditor.js",
             "fingerprints": [
-                "sha256:35ac78e47e60b58e6562187cf99565701fec74de92f9f81d122d24e50ff702d5"
+                "sha256:8a5df0bffc6fdb07f4c793d0c9516e0bcdf893e4c120c64f451b9d0ed88f9e58"
             ],
             "group": "runtime:inline-editor"
         },
@@ -2953,12 +3372,33 @@
             ],
             "group": "runtime:inline-editor"
         },
+        "src/js/resources/_languageCatalog.mjs": {
+            "source": "resources/js/_languageCatalog.mjs",
+            "fingerprints": [
+                "sha256:92c37d3fb38a711c893a0bfc4b146a178ea5babc86ed8ce0fa39bf01b80a59a9"
+            ],
+            "group": "runtime:translations"
+        },
         "src/js/resources/_languagePreference.mjs": {
             "source": "resources/js/_languagePreference.mjs",
             "fingerprints": [
-                "sha256:8cae3d05be53ffeda734a46354858c37c37a5d72701a7c2129217d1184e2da45"
+                "sha256:afa0e72e6ef6f3646386c5a402a3c33b7471bfc0a857fded256d04819968304f"
             ],
             "group": "runtime:translations"
+        },
+        "src/js/resources/_languageStructure.mjs": {
+            "source": "resources/js/_languageStructure.mjs",
+            "fingerprints": [
+                "sha256:539cafdce2eaac59391139b633160e3797debcc0ff92d2ce5827b9fe150945de"
+            ],
+            "group": "runtime:translations"
+        },
+        "src/js/resources/_moduleBirthCategory01.js": {
+            "source": "resources/js/_moduleBirthCategory01.js",
+            "fingerprints": [
+                "sha256:7b5eb8a8e6daef8cac122e668ce0dbee7a5de4ea661f0312ea57dfba3a88783f"
+            ],
+            "group": "resource:moduleBirthCategory01"
         },
         "src/js/resources/_moduleBlogFilters01.js": {
             "source": "modules/blog/resources/project/src/js/resources/_moduleBlogFilters01.js",
@@ -2980,6 +3420,27 @@
                 "sha256:f73da0afb9c5091af08da528ca95e1ca200acdab80cc4c930a5195db0d6faab2"
             ],
             "group": "module:blog:resource-moduleBlogPagination01"
+        },
+        "src/js/resources/_moduleCalendarGrid01.js": {
+            "source": "modules/webadmin/resources/project/src/js/resources/_moduleCalendarGrid01.js",
+            "fingerprints": [
+                "sha256:527e58a315d19f3b9595e0ecd4f1254b5d435e11c81773eba9ef7af6023ac628"
+            ],
+            "group": "module:webadmin:resource-moduleCalendarGrid01"
+        },
+        "src/js/resources/_moduleContacts01.js": {
+            "source": "resources/js/_moduleContacts01.js",
+            "fingerprints": [
+                "sha256:4d6dad6c95ab6a01abf8980da3d4080129454b8d8f43c5e6da45a4c0a3bc22ff"
+            ],
+            "group": "resource:moduleContacts01"
+        },
+        "src/js/resources/_moduleForm01.js": {
+            "source": "resources/js/_moduleForm01.js",
+            "fingerprints": [
+                "sha256:d3574aad888ff700a2316c72ff97f72fd915c66b1b573a24091c2d46b1551f55"
+            ],
+            "group": "resource:moduleForm01"
         },
         "src/js/resources/_moduleFormAuth.js": {
             "source": "resources/js/_moduleFormAuth.js",
@@ -3003,17 +3464,31 @@
             ],
             "group": "resource:moduleFormContact"
         },
+        "src/js/resources/_moduleImageGrid01.js": {
+            "source": "resources/js/_moduleImageGrid01.js",
+            "fingerprints": [
+                "sha256:26391c4a56e60bfc302b57b210925e34efc791cbcbc52070bbfc16184ebcaa48"
+            ],
+            "group": "resource:moduleImageGrid01"
+        },
         "src/js/resources/_moduleVideo01.js": {
             "source": "resources/js/_moduleVideo01.js",
             "fingerprints": [
-                "sha256:17f22d6dec556c68895ae41f4d44f00c9412269129a05ca8d4b525a9089a1178"
+                "sha256:18aca5f6e5b3c784da00bbb8153f998ce121fa6cb3158156e591466e2bda15d9"
             ],
             "group": "resource:moduleVideo01"
         },
         "src/js/resources/_navMegamenu01.js": {
             "source": "resources/js/_navMegamenu01.js",
             "fingerprints": [
-                "sha256:f1ad5e73ccafb65d7c75ba287e72f93b5b7c6b859e126d9fa4f0132f8c0c1a60"
+                "sha256:cbdfe79778f6411b7b388eba90fce79f26880570acc22f4f13be159e4f24e4c6"
+            ],
+            "group": "resource:navMegamenu01"
+        },
+        "src/js/resources/_navMegamenuContext.mjs": {
+            "source": "resources/js/_navMegamenuContext.mjs",
+            "fingerprints": [
+                "sha256:2f5e7dfef56b6f558943889c09a399485ccf4fce2362da88b6aeede1b7631a9c"
             ],
             "group": "resource:navMegamenu01"
         },
@@ -3028,7 +3503,7 @@
         "src/js/resources/_sectionBlogSlider01.js": {
             "source": "modules/blog/resources/project/src/js/resources/_sectionBlogSlider01.js",
             "fingerprints": [
-                "sha256:7ed875600027ad8b57154caa2577aeb0e3bab1ad86ad94f9dda9a0adcca91639"
+                "sha256:0f7f2e605e2ea8061d963a4f589575a1d96dc68a3e6f8807dd60dce854b4356c"
             ],
             "group": "module:blog:resource-sectionBlogSlider01"
         },
@@ -3045,6 +3520,13 @@
                 "sha256:0a10e0d808d1bd9b7c50fc558c10db687986a32f496fc5779668b70dab922ded"
             ],
             "group": "module:blog:resource-sectionBlogStack01"
+        },
+        "src/js/resources/_sectionCalendarSlider01.js": {
+            "source": "modules/webadmin/resources/project/src/js/resources/_sectionCalendarSlider01.js",
+            "fingerprints": [
+                "sha256:b585de564cf7e531f1f31fe1387df6e9a1f5327b0a6e6fdfba5305af63dbf44e"
+            ],
+            "group": "module:webadmin:resource-sectionCalendarSlider01"
         },
         "src/js/resources/_sectionCommerceSlider01.js": {
             "source": "modules/commerce/resources/project/src/js/resources/_sectionCommerceSlider01.js",
@@ -3120,7 +3602,7 @@
         "src/js/resources/_traducciones.js": {
             "source": "resources/js/_traducciones.js",
             "fingerprints": [
-                "sha256:9b359cde545555edaf9fbd0ad267fc79e2910cae54643dfc4452e6ed628e4c64"
+                "sha256:4c84aad4ea356dd36bc5a78b6f73fbd63f362661db2348b230f7ac66d80f3f42"
             ],
             "group": "runtime:translations"
         },
@@ -3162,7 +3644,7 @@
         "src/js/showroom/forms-interactive.js": {
             "source": "src/js/showroom/forms-interactive.js",
             "fingerprints": [
-                "sha256:7a43a9c4ddb2317add469879fa83e805af0c002f2bad77a3b89c723e710c11db"
+                "sha256:db5cebfc1ed173c281950cf654816127201462bad0aedde8a8371a49206df83b"
             ],
             "group": "catalog:showroom"
         },
@@ -3176,7 +3658,7 @@
         "src/js/showroom/heroes.js": {
             "source": "src/js/showroom/heroes.js",
             "fingerprints": [
-                "sha256:2b2a22df8da953b3f33bb83f034338f693477c0e79d3476546167239403acf1d"
+                "sha256:edf8ee6893cb336698ec5e9e89948566acaf0546d93c59ba864339b70abe3fe8"
             ],
             "group": "catalog:showroom"
         },
@@ -3190,7 +3672,7 @@
         "src/js/showroom/modules-sections.js": {
             "source": "src/js/showroom/modules-sections.js",
             "fingerprints": [
-                "sha256:f3d68a5b285941003737942bb7d87d030aa79a9400167fd1bc8f4ad75a713d09"
+                "sha256:1798101be98ee71c1832c179dddcf786d07a3b5f203140271a53b05210f195a0"
             ],
             "group": "catalog:showroom"
         },
@@ -3214,6 +3696,13 @@
                 "sha256:82caa62052f1c81ce9d51c073669127b8a22e822a9e89706e189f3b6c0cb7954"
             ],
             "group": "module:blog:public-article-shell"
+        },
+        "src/scss/calendar.scss": {
+            "source": "modules/webadmin/resources/project/src/scss/calendar.scss",
+            "fingerprints": [
+                "sha256:51cffde45521aebd7cafc5b4391ad19f16df52e1d17f3f10d486f49f0f68811b"
+            ],
+            "group": "module:webadmin:calendar-public-support"
         },
         "src/scss/commerce.scss": {
             "source": "modules/commerce/resources/project/src/scss/commerce.scss",
@@ -3598,7 +4087,7 @@
         "src/scss/resources/_artSlider01.scss": {
             "source": "resources/scss/_artSlider01.scss",
             "fingerprints": [
-                "sha256:230a6e94d4268490143d033246fbed2a7fbb4be8a2bdd92d167fad25ad95059f"
+                "sha256:2b874b1c11f2028ca096b53e71378397b6bed649330daee7121bcb3a87148de4"
             ],
             "group": "resource:artSlider01"
         },
@@ -3627,7 +4116,7 @@
         "src/scss/resources/_artWorksSkew01.scss": {
             "source": "resources/scss/_artWorksSkew01.scss",
             "fingerprints": [
-                "sha256:30911923ce3db240b20b2d97fbfbc381e86633c48855490ba634eaadc07a1063"
+                "sha256:549b37e439d2d4848129140798b2fd0b37ed83f4217d76c6917f3be67c068b04"
             ],
             "group": "resource:artWorksSkew01"
         },
@@ -3645,10 +4134,17 @@
             ],
             "group": "resource:cursorTracking"
         },
+        "src/scss/resources/_footerClub01.scss": {
+            "source": "resources/scss/_footerClub01.scss",
+            "fingerprints": [
+                "sha256:f8b7559f63631fb1d178d77974abb98c46b182ec52e3105f1f4012a67b803340"
+            ],
+            "group": "resource:footerClub01"
+        },
         "src/scss/resources/_footerInfo01.scss": {
             "source": "resources/scss/_footerInfo01.scss",
             "fingerprints": [
-                "sha256:3af337a891d05759aa9d1834a0998840a32f63f8b760216ede7003b9297b9b3e"
+                "sha256:2026a21694565d4d45a44dc33b0fe5134947d23c5a3cbb49a72fdd0d1ef895aa"
             ],
             "group": "resource:footerInfo01"
         },
@@ -3712,9 +4208,30 @@
         "src/scss/resources/_hero07.scss": {
             "source": "resources/scss/_hero07.scss",
             "fingerprints": [
-                "sha256:8e12e89090e7fad1107a62ef9f9e8309b9a84c6f240526ea0cff8bba3bfc6455"
+                "sha256:440dffba3a992e444088f507d69d542ddf069e041fdef56d08a1097ef6e8029c"
             ],
             "group": "resource:hero07"
+        },
+        "src/scss/resources/_heroCalendar01.scss": {
+            "source": "modules/webadmin/resources/project/src/scss/resources/_heroCalendar01.scss",
+            "fingerprints": [
+                "sha256:aca0ccb0030d179c4bb425f184579ec658b8e90d7bed43954b67f8bfcd9f25f7"
+            ],
+            "group": "module:webadmin:resource-heroCalendar01"
+        },
+        "src/scss/resources/_heroSports01.scss": {
+            "source": "resources/scss/_heroSports01.scss",
+            "fingerprints": [
+                "sha256:a129028992fdc7d80f8e5ecfe6d0dc6474135b3c2edf0fd807f02b973a589720"
+            ],
+            "group": "resource:heroSports01"
+        },
+        "src/scss/resources/_moduleBirthCategory01.scss": {
+            "source": "resources/scss/_moduleBirthCategory01.scss",
+            "fingerprints": [
+                "sha256:3e358dfb0c9ff1c3e74d73e2f33ffa7cc10bf628ae1dbc1cf018ce6aab3fb5f4"
+            ],
+            "group": "resource:moduleBirthCategory01"
         },
         "src/scss/resources/_moduleBlogArchive01.scss": {
             "source": "modules/blog/resources/project/src/scss/resources/_moduleBlogArchive01.scss",
@@ -3740,7 +4257,7 @@
         "src/scss/resources/_moduleBlogGrid02.scss": {
             "source": "modules/blog/resources/project/src/scss/resources/_moduleBlogGrid02.scss",
             "fingerprints": [
-                "sha256:1003c7c2043ec3c8195d08743504f43ced6d7840a1d454700ed67416ccbd957b"
+                "sha256:7276cfde5e1be28df5a55e433fbb9eb16bc58ed02c0912d166172b9db1f571fc"
             ],
             "group": "module:blog:resource-moduleBlogGrid02"
         },
@@ -3776,7 +4293,7 @@
         "src/scss/resources/_moduleButtonType02.scss": {
             "source": "resources/scss/_moduleButtonType02.scss",
             "fingerprints": [
-                "sha256:69e47beda6819faa0239c7c8e6640e163ec427a550d7cd2a89866e0d203ff0ba"
+                "sha256:03bd0d323e98a992d8c4f3e97fa69cfa19b42e6437d9c50fbefa5d1070f4f85b"
             ],
             "group": "resource:moduleButtonType02"
         },
@@ -3793,6 +4310,41 @@
                 "sha256:02daf525a03fbc103299daf9ebadc1bd862b2f43fa6dd68df1bb04896b0076ba"
             ],
             "group": "resource:moduleButtonType04"
+        },
+        "src/scss/resources/_moduleCalendarGrid01.scss": {
+            "source": "modules/webadmin/resources/project/src/scss/resources/_moduleCalendarGrid01.scss",
+            "fingerprints": [
+                "sha256:48b68ee5214a4344243331c331fd2cb1ce0b0d778259331d06e86d8385c538cb"
+            ],
+            "group": "module:webadmin:resource-moduleCalendarGrid01"
+        },
+        "src/scss/resources/_moduleContacts01.scss": {
+            "source": "resources/scss/_moduleContacts01.scss",
+            "fingerprints": [
+                "sha256:75e6fcebc7abd51da8b0e4a47ed6726d4891178960567c3ea8dbab86b5fac2c2"
+            ],
+            "group": "resource:moduleContacts01"
+        },
+        "src/scss/resources/_moduleEditorialBody01.scss": {
+            "source": "resources/scss/_moduleEditorialBody01.scss",
+            "fingerprints": [
+                "sha256:9a5a432b2574b0a8ef7aee5cd39ec7fa6d2766286f7bb6f9d0bdda5f99e8b254"
+            ],
+            "group": "resource:moduleEditorialBody01"
+        },
+        "src/scss/resources/_moduleEditorialTable01.scss": {
+            "source": "resources/scss/_moduleEditorialTable01.scss",
+            "fingerprints": [
+                "sha256:c06f2b9769a5400977cf751bf5990698e8a45f3c3ac4012549961e1e7d815374"
+            ],
+            "group": "resource:moduleEditorialTable01"
+        },
+        "src/scss/resources/_moduleForm01.scss": {
+            "source": "resources/scss/_moduleForm01.scss",
+            "fingerprints": [
+                "sha256:8d2718bda9524d7dbfa156506da0d090409c9ac9b088f82891567e374fb9d292"
+            ],
+            "group": "resource:moduleForm01"
         },
         "src/scss/resources/_moduleFormAuth.scss": {
             "source": "resources/scss/_moduleFormAuth.scss",
@@ -3902,7 +4454,7 @@
         "src/scss/resources/_moduleH1Type04.scss": {
             "source": "resources/scss/_moduleH1Type04.scss",
             "fingerprints": [
-                "sha256:bd5df93c8a33a7d19ef8ac2453ee9cad076e890c4b8425b3fc55bc531bbd5c44"
+                "sha256:4c6fcdc1a4a704119fa333c2f560161be7efbed09a030800c55ccd5feddbe75e"
             ],
             "group": "resource:moduleH1Type04"
         },
@@ -3920,11 +4472,17 @@
             ],
             "group": "resource:moduleH2Type02"
         },
+        "src/scss/resources/_moduleImageGrid01.scss": {
+            "source": "resources/scss/_moduleImageGrid01.scss",
+            "fingerprints": [
+                "sha256:4f1183d6c37d294ad359bc0ae5ac698aa054471f9c81dd0c4bf98b36f8d12ddc"
+            ],
+            "group": "resource:moduleImageGrid01"
+        },
         "src/scss/resources/_moduleImgType01.scss": {
             "source": "resources/scss/_moduleImgType01.scss",
             "fingerprints": [
-                "sha256:7a126aa3439a6c011aa8b3d14160dd4f2cee8aef76189ca28fde4adb65cfbdc4",
-                "sha256:e69b9d1872b30044085a7652c2a38a7eac6ab2a81316f52cfb1072fe866e04d8"
+                "sha256:616c699fc1f30c8d6365b8a5e49f0c629c0c7e5b73d2ce37dde56a08970a1220"
             ],
             "group": "resource:moduleImgType01"
         },
@@ -3949,6 +4507,13 @@
             ],
             "group": "resource:moduleLoader01"
         },
+        "src/scss/resources/_moduleMap01.scss": {
+            "source": "resources/scss/_moduleMap01.scss",
+            "fingerprints": [
+                "sha256:bb0c802d27df03fa20c7e38843ebaebbf12f23f3d3534ae530c0e0cf13674c16"
+            ],
+            "group": "resource:moduleMap01"
+        },
         "src/scss/resources/_moduleParrafo01.scss": {
             "source": "resources/scss/_moduleParrafo01.scss",
             "fingerprints": [
@@ -3963,6 +4528,13 @@
                 "sha256:5f700e65ac925debc3bae489c21bddb23f86c3f84bce9f25a50f5d10cff955b5"
             ],
             "group": "resource:modulePassChecker"
+        },
+        "src/scss/resources/_moduleSportsFixtures01.scss": {
+            "source": "resources/scss/_moduleSportsFixtures01.scss",
+            "fingerprints": [
+                "sha256:39f82493859fd416c89f13f88ca8f66947431d6345fb21e4e455d33e82aa9a6c"
+            ],
+            "group": "resource:moduleSportsFixtures01"
         },
         "src/scss/resources/_moduleTable01.scss": {
             "source": "resources/scss/_moduleTable01.scss",
@@ -3982,14 +4554,14 @@
         "src/scss/resources/_moduleVideo01.scss": {
             "source": "resources/scss/_moduleVideo01.scss",
             "fingerprints": [
-                "sha256:69463581844489a390fb4f4eb2e54841b0475c1927e99423d15360bc505e5efc"
+                "sha256:47072dbc37e6b5058a4f3376c089bb4feac7d25c90fc3443b9efb1292c2ec40a"
             ],
             "group": "resource:moduleVideo01"
         },
         "src/scss/resources/_navMegamenu01.scss": {
             "source": "resources/scss/_navMegamenu01.scss",
             "fingerprints": [
-                "sha256:e95b2cb9b254d8ddd95195374588c1cb64b9625c60cf64f8943f58ee14bbc92b"
+                "sha256:1c1ed5bbda649d9ed05fc84e9c4ca31f6aa60f07b02780d945715feb93deab0f"
             ],
             "group": "resource:navMegamenu01"
         },
@@ -4069,14 +4641,14 @@
         "src/scss/resources/_sectionBlogSlider01.scss": {
             "source": "modules/blog/resources/project/src/scss/resources/_sectionBlogSlider01.scss",
             "fingerprints": [
-                "sha256:0be47047a5e7b0005dd2181b9bb5565185747caf7144c8db83ab46a3fd7403a3"
+                "sha256:b2e4ec42d62a9c9066de186b9fe172162710b4b23ab8d1495260bb24344d5826"
             ],
             "group": "module:blog:resource-sectionBlogSlider01"
         },
         "src/scss/resources/_sectionBlogSlider02.scss": {
             "source": "modules/blog/resources/project/src/scss/resources/_sectionBlogSlider02.scss",
             "fingerprints": [
-                "sha256:0e9a4d98330c3ec7d5c04770ace952c78e9fd3a606874ff02110248136a37ea1"
+                "sha256:411a8508efa3e77a8fbb050a5490039412c608ba29656132475e448a8fcc8903"
             ],
             "group": "module:blog:resource-sectionBlogSlider02"
         },
@@ -4086,6 +4658,27 @@
                 "sha256:ddaf529592c35f2906ef5e2b361261cc0e6484b1b381851666fcf1ca5266821d"
             ],
             "group": "module:blog:resource-sectionBlogStack01"
+        },
+        "src/scss/resources/_sectionCalendar01.scss": {
+            "source": "modules/webadmin/resources/project/src/scss/resources/_sectionCalendar01.scss",
+            "fingerprints": [
+                "sha256:0867a1fb08fe268a66a8bb3121e39a5c3ff3630e23c8a63018886ce23c0a0d98"
+            ],
+            "group": "module:webadmin:resource-sectionCalendar01"
+        },
+        "src/scss/resources/_sectionCalendarEvent01.scss": {
+            "source": "modules/webadmin/resources/project/src/scss/resources/_sectionCalendarEvent01.scss",
+            "fingerprints": [
+                "sha256:3e340ca07c545becbf3dcc50c1cf3b662c6dc0891fbed4ef044e99005223e5f0"
+            ],
+            "group": "module:webadmin:resource-sectionCalendarEvent01"
+        },
+        "src/scss/resources/_sectionCalendarSlider01.scss": {
+            "source": "modules/webadmin/resources/project/src/scss/resources/_sectionCalendarSlider01.scss",
+            "fingerprints": [
+                "sha256:1a84c19a7e1a41fa85837e90434d332ac0640f6761cf4642eb13f42544da452d"
+            ],
+            "group": "module:webadmin:resource-sectionCalendarSlider01"
         },
         "src/scss/resources/_sectionCommerceCatalog01.scss": {
             "source": "modules/commerce/resources/project/src/scss/resources/_sectionCommerceCatalog01.scss",
@@ -4121,6 +4714,27 @@
                 "sha256:d01faf08ffaba6a5d4a447391b78765d64194c1f10b1720bf73e541c90763547"
             ],
             "group": "resource:sectionDiskSlider01"
+        },
+        "src/scss/resources/_sectionDocumentLibrary01.scss": {
+            "source": "resources/scss/_sectionDocumentLibrary01.scss",
+            "fingerprints": [
+                "sha256:787e480a70c2b5654fe0f08ac6406cdecc6039f6fe65c069c243443ab19035a1"
+            ],
+            "group": "resource:sectionDocumentLibrary01"
+        },
+        "src/scss/resources/_sectionEditorial01.scss": {
+            "source": "resources/scss/_sectionEditorial01.scss",
+            "fingerprints": [
+                "sha256:ae55c900b199bd21ac61d3c6cca953cc50ac32f84302ef64a592a49b72499e1f"
+            ],
+            "group": "resource:sectionEditorial01"
+        },
+        "src/scss/resources/_sectionEventAgenda01.scss": {
+            "source": "resources/scss/_sectionEventAgenda01.scss",
+            "fingerprints": [
+                "sha256:9f8467bd25439c35d4e3e53be62578c4450190adbabd1c8a6638c806ddec1ef8"
+            ],
+            "group": "resource:sectionEventAgenda01"
         },
         "src/scss/resources/_sectionHScroll01.scss": {
             "source": "resources/scss/_sectionHScroll01.scss",
@@ -4182,14 +4796,14 @@
         "src/scss/showroom/common.scss": {
             "source": "src/scss/showroom/common.scss",
             "fingerprints": [
-                "sha256:4548732f348aed717c9bb071db502a7f4286db4b0f7333d4490ec8789c2996f1"
+                "sha256:f8bab7b5ea3974d9f76c2cd9bccc9853ee9ffb4040b3a1a507b61feec01a618f"
             ],
             "group": "catalog:showroom"
         },
         "src/scss/showroom/forms-interactive.scss": {
             "source": "src/scss/showroom/forms-interactive.scss",
             "fingerprints": [
-                "sha256:2fef6ea3774af891bbffab80c0dc1d110eb976f0d2be7e6915520d8ac34b3706"
+                "sha256:cf4bf7e32c55d7905d6910df425fd0223d0759d5df92d7956ac38f52126399e0"
             ],
             "group": "catalog:showroom"
         },
@@ -4203,7 +4817,7 @@
         "src/scss/showroom/heroes.scss": {
             "source": "src/scss/showroom/heroes.scss",
             "fingerprints": [
-                "sha256:4e7b6ca8b41ef0d3ca1e351262e65c65cc3a1f3ff6bcca3571ca26da7eafe036"
+                "sha256:183740219ab591c1ee6fb80470c79897f2f1462dd6aa67057069c503a7d300c0"
             ],
             "group": "catalog:showroom"
         },
@@ -4217,7 +4831,7 @@
         "src/scss/showroom/modules-sections.scss": {
             "source": "src/scss/showroom/modules-sections.scss",
             "fingerprints": [
-                "sha256:a57acd7883eac2bfeaabe1b6856e6d7396c2cb8a430cd87c01d125e7e8e35a85"
+                "sha256:102244bbb01c2901fd2aff53f9f4b3cc975e8e166a2c792c190bd31c929abc1f"
             ],
             "group": "catalog:showroom"
         },

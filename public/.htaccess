@@ -79,6 +79,10 @@ RewriteRule ^ index.php [L,QSA]
     <FilesMatch "^(?:sitemap\.xml|robots\.txt)$">
         ExpiresActive Off
     </FilesMatch>
+    # PHP/HTML conservan la política de caché de la aplicación.
+    <FilesMatch "\.(?:php|html?)$">
+        ExpiresActive Off
+    </FilesMatch>
 </IfModule>
 
 <IfModule mod_headers.c>

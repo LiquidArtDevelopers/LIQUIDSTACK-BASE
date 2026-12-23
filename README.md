@@ -19,6 +19,16 @@ repositorio sin copiar código privado de otro cliente.
 - `example_liquidstack_dev.sql`, un snapshot demostrativo de la base modular.
 - Pruebas de contrato propias del starter.
 
+## Adopción de Core 1.37
+
+WebAdmin incluye Calendar y Forms. El showroom presenta los recursos visuales, los cinco componentes de Calendar y un ejemplo condicional en `/es/showroom/forms-interactive` y `/eu/showroom/forms-interactive`. La demostración registra `conditional_example` y valida las reglas sin enviar mensajes. Usa datos ficticios. El formulario requiere que las migraciones de WebAdmin estén al día si el módulo está activo. Mantén las rutas POST de envío y edición en `App/config/routes/post.php`.
+
+El snapshot incluido permite probar también una actualización. Tras importarlo revisa el plan y aplica las migraciones 0006, 0007 y 0008. La última modifica restricciones y exige confirmar antes una copia restaurable. Consulta el procedimiento de migraciones de este manual.
+
+Accounts queda disponible mediante `composer require liquidstack/accounts`. Genera una clave independiente para `LIQUIDSTACK_ACCOUNTS_SECURITY_KEY` y configura páginas, roles y proveedor en el proyecto. El acceso privado tiene sesión independiente de WebAdmin.
+
+Las rutas ES y EU comparten `translation_key`. La cabecera comunica sus equivalencias al navegador y cada vista puede activar el cambio reactivo con `$languageReactive`. El valor de `$languageDocumentCache` se deja desactivado por defecto. La barra final y el prefijo del idioma principal son configurables en el entorno. Comprueba los enlaces y los canónicos tras cualquier cambio de política.
+
 La base de datos, usuarios, correo, dominios, branding, navegación, copy y
 credenciales reales siempre pertenecen al proyecto consumidor. CORE no los
 inventa ni los toma de AIWA o ARRO.
@@ -784,7 +794,7 @@ disponibles para el tema del consumidor.
 Para actualizar todo el código físico LiquidStack ya seleccionado:
 
 ```powershell
-composer require "liquidstack/core:^1.35" --with-all-dependencies
+composer require "liquidstack/core:^1.37" --with-all-dependencies
 ```
 
 No hace falta actualizar Blog, WebAdmin o Commerce por separado: comparten la
@@ -797,7 +807,7 @@ Para separar la resolución de dependencias de la escritura de ficheros
 gestionados y revisar el lote antes de aplicarlo:
 
 ```powershell
-composer require "liquidstack/core:^1.35" --with-all-dependencies `
+composer require "liquidstack/core:^1.37" --with-all-dependencies `
     --no-plugins --no-scripts
 composer liquidstack:sync --plan
 composer liquidstack:sync --dry-run --format=json
