@@ -58,41 +58,25 @@ final class CommerceContractTest extends TestCase
 
     public function testCanonicalCommerceResourceBackpackIsComplete(): void
     {
-        $files = [
-            'App/app/_moduleCommercePublic.php',
-            'App/app/commerce/CommercePresentationAdapter.php',
-            'App/config/languages/commerce/en.json',
-            'App/config/languages/commerce/es.json',
-            'App/config/languages/commerce/eu.json',
-            'App/config/modules/commerce.php',
-            'App/controllers/_moduleCommerceResources.php',
-            'App/controllers/artCommerceItem01.php',
+        $manifest = $this->json('vendor/liquidstack/core/modules/commerce/module.json');
+        $targets = array_column($manifest['project_files'], 'target');
+        self::assertNotEmpty($targets);
+        self::assertCount(count($targets), array_unique($targets));
+
+        foreach ([
             'App/controllers/sectionCommerceCatalog01.php',
             'App/controllers/sectionCommerceInquiry01.php',
-            'App/templates/_artCommerceItem01.html',
-            'App/templates/_sectionCommerceCatalog01.html',
-            'App/templates/_sectionCommerceInquiry01.html',
-            'App/views/showroom/_commerce.php',
-            'App/views/commerce.php',
-            'App/views/commerce-inquiry.php',
-            'App/views/commerce-item.php',
-            'src/js/commerce.js',
-            'src/js/commerceInquiry.js',
-            'src/js/commerceItem.js',
-            'src/js/resources/_commerce.js',
-            'src/js/showroom/commerce.js',
-            'src/scss/commerce.scss',
-            'src/scss/commerceInquiry.scss',
-            'src/scss/commerceItem.scss',
-            'src/scss/resources/_artCommerceItem01.scss',
-            'src/scss/resources/_sectionCommerceCatalog01.scss',
-            'src/scss/resources/_sectionCommerceInquiry01.scss',
-            'src/scss/showroom/commerce.scss',
-        ];
-
-        self::assertCount(29, $files);
-        foreach ($files as $file) {
-            self::assertFileExists($this->root . '/' . $file);
+            'App/controllers/artCommerceItem01.php',
+            'App/controllers/sectionCommerceStock01.php',
+            'App/app/commerce/CommerceStockCard.php',
+            'App/templates/_sectionCommerceStock01.html',
+            'src/scss/resources/_sectionCommerceStock01.scss',
+            'src/js/resources/_sectionCommerceStock01.js',
+        ] as $required) {
+            self::assertContains($required, $targets);
+        }
+        foreach ($targets as $target) {
+            self::assertFileExists($this->root . '/' . $target);
         }
     }
 

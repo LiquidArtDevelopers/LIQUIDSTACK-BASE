@@ -1,5 +1,20 @@
 # LiquidStack BASE
 
+## Primera lectura antes de desarrollar
+
+Al crear un proyecto, sigue la instalación de esta guía. Composer distribuye
+las skills de CORE en `.codex/skills`. Antes de modificar una vista, lee
+[`AGENTS.md`](AGENTS.md), [`dev-stack`](.codex/skills/dev-stack/SKILL.md) y
+las guías de los módulos instalados. Comprueba este paso también al actualizar.
+
+Arranca la aplicación con `npm run lad` y comprueba la página de referencia
+y el showroom. Conserva los comportamientos de BASE, incluidos el scroll
+suave, el cursor y las ondas de clic. Construye con los snippets, controladores,
+templates, catálogos y entradas SCSS y JS del stack. Las mejoras reutilizables
+se prueban primero en LAB. La guía de
+[promoción](.codex/skills/liquidstack-resource-migration/SKILL.md) explica
+cómo comprobar la compatibilidad con los demás consumidores.
+
 BASE es el starter neutro para crear proyectos LiquidStack. Contiene la
 estructura que pertenece al proyecto consumidor y selecciona, por defecto, el
 paquete físico `liquidstack/core` junto con WebAdmin, Blog y Commerce.
@@ -19,7 +34,22 @@ repositorio sin copiar código privado de otro cliente.
 - `example_liquidstack_dev.sql`, un snapshot demostrativo de la base modular.
 - Pruebas de contrato propias del starter.
 
-## Adopción de Core 1.38
+## Adopción de Core 1.39
+
+Commerce incorpora `sectionCommerceStock01` para mostrar hasta tres productos
+en una página sin montar un catálogo con filtros. El ejemplo de
+`/es/showroom/commerce` usa datos de demostración y no modifica la cesta.
+En las vistas públicas, pasar los modelos de Commerce y los identificadores
+de la selección del visitante. El soporte de cada proyecto obtiene esos
+datos fuera del controlador visual. No se requieren cambios en las vistas
+existentes, la configuración de correo ni la base de datos.
+
+Al actualizar un consumidor con extensiones de LAB, comparar las piezas
+locales con el plan de Composer antes de retirarlas. Si CORE cubre la misma
+función, conservar los adaptadores propios y comprobar que el showroom y
+los inicializadores solo se registran una vez.
+
+## Cambios anteriores de Core 1.38
 
 WebAdmin permite gestionar importes desde **Herramientas → Tarifas**. El apartado
 aparece al configurar los grupos de cada proyecto en `App/config/webadmin-rates.php`.
@@ -91,6 +121,15 @@ WebAdmin sobre MySQL/MariaDB necesita, como mínimo:
 - `pdo_mysql`;
 - soporte de Argon2id;
 - `zend.exception_ignore_args=On`.
+
+En [Dinahosting](https://dinahosting.com/ayuda/como-modificar-parametros-php/)
+incluye el archivo oculto `public/.php.ini` junto a `index.php` en la raíz
+web efectiva, habitualmente `www`. WebAdmin lo crea si falta y respeta el
+contenido de las instalaciones existentes. Comprueba en el PHP que sirve
+la web que `zend.exception_ignore_args` está activo. La comprobación de la
+consola solo cubre la CLI. Si el proveedor ignora el archivo, solicita el
+ajuste a soporte. No guardes secretos en él. Incluye también `.htaccess`
+para impedir que Apache entregue el archivo por HTTP.
 
 Los requisitos de Media son adicionales: `fileinfo`, Imagick con AVIF y límites
 de subida adecuados. Que falte uno de ellos no significa que haya que ejecutar
@@ -807,7 +846,7 @@ disponibles para el tema del consumidor.
 Para actualizar todo el código físico LiquidStack ya seleccionado:
 
 ```powershell
-composer require "liquidstack/core:^1.38" --with-all-dependencies
+composer require "liquidstack/core:^1.39" --with-all-dependencies
 ```
 
 No hace falta actualizar Blog, WebAdmin o Commerce por separado: comparten la
@@ -820,7 +859,7 @@ Para separar la resolución de dependencias de la escritura de ficheros
 gestionados y revisar el lote antes de aplicarlo:
 
 ```powershell
-composer require "liquidstack/core:^1.38" --with-all-dependencies `
+composer require "liquidstack/core:^1.39" --with-all-dependencies `
     --no-plugins --no-scripts
 composer liquidstack:sync --plan
 composer liquidstack:sync --dry-run --format=json

@@ -5,6 +5,18 @@ fichero. BASE tiene un ciclo SemVer independiente de CORE.
 
 ## [Unreleased]
 
+## [1.7.0] - 2026-12-24
+
+### Añadido
+
+- El catálogo de Commerce incluye la sección de productos destacados con acciones de lista de interés y un ejemplo sin envíos en el showroom.
+- El arranque del proyecto incluye las guías de construcción y de migración antes de personalizar las vistas. Las guías identifican el soporte PHP por recurso y las pruebas de compatibilidad que requiere una promoción.
+- La guía de instalación explica cómo activar `zend.exception_ignore_args` para PHP web en Dinahosting. La configuración de Apache bloquea la descarga de `.php.ini`.
+
+### Actualización
+
+- El mínimo de CORE pasa a 1.39.0. Se conservan los selectores de módulos, la configuración del consumidor y el flujo de consultas sin pago.
+
 ## [1.6.1] - 2026-12-24
 
 ### Corregido

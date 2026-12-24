@@ -1,5 +1,8 @@
 RewriteEngine On
 
+# PHP lee el fichero de configuración del hosting desde el disco.
+RewriteRule ^\.php\.ini(?:/|$) - [F,NC]
+
 # BASE no fuerza un host de cliente ni HTTPS. Configura la redirección
 # canónica en el proyecto o en el proxy/servidor de producción.
 

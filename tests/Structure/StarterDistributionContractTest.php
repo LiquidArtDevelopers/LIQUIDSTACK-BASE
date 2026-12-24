@@ -13,6 +13,17 @@ final class StarterDistributionContractTest extends TestCase
         $this->root = dirname(__DIR__, 2);
     }
 
+    public function testWebAdminIncludesTheWebPhpSettingAndBlocksItsDownload(): void
+    {
+        $public = $this->root . '/public/';
+        self::assertFileExists($public . '.php.ini');
+        $settings = parse_ini_file($public . '.php.ini', false, INI_SCANNER_TYPED);
+        self::assertTrue($settings['zend.exception_ignore_args'] ?? false);
+
+        $apache = (string) file_get_contents($public . '.htaccess');
+        self::assertStringContainsString('RewriteRule ^\.php\.ini(?:/|$) - [F,NC]', $apache);
+    }
+
     public function testComposerDeclaresAnInstallableProjectWithoutAutomaticBootstrap(): void
     {
         $composer = $this->readJson('composer.json');
@@ -23,7 +34,7 @@ final class StarterDistributionContractTest extends TestCase
         self::assertSame('*', $composer['require']['ext-dom'] ?? null);
         self::assertSame('*', $composer['require']['ext-pdo_mysql'] ?? null);
         $coreConstraint = $composer['require']['liquidstack/core'] ?? null;
-        self::assertSame('^1.38', $coreConstraint);
+        self::assertSame('^1.39', $coreConstraint);
         self::assertStringStartsWith('^', $coreConstraint);
         self::assertSame('*', $composer['require']['liquidstack/webadmin'] ?? null);
         self::assertSame('*', $composer['require']['liquidstack/blog'] ?? null);
@@ -155,7 +166,7 @@ final class StarterDistributionContractTest extends TestCase
         $coreVersion = ltrim((string) (
             $packages['liquidstack/core']['version'] ?? ''
         ), 'v');
-        self::assertTrue(version_compare($coreVersion, '1.38.0', '>='));
+        self::assertTrue(version_compare($coreVersion, '1.39.0', '>='));
         self::assertTrue(version_compare($coreVersion, '2.0.0', '<'));
         self::assertMatchesRegularExpression(
             '/^[0-9a-f]{40}$/D',

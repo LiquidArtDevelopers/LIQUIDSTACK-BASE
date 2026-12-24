@@ -79,6 +79,13 @@
             ],
             "group": "module:commerce:commerce-public-support"
         },
+        "App/app/commerce/CommerceStockCard.php": {
+            "source": "modules/commerce/resources/project/App/app/commerce/CommerceStockCard.php",
+            "fingerprints": [
+                "sha256:6623d830100a5701b0f899aadd279700f07b8b8c171d713286c3ae460ad11eff"
+            ],
+            "group": "module:commerce:showroom-hooks"
+        },
         "App/app/formContact.php": {
             "source": "stubs/App/app/formContact.php",
             "fingerprints": [
@@ -1063,7 +1070,7 @@
         "App/controllers/sectionCommerceInquiry01.php": {
             "source": "modules/commerce/resources/project/App/controllers/sectionCommerceInquiry01.php",
             "fingerprints": [
-                "sha256:05db6a1742424f062c68badab72430dc04eddaa84dd240e89de1b5ff66745686"
+                "sha256:640c7f4be9e205e12c6637913f63300e6c87de0e95c1a88d65187a77b71262eb"
             ],
             "group": "module:commerce:resource-sectionCommerceInquiry01"
         },
@@ -1073,6 +1080,13 @@
                 "sha256:b78d3673cc97179735a07fbaa0963af621e475909872e53ff09840e0eba5ea4c"
             ],
             "group": "module:commerce:resource-sectionCommerceSlider01"
+        },
+        "App/controllers/sectionCommerceStock01.php": {
+            "source": "modules/commerce/resources/project/App/controllers/sectionCommerceStock01.php",
+            "fingerprints": [
+                "sha256:7f7cb5c859cba785f551fc50cfe501614360973572aa5657b42d17eb36c8f693"
+            ],
+            "group": "module:commerce:showroom-hooks"
         },
         "App/controllers/sectionDiskSlider01.php": {
             "source": "stubs/App/controllers/sectionDiskSlider01.php",
@@ -2071,6 +2085,48 @@
             ],
             "group": "module:commerce:resource-sectionCommerceSlider01"
         },
+        "App/templates/_sectionCommerceStock01.html": {
+            "source": "modules/commerce/resources/project/App/templates/_sectionCommerceStock01.html",
+            "fingerprints": [
+                "sha256:9154b74a3db3a7742d8f0e5d75deacaca74d15e9dd7ea63c693ee3b45c0c5c3a"
+            ],
+            "group": "module:commerce:showroom-hooks"
+        },
+        "App/templates/_sectionCommerceStock01Button.html": {
+            "source": "modules/commerce/resources/project/App/templates/_sectionCommerceStock01Button.html",
+            "fingerprints": [
+                "sha256:d8c2c4c4f69ed8597e3cf85359c5212d64cccff3cedbb096f3a5f187baae00db"
+            ],
+            "group": "module:commerce:showroom-hooks"
+        },
+        "App/templates/_sectionCommerceStock01Card.html": {
+            "source": "modules/commerce/resources/project/App/templates/_sectionCommerceStock01Card.html",
+            "fingerprints": [
+                "sha256:70e8f05c8a5106c6f1b8ee29f4a1ed085de10948decd5b772dc7b2aeda3b3a1f"
+            ],
+            "group": "module:commerce:showroom-hooks"
+        },
+        "App/templates/_sectionCommerceStock01Empty.html": {
+            "source": "modules/commerce/resources/project/App/templates/_sectionCommerceStock01Empty.html",
+            "fingerprints": [
+                "sha256:2c34dfaeb2e50f38f096d9317a2c42c03fa3c1c89490884952fa03658b2fb4c2"
+            ],
+            "group": "module:commerce:showroom-hooks"
+        },
+        "App/templates/_sectionCommerceStock01Form.html": {
+            "source": "modules/commerce/resources/project/App/templates/_sectionCommerceStock01Form.html",
+            "fingerprints": [
+                "sha256:8876944ee787b9c7756e0d8a2a7ec42a6d392b9cc2f3f451b42b2a91ed3811a2"
+            ],
+            "group": "module:commerce:showroom-hooks"
+        },
+        "App/templates/_sectionCommerceStock01Image.html": {
+            "source": "modules/commerce/resources/project/App/templates/_sectionCommerceStock01Image.html",
+            "fingerprints": [
+                "sha256:ae2450f1f051387365746766943dae4cf61c73354e460ab855d4ff0b3139ab78"
+            ],
+            "group": "module:commerce:showroom-hooks"
+        },
         "App/templates/_sectionDiskSlider01.html": {
             "source": "stubs/App/templates/_sectionDiskSlider01.html",
             "fingerprints": [
@@ -2165,7 +2221,7 @@
         "App/tools/update-languages.php": {
             "source": "stubs/App/tools/update-languages.php",
             "fingerprints": [
-                "sha256:8252c3eb50e5404551d12a976d1d9fcace0bbbf15a31376ed3fcaf9389b82a02"
+                "sha256:faf4d7f19ef8606b83105a943a3ee82c6d82fdb395f5b3f43661576670e280b3"
             ],
             "group": null
         },
@@ -2186,7 +2242,7 @@
         "App/views/blog-article.php": {
             "source": "modules/blog/resources/project/App/views/blog-article.php",
             "fingerprints": [
-                "sha256:be8a4d1fea8b98ff9a2937f788891991e9f9c7d02d5409bf0b1b075c68271069"
+                "sha256:d6d3685364ff887017c6f4ea853e3c7a6efc99d71343ff307e104311c4c01c53"
             ],
             "group": "module:blog:public-article-shell"
         },
@@ -2242,7 +2298,7 @@
         "App/views/showroom/_commerce.php": {
             "source": "modules/commerce/resources/project/App/views/showroom/_commerce.php",
             "fingerprints": [
-                "sha256:2faf9bb9331ab9bb77bdfcf490a3b145561b6489314141940afb596940468621"
+                "sha256:50418ef42455da550a15186cf5e8e2b2c66c3c4129a147ba3c0d31fc6f97a394"
             ],
             "group": "module:commerce:showroom-hooks"
         },
@@ -3252,7 +3308,7 @@
         "src/js/resources/_commerce.js": {
             "source": "modules/commerce/resources/project/src/js/resources/_commerce.js",
             "fingerprints": [
-                "sha256:22822d11b150fd586ff408f45968cbdce1f7ce9f30f92a2ace1141d1894699c6"
+                "sha256:25182a17ce12e02eb85a38a9c56759ea532276884a62459137869613e9dee06c"
             ],
             "group": "module:commerce:commerce-resource-support"
         },
@@ -3549,6 +3605,13 @@
             ],
             "group": "module:commerce:resource-sectionCommerceSlider01"
         },
+        "src/js/resources/_sectionCommerceStock01.js": {
+            "source": "modules/commerce/resources/project/src/js/resources/_sectionCommerceStock01.js",
+            "fingerprints": [
+                "sha256:f8ab67fa51d712714e985263132c90b950f03dbd17c9800f093dcbc678eff633"
+            ],
+            "group": "module:commerce:showroom-hooks"
+        },
         "src/js/resources/_sectionDiskSlider01.js": {
             "source": "resources/js/_sectionDiskSlider01.js",
             "fingerprints": [
@@ -3644,7 +3707,7 @@
         "src/js/showroom/commerce.js": {
             "source": "modules/commerce/resources/project/src/js/showroom/commerce.js",
             "fingerprints": [
-                "sha256:d966709d722e3a8da3e75fb7e04aaf041ac19683f4cb44d05868ad15eecacb35"
+                "sha256:2b443f8cdc804dd4913f9e4f30f8d4fe9f2938c238583500c582c29fb9a6804c"
             ],
             "group": "module:commerce:showroom-hooks"
         },
@@ -4722,6 +4785,13 @@
             ],
             "group": "module:commerce:resource-sectionCommerceSlider01"
         },
+        "src/scss/resources/_sectionCommerceStock01.scss": {
+            "source": "modules/commerce/resources/project/src/scss/resources/_sectionCommerceStock01.scss",
+            "fingerprints": [
+                "sha256:1e3a12bcfeccc288f12c55db8592b078772e01ba3171b2dd9a282fe8de03b179"
+            ],
+            "group": "module:commerce:showroom-hooks"
+        },
         "src/scss/resources/_sectionDiskSlider01.scss": {
             "source": "resources/scss/_sectionDiskSlider01.scss",
             "fingerprints": [
@@ -4803,7 +4873,7 @@
         "src/scss/showroom/commerce.scss": {
             "source": "modules/commerce/resources/project/src/scss/showroom/commerce.scss",
             "fingerprints": [
-                "sha256:83cb3f28aa4ce31faae2c35d09479d304bb3d0f509996b9972a35876fee80464"
+                "sha256:65cf3c819aef36afa736e0cdfba8d733071786d9ad6bd6ca448be9bff691a3d2"
             ],
             "group": "module:commerce:showroom-hooks"
         },
@@ -4866,7 +4936,7 @@
         "tools/liquidstack/vite/update-languages-plugin.mjs": {
             "source": "stubs/tools/liquidstack/vite/update-languages-plugin.mjs",
             "fingerprints": [
-                "sha256:f4173b553b8b23fb072b72526c9102358ceb3650e3ebc190abac353b78b92f19"
+                "sha256:877a001ed8640d5d6e6b769b9b9fc824932c975b1d607c089c5fe25bcf9b89f7"
             ],
             "group": null
         }
