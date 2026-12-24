@@ -15,3 +15,4 @@ App/tools
 App/bootstrap.php
 /.codex/tmp/
 /.phpunit.result.cache
+/storage/webadmin/rates/

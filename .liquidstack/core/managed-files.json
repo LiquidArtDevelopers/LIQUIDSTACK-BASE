@@ -103,14 +103,14 @@
         "App/app/showroom/calendarDemo.php": {
             "source": "modules/webadmin/resources/project/App/app/showroom/calendarDemo.php",
             "fingerprints": [
-                "sha256:73d3082f052d291a900ffe5cd96167a625386d262219faa18e9332c86b1f1412"
+                "sha256:6a7f5fcd1188a90054502cb8582ca85cb07a8340c22d7b760ff8d6279db9fb18"
             ],
             "group": "module:webadmin:calendar-public-support"
         },
         "App/app/updateLanguage.php": {
             "source": "stubs/App/app/updateLanguage.php",
             "fingerprints": [
-                "sha256:495051768629785667bb347274cec8467a3fec136b61504885ea43b54be0dfd8"
+                "sha256:42ad7a6bdb48c235845f6c0cf6f077edafde770359cf05214167bdccc6301585"
             ],
             "group": "runtime:inline-editor"
         },
@@ -131,7 +131,7 @@
         "App/controllers/_calendarResources.php": {
             "source": "modules/webadmin/resources/project/App/controllers/_calendarResources.php",
             "fingerprints": [
-                "sha256:855d0346dda789fda487428f94d574962387aa40503c7e870922a7baf480aafb"
+                "sha256:21a8d0955b65d13728451a2a92ff15c15816959f8134b66c7dc60dde4f1f3614"
             ],
             "group": "module:webadmin:calendar-public-support"
         },
@@ -727,7 +727,7 @@
         "App/controllers/moduleCalendarGrid01.php": {
             "source": "modules/webadmin/resources/project/App/controllers/moduleCalendarGrid01.php",
             "fingerprints": [
-                "sha256:52aac18bb92dbc0d221fd3b0b0b983adfab29401678156fec9a59c381072e970"
+                "sha256:6f5b55f860103a7b64de6bec6c4716535ea0dd57cf2f2224fcb3adeefecfaf64"
             ],
             "group": "module:webadmin:resource-moduleCalendarGrid01"
         },
@@ -1028,14 +1028,14 @@
         "App/controllers/sectionCalendar01.php": {
             "source": "modules/webadmin/resources/project/App/controllers/sectionCalendar01.php",
             "fingerprints": [
-                "sha256:263d3ec7c0cb293714b7ee71cbe297249ad23f10a2582b8105d35eeef8a889a2"
+                "sha256:7c5a683778730d40896d1668b26607ea8e151020745afe7ccfdab4ca7b1b2559"
             ],
             "group": "module:webadmin:resource-sectionCalendar01"
         },
         "App/controllers/sectionCalendarEvent01.php": {
             "source": "modules/webadmin/resources/project/App/controllers/sectionCalendarEvent01.php",
             "fingerprints": [
-                "sha256:408d01a1186bdaa82c81362e1cb334f7202a0f712a110a609af64ac1ab77a4a5"
+                "sha256:fd7d935b7bda9639e2406e37feb273fc7938651ae5a6976d3416fff8228bca84"
             ],
             "group": "module:webadmin:resource-sectionCalendarEvent01"
         },
@@ -2991,14 +2991,14 @@
         "public/assets/modules/webadmin/webadmin-calendar.css": {
             "source": "modules/webadmin/published/assets/webadmin-calendar.css",
             "fingerprints": [
-                "sha256:f8276ec4e009ae1fb3235375563c1b6668b11f73f4b4473e0696a3ee942b7bc4"
+                "sha256:d44feadaf4ff71e22750b09b89246345738eebad0c9965111b13fd8ca2cc4e29"
             ],
             "group": "module:webadmin:public/assets/modules/webadmin"
         },
         "public/assets/modules/webadmin/webadmin-calendar.js": {
             "source": "modules/webadmin/published/assets/webadmin-calendar.js",
             "fingerprints": [
-                "sha256:2e536e40567d8a2118d8f5f08128e2e8bb3c623dc1655247f30762ef7f90bdbb"
+                "sha256:53ad1b2b382ab8ec66dc37037b0c7fe021a6c5abc5c041f887561ab04c57cd77"
             ],
             "group": "module:webadmin:public/assets/modules/webadmin"
         },
@@ -3020,6 +3020,20 @@
             "source": "modules/webadmin/published/assets/webadmin-media-picker.js",
             "fingerprints": [
                 "sha256:d8961a8b81ebc7deb7687b40ddf389e98596eb09b1666bbf9ca5b997b4cc0568"
+            ],
+            "group": "module:webadmin:public/assets/modules/webadmin"
+        },
+        "public/assets/modules/webadmin/webadmin-rates.css": {
+            "source": "modules/webadmin/published/assets/webadmin-rates.css",
+            "fingerprints": [
+                "sha256:c87857dee02f5159a991eb4f4f4d59d2f51645b63b9b229a0e05100e17b37d23"
+            ],
+            "group": "module:webadmin:public/assets/modules/webadmin"
+        },
+        "public/assets/modules/webadmin/webadmin-rates.js": {
+            "source": "modules/webadmin/published/assets/webadmin-rates.js",
+            "fingerprints": [
+                "sha256:3ebce1863bc03eb92cd3855b98116ec2f41575d93dd2faa93fb57ccd0168ffb3"
             ],
             "group": "module:webadmin:public/assets/modules/webadmin"
         },
@@ -3361,7 +3375,7 @@
         "src/js/resources/_inlineEditor.js": {
             "source": "resources/js/_inlineEditor.js",
             "fingerprints": [
-                "sha256:8a5df0bffc6fdb07f4c793d0c9516e0bcdf893e4c120c64f451b9d0ed88f9e58"
+                "sha256:16e6e4d5ee1331be72449c2d0f7d90914bd5929863d1e362d5177278309a0254"
             ],
             "group": "runtime:inline-editor"
         },
@@ -4314,7 +4328,7 @@
         "src/scss/resources/_moduleCalendarGrid01.scss": {
             "source": "modules/webadmin/resources/project/src/scss/resources/_moduleCalendarGrid01.scss",
             "fingerprints": [
-                "sha256:48b68ee5214a4344243331c331fd2cb1ce0b0d778259331d06e86d8385c538cb"
+                "sha256:d1f91f61d58d94ad0998a96682506f798ba6726f6b49a25c38ad4187ec0200f1"
             ],
             "group": "module:webadmin:resource-moduleCalendarGrid01"
         },
@@ -4554,7 +4568,7 @@
         "src/scss/resources/_moduleVideo01.scss": {
             "source": "resources/scss/_moduleVideo01.scss",
             "fingerprints": [
-                "sha256:47072dbc37e6b5058a4f3376c089bb4feac7d25c90fc3443b9efb1292c2ec40a"
+                "sha256:799206999f080460039c41ee1b21e8bd87e9ffa73939a5965a822106d25f76cf"
             ],
             "group": "resource:moduleVideo01"
         },

@@ -19,7 +19,20 @@ repositorio sin copiar código privado de otro cliente.
 - `example_liquidstack_dev.sql`, un snapshot demostrativo de la base modular.
 - Pruebas de contrato propias del starter.
 
-## Adopción de Core 1.37
+## Adopción de Core 1.38
+
+WebAdmin permite gestionar importes desde **Herramientas → Tarifas**. El apartado
+aparece al configurar los grupos de cada proyecto en `App/config/webadmin-rates.php`.
+La [guía de tarifas](vendor/liquidstack/core/src/Core/WebAdmin/Rates/README.md)
+explica cómo vincular catálogos y formularios, revisar las sumas y restaurar el
+importe de origen. Conserva `storage/webadmin/rates/` fuera de la raíz pública
+y de las limpiezas de cada despliegue. Inclúyelo en las copias de seguridad.
+
+Al actualizar un proyecto anterior, compara su lector `App/app/languages.php`
+con el de BASE 1.6.0. Es un archivo del proyecto. La lectura por POST requiere
+un catálogo válido y un idioma habilitado y aplica las mismas tarifas que la
+primera carga del servidor. Prueba los cambios de idioma en ambos sentidos y
+una recarga en la segunda URL después de publicar un precio.
 
 WebAdmin incluye Calendar y Forms. El showroom presenta los recursos visuales, los cinco componentes de Calendar y un ejemplo condicional en `/es/showroom/forms-interactive` y `/eu/showroom/forms-interactive`. La demostración registra `conditional_example` y valida las reglas sin enviar mensajes. Usa datos ficticios. El formulario requiere que las migraciones de WebAdmin estén al día si el módulo está activo. Mantén las rutas POST de envío y edición en `App/config/routes/post.php`.
 
@@ -794,7 +807,7 @@ disponibles para el tema del consumidor.
 Para actualizar todo el código físico LiquidStack ya seleccionado:
 
 ```powershell
-composer require "liquidstack/core:^1.37" --with-all-dependencies
+composer require "liquidstack/core:^1.38" --with-all-dependencies
 ```
 
 No hace falta actualizar Blog, WebAdmin o Commerce por separado: comparten la
@@ -807,7 +820,7 @@ Para separar la resolución de dependencias de la escritura de ficheros
 gestionados y revisar el lote antes de aplicarlo:
 
 ```powershell
-composer require "liquidstack/core:^1.37" --with-all-dependencies `
+composer require "liquidstack/core:^1.38" --with-all-dependencies `
     --no-plugins --no-scripts
 composer liquidstack:sync --plan
 composer liquidstack:sync --dry-run --format=json

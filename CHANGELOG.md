@@ -5,6 +5,17 @@ fichero. BASE tiene un ciclo SemVer independiente de CORE.
 
 ## [Unreleased]
 
+## [1.6.0] - 2026-12-24
+
+### Añadido
+
+- Core 1.38 y su editor de Calendar con fechas de día completo, excepciones y validaciones actualizadas.
+- El catálogo de cambio de idioma aplica los importes publicados en WebAdmin cuando el proyecto configura Tarifas. Para activarlas, seguir la [guía del módulo](https://github.com/LiquidArtDevelopers/LIQUIDSTACK-CORE/blob/v1.38.0/src/Core/WebAdmin/Rates/README.md). Preservar el directorio privado `storage/webadmin/rates/` entre versiones e incluirlo en los respaldos.
+
+### Corregido
+
+- La lectura de catálogos comprueba el idioma habilitado, la ruta, el tamaño y el formato antes de entregar el JSON. Las respuestas de edición y cambio de idioma se sirven sin caché.
+
 ## [1.5.0] - 2026-12-23
 
 ### Añadido

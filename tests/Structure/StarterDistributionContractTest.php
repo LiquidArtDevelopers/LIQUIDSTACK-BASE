@@ -23,7 +23,7 @@ final class StarterDistributionContractTest extends TestCase
         self::assertSame('*', $composer['require']['ext-dom'] ?? null);
         self::assertSame('*', $composer['require']['ext-pdo_mysql'] ?? null);
         $coreConstraint = $composer['require']['liquidstack/core'] ?? null;
-        self::assertSame('^1.37', $coreConstraint);
+        self::assertSame('^1.38', $coreConstraint);
         self::assertStringStartsWith('^', $coreConstraint);
         self::assertSame('*', $composer['require']['liquidstack/webadmin'] ?? null);
         self::assertSame('*', $composer['require']['liquidstack/blog'] ?? null);
@@ -155,7 +155,7 @@ final class StarterDistributionContractTest extends TestCase
         $coreVersion = ltrim((string) (
             $packages['liquidstack/core']['version'] ?? ''
         ), 'v');
-        self::assertTrue(version_compare($coreVersion, '1.37.0', '>='));
+        self::assertTrue(version_compare($coreVersion, '1.38.0', '>='));
         self::assertTrue(version_compare($coreVersion, '2.0.0', '<'));
         self::assertMatchesRegularExpression(
             '/^[0-9a-f]{40}$/D',
