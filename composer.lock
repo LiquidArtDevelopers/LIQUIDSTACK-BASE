@@ -70,16 +70,16 @@
         },
         {
             "name": "liquidstack/core",
-            "version": "v1.38.0",
+            "version": "v1.38.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/LiquidArtDevelopers/LIQUIDSTACK-CORE.git",
-                "reference": "f4643bedad4749bb63ff5fb1e543e5889e939399"
+                "reference": "232adaaeb832ccad5b5cf0d4027047e05cc9b213"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/LiquidArtDevelopers/LIQUIDSTACK-CORE/zipball/f4643bedad4749bb63ff5fb1e543e5889e939399",
-                "reference": "f4643bedad4749bb63ff5fb1e543e5889e939399",
+                "url": "https://api.github.com/repos/LiquidArtDevelopers/LIQUIDSTACK-CORE/zipball/232adaaeb832ccad5b5cf0d4027047e05cc9b213",
+                "reference": "232adaaeb832ccad5b5cf0d4027047e05cc9b213",
                 "shasum": ""
             },
             "require": {
@@ -127,7 +127,7 @@
                 "issues": "https://github.com/LiquidArtDevelopers/liquidstack-core/issues",
                 "source": "https://github.com/LiquidArtDevelopers/liquidstack-core"
             },
-            "time": "2026-12-24T01:46:49+00:00"
+            "time": "2026-12-24T02:11:55+00:00"
         },
         {
             "name": "phpmailer/phpmailer",

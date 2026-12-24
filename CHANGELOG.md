@@ -5,6 +5,12 @@ fichero. BASE tiene un ciclo SemVer independiente de CORE.
 
 ## [Unreleased]
 
+## [1.6.1] - 2026-12-24
+
+### Corregido
+
+- Se actualiza a Core 1.38.1 para mantener accesibles los controles del vídeo de fondo en columnas estrechas y con tamaño de texto ampliado. El vídeo de la página pública conserva sus proporciones.
+
 ## [1.6.0] - 2026-12-24
 
 ### Añadido

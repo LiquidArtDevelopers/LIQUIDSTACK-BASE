@@ -4568,7 +4568,7 @@
         "src/scss/resources/_moduleVideo01.scss": {
             "source": "resources/scss/_moduleVideo01.scss",
             "fingerprints": [
-                "sha256:799206999f080460039c41ee1b21e8bd87e9ffa73939a5965a822106d25f76cf"
+                "sha256:926d249231da96f3f8b051cd2e17bb84100239daf95baf53fe3e0d181f8ad940"
             ],
             "group": "resource:moduleVideo01"
         },
