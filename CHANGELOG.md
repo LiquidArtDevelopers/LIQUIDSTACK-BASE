@@ -5,6 +5,17 @@ fichero. BASE tiene un ciclo SemVer independiente de CORE.
 
 ## [Unreleased]
 
+## [1.8.1] - 2026-12-26
+
+### Corregido
+
+- Vite omite copias temporales de los laboratorios y dependencias de Composer durante el desarrollo. Conserva la recarga de las vistas y la actualización en caliente de los recursos del proyecto.
+- CORE mínimo 1.41.2 para seleccionar los archivos de la página 404 a partir del manifiesto activo y mostrar las fichas de Commerce publicadas sin textos descriptivos opcionales.
+
+### Documentación
+
+- Se unifican las instrucciones para trabajar en varios laboratorios, adoptar recursos sin duplicar demos y comprobar la edición en línea. Las guías incluyen la verificación de mapas y del envío de invitaciones antes de cerrar un despliegue.
+
 ## [1.8.0] - 2026-12-26
 
 ### Añadido

@@ -54,7 +54,7 @@
         "App/app/_moduleCommercePublic.php": {
             "source": "modules/commerce/resources/project/App/app/_moduleCommercePublic.php",
             "fingerprints": [
-                "sha256:23748569c65a5675a404f5fa955e8193a9dfa7c172d0dd0b239879d7ba874972"
+                "sha256:a0d262445f2b5444a1565a3dbe2a0e73359971cf6e96ed4c129ad6da7e776b9c"
             ],
             "group": "module:commerce:commerce-public-support"
         },

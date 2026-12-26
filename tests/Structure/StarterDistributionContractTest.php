@@ -34,6 +34,33 @@ final class StarterDistributionContractTest extends TestCase
             file_get_contents($this->root . '/public/robots.txt'));
     }
 
+    public function testStarterShipsTheInstalledCoreGuidanceForEveryManagedSkill(): void
+    {
+        $catalog = $this->readJson('.codex/skills/.liquidstack-core-skills.json');
+        $managed = $catalog['managed'] ?? [];
+        foreach ([
+            'dev-stack',
+            'liquidstack-module-operations',
+            'liquidstack-resource-migration',
+            'liquidstack-deployment',
+            'liquidstack-github-actions',
+        ] as $skill) {
+            self::assertContains($skill, $managed);
+        }
+        foreach ($managed as $skill) {
+            $relative = '/.codex/skills/' . $skill . '/SKILL.md';
+            $source = $this->root . '/vendor/liquidstack/core' . $relative;
+            $target = $this->root . $relative;
+            self::assertFileExists($source);
+            self::assertFileExists($target);
+            self::assertSame(
+                str_replace("\r\n", "\n", (string) file_get_contents($source)),
+                str_replace("\r\n", "\n", (string) file_get_contents($target)),
+                $skill
+            );
+        }
+    }
+
     public function testWebAdminIncludesTheWebPhpSettingAndBlocksItsDownload(): void
     {
         $public = $this->root . '/public/';
@@ -55,7 +82,7 @@ final class StarterDistributionContractTest extends TestCase
         self::assertSame('*', $composer['require']['ext-dom'] ?? null);
         self::assertSame('*', $composer['require']['ext-pdo_mysql'] ?? null);
         $coreConstraint = $composer['require']['liquidstack/core'] ?? null;
-        self::assertSame('^1.41', $coreConstraint);
+        self::assertSame('^1.41.2', $coreConstraint);
         self::assertStringStartsWith('^', $coreConstraint);
         self::assertSame('*', $composer['require']['liquidstack/webadmin'] ?? null);
         self::assertSame('*', $composer['require']['liquidstack/blog'] ?? null);
@@ -187,7 +214,7 @@ final class StarterDistributionContractTest extends TestCase
         $coreVersion = ltrim((string) (
             $packages['liquidstack/core']['version'] ?? ''
         ), 'v');
-        self::assertTrue(version_compare($coreVersion, '1.41.0', '>='));
+        self::assertTrue(version_compare($coreVersion, '1.41.2', '>='));
         self::assertTrue(version_compare($coreVersion, '2.0.0', '<'));
         self::assertMatchesRegularExpression(
             '/^[0-9a-f]{40}$/D',

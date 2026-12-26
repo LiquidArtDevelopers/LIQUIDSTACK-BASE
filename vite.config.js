@@ -58,6 +58,10 @@ export default defineConfig(({ mode }) => { // Exporta la configuración princip
       // `npm run lad` inyecta el origen efectivo tras reservar un puerto libre.
       // El fallback solo conserva compatibilidad con `npm run dev` directo.
       origin: env.LIQUIDSTACK_DEV_APP_ORIGIN ?? "http://localhost:1309",
+      watch: {
+        // Las copias de ensayo y los paquetes instalados pueden contener otra aplicación completa.
+        ignored: ["**/.codex/tmp/**", "**/.liquidstack/lab/**", "**/vendor/**"],
+      },
     },
   };
 });

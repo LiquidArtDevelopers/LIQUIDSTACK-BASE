@@ -15,6 +15,13 @@ se prueban primero en LAB. La guía de
 [promoción](.codex/skills/liquidstack-resource-migration/SKILL.md) explica
 cómo comprobar la compatibilidad con los demás consumidores.
 
+Para decidir dónde hacer un cambio, identifica quién mantiene cada pieza.
+CORE distribuye componentes, soporte de servidor reutilizable, ejemplos
+neutros y guías. BASE configura el proyecto de partida. En cada web se
+mantienen sus rutas, adaptadores, permisos, datos y modificadores. Si una
+variante se comparte entre vistas, importa un parcial SCSS acotado al
+recurso. Reserva la entrada global para variantes usadas en todo el sitio.
+
 BASE es el starter neutro para crear proyectos LiquidStack. Contiene la
 estructura que pertenece al proyecto consumidor y selecciona, por defecto, el
 paquete físico `liquidstack/core` junto con WebAdmin, Blog y Commerce.
@@ -35,6 +42,43 @@ repositorio sin copiar código privado de otro cliente.
 - Pruebas de contrato propias del starter.
 
 ## Adopción de Core 1.41
+
+Desde BASE 1.8.1 el mínimo es CORE 1.41.2. La página 404 resuelve sus estilos
+y scripts desde el manifiesto activo de Vite cuando conviven varias
+compilaciones. Al actualizar, pide una URL inexistente y comprueba el estado
+404 y las peticiones de los recursos de esa versión.
+
+Commerce permite publicar fichas con los textos descriptivos vacíos. En
+ese caso la metadescripción toma el título del producto en el idioma de la
+ficha. Comprueba los enlaces desde el catálogo y las variantes de idioma.
+Al editar, añade una descripción específica para cada producto cuando
+dispongas de ella.
+
+### Cuando coinciden varios laboratorios
+
+1. Revisa las versiones instaladas y los cambios de cada consumidor.
+   Integra las aportaciones sobre la rama publicada y comprueba que no
+   haya avanzado justo antes de publicar. Sigue «Laboratorios en paralelo»
+   de la guía de promoción. Las guías gestionadas llegan desde CORE mediante
+   Composer y las instrucciones propias del proyecto se mantienen aparte.
+2. Ensaya la sincronización en una copia. Si aparece `preserve_group`,
+   compara cada diferencia con la versión anterior y la de destino.
+   Conserva las muestras locales que tengan contenido propio. Por ejemplo,
+   comprueba si el proyecto ya registra `navInline01`, `moduleGlassCards01`
+   o `moduleReleaseNotice01` antes de adoptar sus demos compartidas.
+3. Prueba los dos accesos al showroom y el cambio de idioma. Comprueba
+   montaje, desmontaje y una sola instancia por ejemplo. Edita textos,
+   enlaces, atributos y medios disponibles, guarda y recarga para comprobar
+   la persistencia. Repite con móvil, tableta y teclado. La segunda
+   sincronización debe conservar el resultado.
+4. Publica CORE y verifica que Composer resuelve el commit etiquetado antes
+   de actualizar BASE. Comprueba un proyecto nuevo y cada actualización.
+   Registra por proyecto el lock, recursos protegidos y pruebas. Antes de
+   desplegar, revisa los mapas tras el último paso de compilación y, si
+   hay invitaciones, comprueba el proceso de envío de WebAdmin siguiendo
+   la [guía de despliegue](.codex/skills/liquidstack-deployment/SKILL.md).
+
+### Índices de sitemaps, Calendar e idiomas
 
 En una instalación nueva, `App/config/sitemaps.php` activa `/sitemap_index.xml` en la
 compilación. El índice apunta al mapa de rutas estáticas, Blog, Commerce público y
@@ -766,6 +810,11 @@ no invalida el 2/2 ya verificado.
 
 ## Desarrollo local
 
+Vite ignora los temporales de `.codex/tmp`, `.liquidstack/lab` y `vendor`.
+Las vistas PHP, los catálogos y los recursos de `src` siguen activos.
+Tras actualizar CORE, sincroniza el proyecto y reinicia el servidor de
+desarrollo si cambian sus dependencias o configuración.
+
 ```powershell
 npm run lad
 ```
@@ -913,7 +962,7 @@ disponibles para el tema del consumidor.
 Para actualizar todo el código físico LiquidStack ya seleccionado:
 
 ```powershell
-composer require "liquidstack/core:^1.41" --with-all-dependencies
+composer require "liquidstack/core:^1.41.2" --with-all-dependencies
 ```
 
 No hace falta actualizar Blog, WebAdmin o Commerce por separado: comparten la
@@ -926,7 +975,7 @@ Para separar la resolución de dependencias de la escritura de ficheros
 gestionados y revisar el lote antes de aplicarlo:
 
 ```powershell
-composer require "liquidstack/core:^1.41" --with-all-dependencies `
+composer require "liquidstack/core:^1.41.2" --with-all-dependencies `
     --no-plugins --no-scripts
 composer liquidstack:sync --plan
 composer liquidstack:sync --dry-run --format=json
