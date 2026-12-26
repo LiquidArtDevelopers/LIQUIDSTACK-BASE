@@ -4,3 +4,7 @@ Allow: /
 Sitemap: https://example.com/sitemap.xml
 
 Sitemap: https://example.com/blog-sitemap.xml
+
+Sitemap: https://example.com/sitemap_index.xml
+
+Sitemap: https://example.com/commerce-sitemap.xml

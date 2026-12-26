@@ -5,6 +5,18 @@ fichero. BASE tiene un ciclo SemVer independiente de CORE.
 
 ## [Unreleased]
 
+## [1.8.0] - 2026-12-26
+
+### Añadido
+
+- Índice de sitemaps para instalaciones nuevas. El build reúne páginas, Blog, Commerce público y Calendar cuando se configura su XML. Los proyectos existentes conservan la propiedad de sus rutas y mapas.
+- Guía de migración de direcciones con y sin prefijo del idioma principal y con barra final.
+- Al adoptar Core 1.41 se distribuyen también los recursos de la versión 1.40 y sus ejemplos de Showroom. Se conservan las opciones de idioma del proyecto inicial.
+
+### Actualización
+
+- CORE mínimo 1.41.0. Incluye los recursos de navegación, tarjetas y avisos de la versión 1.40 y mantiene las incorporaciones de Commerce de la 1.39.
+
 ## [1.7.0] - 2026-12-24
 
 ### Añadido

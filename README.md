@@ -34,6 +34,73 @@ repositorio sin copiar código privado de otro cliente.
 - `example_liquidstack_dev.sql`, un snapshot demostrativo de la base modular.
 - Pruebas de contrato propias del starter.
 
+## Adopción de Core 1.41
+
+En una instalación nueva, `App/config/sitemaps.php` activa `/sitemap_index.xml` en la
+compilación. El índice apunta al mapa de rutas estáticas, Blog, Commerce público y
+al XML de Calendar si está habilitado. Los componentes dinámicos reflejan los
+cambios de Admin sin recompilar. No copiar los archivos XML de otro cliente.
+Si el proyecto ya sirve un índice dinámico con la misma URL, conservar su
+controlador y omitir esta configuración de índice físico.
+
+Para publicar el mapa de una agenda ya activa, añadir
+`'sitemap_path' => '/calendar-sitemap.xml'` junto a `'public_enabled' => true`
+en `App/config/modules/calendar.php`. Calendar pertenece a WebAdmin y admite
+este uso sin Blog ni Commerce. El mapa excluye borradores y combinaciones
+sin traducción. No publicar un archivo físico con el mismo nombre.
+
+Si todavía no existe ese fichero, este ejemplo activa la agenda pública con
+las vistas distribuidas por WebAdmin. Ajustar los idiomas a los del proyecto
+y comprobar antes que las rutas estén libres. Mantener el fichero ausente
+para una agenda de uso exclusivamente administrativo.
+
+```php
+<?php
+declare(strict_types=1);
+
+return [
+    'public_enabled' => true,
+    'sitemap_path' => '/calendar-sitemap.xml',
+    'timezone' => 'Europe/Madrid',
+    'public_paths' => [
+        'es' => [
+            'index' => '/es/agenda/',
+            'event' => '/es/evento/{slug}/',
+            'category' => '/es/agenda/categoria/{slug}/',
+        ],
+        'eu' => [
+            'index' => '/eu/agenda/',
+            'event' => '/eu/ekitaldia/{slug}/',
+            'category' => '/eu/agenda/kategoria/{slug}/',
+        ],
+    ],
+];
+```
+
+Al compilar con el perfil de producción, comprobar que el índice incluye
+`/calendar-sitemap.xml` una sola vez. Las fichas publicadas y las categorías
+con actividad se actualizan desde Admin. Para cambiar el prefijo del idioma
+principal y la barra de las páginas, seguir los pasos que figuran a continuación.
+
+Antes de importar una web, cotejar la tabla de WordPress con las claves de
+`App/config/routes/get.php` y los enlaces de navegación. La configuración
+predeterminada conserva la portada principal en `/` e interiores en `/es/equipo`.
+Para mantener las rutas de una web con castellano en raíz y euskera en `/eu/`,
+declarar las claves `/`, `/equipo/` y `/eu/taldea/` y ajustar el perfil.
+
+```dotenv
+LANG_DEFAULT=es
+MULTILANG=1
+ES_SIMPLIFICADO=1
+LANG_DEFAULT_PREFIX=0
+URL_TRAILING_SLASH=1
+```
+
+`ES_SIMPLIFICADO` se refiere a la portada. `LANG_DEFAULT_PREFIX` controla también
+los interiores. No deducir traducciones del orden de las rutas, usar la misma
+`translation_key` en las variantes reales. Compilar con la raíz HTTPS definitiva y
+comprobar los XML, robots, canónicas y cambios de idioma antes de activar DNS.
+
 ## Adopción de Core 1.39
 
 Commerce incorpora `sectionCommerceStock01` para mostrar hasta tres productos
@@ -846,7 +913,7 @@ disponibles para el tema del consumidor.
 Para actualizar todo el código físico LiquidStack ya seleccionado:
 
 ```powershell
-composer require "liquidstack/core:^1.39" --with-all-dependencies
+composer require "liquidstack/core:^1.41" --with-all-dependencies
 ```
 
 No hace falta actualizar Blog, WebAdmin o Commerce por separado: comparten la
@@ -859,7 +926,7 @@ Para separar la resolución de dependencias de la escritura de ficheros
 gestionados y revisar el lote antes de aplicarlo:
 
 ```powershell
-composer require "liquidstack/core:^1.39" --with-all-dependencies `
+composer require "liquidstack/core:^1.41" --with-all-dependencies `
     --no-plugins --no-scripts
 composer liquidstack:sync --plan
 composer liquidstack:sync --dry-run --format=json

@@ -829,6 +829,13 @@
             ],
             "group": "resource:moduleFormContact03"
         },
+        "App/controllers/moduleGlassCards01.php": {
+            "source": "stubs/App/controllers/moduleGlassCards01.php",
+            "fingerprints": [
+                "sha256:b4570e0e323d531bdeced9f95d61ffd10505e4b680655dc3328d660cf8e89f1a"
+            ],
+            "group": "resource:moduleGlassCards01"
+        },
         "App/controllers/moduleH1Type01.php": {
             "source": "stubs/App/controllers/moduleH1Type01.php",
             "fingerprints": [
@@ -913,6 +920,13 @@
             ],
             "group": "resource:moduleParrafo01"
         },
+        "App/controllers/moduleReleaseNotice01.php": {
+            "source": "stubs/App/controllers/moduleReleaseNotice01.php",
+            "fingerprints": [
+                "sha256:557dd4497b4d365fe25d93b2d853f096ed16bb99a2fc5fe957aab9193d9fe906"
+            ],
+            "group": "resource:moduleReleaseNotice01"
+        },
         "App/controllers/moduleSportsFixtures01.php": {
             "source": "stubs/App/controllers/moduleSportsFixtures01.php",
             "fingerprints": [
@@ -940,6 +954,13 @@
                 "sha256:09c66d5fe87f7a3fc7d637e8774a06ed71677bc9b6c9595b69d98abfa8a0b071"
             ],
             "group": "resource:moduleVideo01"
+        },
+        "App/controllers/navInline01.php": {
+            "source": "stubs/App/controllers/navInline01.php",
+            "fingerprints": [
+                "sha256:e7b633dfc5f798e0bae051180c82eb9ffff66818fd477293ec5774112962302e"
+            ],
+            "group": "resource:navInline01"
         },
         "App/controllers/navMegamenu01.php": {
             "source": "stubs/App/controllers/navMegamenu01.php",
@@ -1828,6 +1849,13 @@
             ],
             "group": "resource:moduleFormContact03"
         },
+        "App/templates/_moduleGlassCards01.html": {
+            "source": "stubs/App/templates/_moduleGlassCards01.html",
+            "fingerprints": [
+                "sha256:61ce075329c4e460d64590f07efbb6e82e87edb4699d3cc40b9fc2731cb6221a"
+            ],
+            "group": "resource:moduleGlassCards01"
+        },
         "App/templates/_moduleH1Type01.html": {
             "source": "stubs/App/templates/_moduleH1Type01.html",
             "fingerprints": [
@@ -1914,6 +1942,13 @@
             ],
             "group": "resource:moduleParrafo01"
         },
+        "App/templates/_moduleReleaseNotice01.html": {
+            "source": "stubs/App/templates/_moduleReleaseNotice01.html",
+            "fingerprints": [
+                "sha256:bc6b815bd0e3faacc652d6086bbe5ba42aac9a788d16b0b49cb803501fd5d2f2"
+            ],
+            "group": "resource:moduleReleaseNotice01"
+        },
         "App/templates/_moduleSportsFixtures01.html": {
             "source": "stubs/App/templates/_moduleSportsFixtures01.html",
             "fingerprints": [
@@ -1942,6 +1977,13 @@
                 "sha256:5bb5638df4e2585a4f5b3279c9d56bad204e5c81afd3514b860da80677cbe6a1"
             ],
             "group": "resource:moduleVideo01"
+        },
+        "App/templates/_navInline01.html": {
+            "source": "stubs/App/templates/_navInline01.html",
+            "fingerprints": [
+                "sha256:7a1dc045bf295b1be3fb4e484926747c1cdb723c2f4f1e1b4ae279f07e1ddf10"
+            ],
+            "group": "resource:navInline01"
         },
         "App/templates/_navMegamenu01.html": {
             "source": "stubs/App/templates/_navMegamenu01.html",
@@ -2200,7 +2242,7 @@
         "App/tools/build-sitemap.php": {
             "source": "stubs/App/tools/build-sitemap.php",
             "fingerprints": [
-                "sha256:d77859245f8f9c166e9afe3cf0d7354a3cb47922d1bd22748f4d275cc338cd35"
+                "sha256:596fe63a11d4ab8aeef5c1bc099b3849b61b827a41190230748d998f9a8fc239"
             ],
             "group": null
         },
@@ -2228,7 +2270,7 @@
         "App/views/_showroom.php": {
             "source": "stubs/App/views/_showroom.php",
             "fingerprints": [
-                "sha256:2522e6217a1ca49c71969e2968a2b9ed9a7a78df2c55bd6a0d2d57bb83d70d13"
+                "sha256:75b285e57880f64abac7e59b3e6d499efbe1cd0d2ca839c69daff99cf121d959"
             ],
             "group": "catalog:showroom"
         },
@@ -2305,21 +2347,21 @@
         "App/views/showroom/_common.php": {
             "source": "stubs/App/views/showroom/_common.php",
             "fingerprints": [
-                "sha256:68f5b4ddaf251957efbd49864b9d91265345f41a5d5fdd0fd32a669d8fb26d03"
+                "sha256:809945e71959e19ab452a1c75c9373070628f6d43dc7ece11486893ea37d5538"
             ],
             "group": "catalog:showroom"
         },
         "App/views/showroom/_forms-interactive.php": {
             "source": "stubs/App/views/showroom/_forms-interactive.php",
             "fingerprints": [
-                "sha256:069bc91b3450f59405716fe65d6117dc4f69842fad86384627efdbc0eacd5369"
+                "sha256:30b484aefc646e10b9397ac9c567e2f932c0f3b5b5bc72a8a6e9f18e4e4aafa7"
             ],
             "group": "catalog:showroom"
         },
         "App/views/showroom/_gsap-specials.php": {
             "source": "stubs/App/views/showroom/_gsap-specials.php",
             "fingerprints": [
-                "sha256:1590383cd10966885a88df559c3355170a403e381d278c2615277fb2b5f87e4a"
+                "sha256:d8a84cdcb904458afd84169a85c5fd424383f4156f58d8bec7c3cd0e6b449595"
             ],
             "group": "catalog:showroom"
         },
@@ -3534,6 +3576,13 @@
             ],
             "group": "resource:moduleFormContact"
         },
+        "src/js/resources/_moduleGlassCards01.js": {
+            "source": "resources/js/_moduleGlassCards01.js",
+            "fingerprints": [
+                "sha256:b47cccb91516baca211f7c5517f86a64c815516321b904e5d2c4442acf06a569"
+            ],
+            "group": "resource:moduleGlassCards01"
+        },
         "src/js/resources/_moduleImageGrid01.js": {
             "source": "resources/js/_moduleImageGrid01.js",
             "fingerprints": [
@@ -3541,12 +3590,26 @@
             ],
             "group": "resource:moduleImageGrid01"
         },
+        "src/js/resources/_moduleReleaseNotice01.js": {
+            "source": "resources/js/_moduleReleaseNotice01.js",
+            "fingerprints": [
+                "sha256:211db7f7c0c0661c7a893fde4bab8079c7e127f1022fe2f77a57bff84c557f80"
+            ],
+            "group": "resource:moduleReleaseNotice01"
+        },
         "src/js/resources/_moduleVideo01.js": {
             "source": "resources/js/_moduleVideo01.js",
             "fingerprints": [
                 "sha256:18aca5f6e5b3c784da00bbb8153f998ce121fa6cb3158156e591466e2bda15d9"
             ],
             "group": "resource:moduleVideo01"
+        },
+        "src/js/resources/_navInline01.js": {
+            "source": "resources/js/_navInline01.js",
+            "fingerprints": [
+                "sha256:1d7ca96af995e0921fc382894b1f71ebf574f54fc9ee8623997d464daffadfb4"
+            ],
+            "group": "resource:navInline01"
         },
         "src/js/resources/_navMegamenu01.js": {
             "source": "resources/js/_navMegamenu01.js",
@@ -3714,21 +3777,21 @@
         "src/js/showroom/common.js": {
             "source": "src/js/showroom/common.js",
             "fingerprints": [
-                "sha256:bb74d11e46d2174b32beffb05acb3df35fe2a5061f6c7fb50d7b2f974f987826"
+                "sha256:f7488cce221e5b55b4f6f9d3e1d1a2e178b14931003fbe259ac254676f023b8f"
             ],
             "group": "catalog:showroom"
         },
         "src/js/showroom/forms-interactive.js": {
             "source": "src/js/showroom/forms-interactive.js",
             "fingerprints": [
-                "sha256:db5cebfc1ed173c281950cf654816127201462bad0aedde8a8371a49206df83b"
+                "sha256:15349380f572018a9a78b064e6c016ab0a8215a8688ba39bbdc2a86e368733b0"
             ],
             "group": "catalog:showroom"
         },
         "src/js/showroom/gsap-specials.js": {
             "source": "src/js/showroom/gsap-specials.js",
             "fingerprints": [
-                "sha256:b67f51fb729ef7ce5657d93b0785f0dd40a098abfd86257e8ba6637785be43c0"
+                "sha256:fe6190132fe951a6afdc27e8b09277101a1734e502e1ec1b9cbccf5ff991d41d"
             ],
             "group": "catalog:showroom"
         },
@@ -4507,6 +4570,13 @@
             ],
             "group": "resource:moduleFormContact03"
         },
+        "src/scss/resources/_moduleGlassCards01.scss": {
+            "source": "resources/scss/_moduleGlassCards01.scss",
+            "fingerprints": [
+                "sha256:8da224214362bcae0381060f6c1ccef5d6ffc3eda6466eab84b6dc07474474d1"
+            ],
+            "group": "resource:moduleGlassCards01"
+        },
         "src/scss/resources/_moduleH1Type01.scss": {
             "source": "resources/scss/_moduleH1Type01.scss",
             "fingerprints": [
@@ -4606,6 +4676,13 @@
             ],
             "group": "resource:modulePassChecker"
         },
+        "src/scss/resources/_moduleReleaseNotice01.scss": {
+            "source": "resources/scss/_moduleReleaseNotice01.scss",
+            "fingerprints": [
+                "sha256:97458151d7ea890bc82485e5d9ade755212c4fa44e40b2e6bd748d71296a320b"
+            ],
+            "group": "resource:moduleReleaseNotice01"
+        },
         "src/scss/resources/_moduleSportsFixtures01.scss": {
             "source": "resources/scss/_moduleSportsFixtures01.scss",
             "fingerprints": [
@@ -4634,6 +4711,13 @@
                 "sha256:926d249231da96f3f8b051cd2e17bb84100239daf95baf53fe3e0d181f8ad940"
             ],
             "group": "resource:moduleVideo01"
+        },
+        "src/scss/resources/_navInline01.scss": {
+            "source": "resources/scss/_navInline01.scss",
+            "fingerprints": [
+                "sha256:27db839bc68339eaa0d40c7b064ead45881fb559907f9133ab5f13e965aa6b0f"
+            ],
+            "group": "resource:navInline01"
         },
         "src/scss/resources/_navMegamenu01.scss": {
             "source": "resources/scss/_navMegamenu01.scss",
@@ -4880,21 +4964,21 @@
         "src/scss/showroom/common.scss": {
             "source": "src/scss/showroom/common.scss",
             "fingerprints": [
-                "sha256:f8bab7b5ea3974d9f76c2cd9bccc9853ee9ffb4040b3a1a507b61feec01a618f"
+                "sha256:b18a4b3cb5e6b64e1bd35e31ce7e38e1fd4a156868fcfb5742f2a4dcd522d44d"
             ],
             "group": "catalog:showroom"
         },
         "src/scss/showroom/forms-interactive.scss": {
             "source": "src/scss/showroom/forms-interactive.scss",
             "fingerprints": [
-                "sha256:cf4bf7e32c55d7905d6910df425fd0223d0759d5df92d7956ac38f52126399e0"
+                "sha256:82c7bd66cc56624c44f59bfb7f2577490073aa7821b447285a8049c69a1f52ec"
             ],
             "group": "catalog:showroom"
         },
         "src/scss/showroom/gsap-specials.scss": {
             "source": "src/scss/showroom/gsap-specials.scss",
             "fingerprints": [
-                "sha256:00b167f2cfd256d5b61ac1cf55a34618950576b04cd5329ef58c088bb49fdc74"
+                "sha256:2b77b5b7573905dd2b638e47e90fd9c3cf521e99a42748aa159f27a7dc9b40ad"
             ],
             "group": "catalog:showroom"
         },

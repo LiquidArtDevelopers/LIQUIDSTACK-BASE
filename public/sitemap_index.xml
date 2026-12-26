@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- LiquidStack sitemap index -->
+<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <sitemap><loc>https://example.com/sitemap.xml</loc></sitemap>
+  <sitemap><loc>https://example.com/blog-sitemap.xml</loc></sitemap>
+  <sitemap><loc>https://example.com/commerce-sitemap.xml</loc></sitemap>
+</sitemapindex>

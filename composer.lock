@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "1bb9fdcbc264f57cc1f53ad077f0479a",
+    "content-hash": "2a1e897682bdc160b898b3041e342291",
     "packages": [
         {
             "name": "graham-campbell/result-type",
@@ -70,16 +70,16 @@
         },
         {
             "name": "liquidstack/core",
-            "version": "v1.39.0",
+            "version": "v1.41.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/LiquidArtDevelopers/LIQUIDSTACK-CORE.git",
-                "reference": "85d2e3282740c73916eb49e8202c51e3db7f3b1b"
+                "reference": "a87d24bfdfc908471b1089291c1f489ba4039fa9"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/LiquidArtDevelopers/LIQUIDSTACK-CORE/zipball/85d2e3282740c73916eb49e8202c51e3db7f3b1b",
-                "reference": "85d2e3282740c73916eb49e8202c51e3db7f3b1b",
+                "url": "https://api.github.com/repos/LiquidArtDevelopers/LIQUIDSTACK-CORE/zipball/a87d24bfdfc908471b1089291c1f489ba4039fa9",
+                "reference": "a87d24bfdfc908471b1089291c1f489ba4039fa9",
                 "shasum": ""
             },
             "require": {
@@ -127,7 +127,7 @@
                 "issues": "https://github.com/LiquidArtDevelopers/liquidstack-core/issues",
                 "source": "https://github.com/LiquidArtDevelopers/liquidstack-core"
             },
-            "time": "2026-12-24T14:30:13+00:00"
+            "time": "2026-12-26T09:15:43+00:00"
         },
         {
             "name": "phpmailer/phpmailer",
