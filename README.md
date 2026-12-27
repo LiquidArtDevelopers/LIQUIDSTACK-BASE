@@ -41,6 +41,22 @@ repositorio sin copiar código privado de otro cliente.
 - `example_liquidstack_dev.sql`, un snapshot demostrativo de la base modular.
 - Pruebas de contrato propias del starter.
 
+## Adopción de Core 1.43
+
+BASE 1.9.0 requiere CORE 1.43.0 o posterior de la serie 1. Incluye
+las dos nubes de términos editables, rutas de Accounts con barra final
+configurable, entrega de imágenes de Commerce y diagnóstico de plantillas
+de WebAdmin. La instalación no crea usuarios ni envía invitaciones.
+Para una instalación nueva, seguir el apartado de primera instalación de la
+[guía de operaciones](.codex/skills/liquidstack-module-operations/SKILL.md).
+
+En Apache se declaran los tipos AVIF, WebP, WebM, VTT y WOFF2. En un
+proyecto existente comparar el bloque de tipos con el del alojamiento
+antes de incorporarlo. Conservar las reglas propias de rutas, idiomas,
+dominio y caché. Mantener las plantillas de ejecución en el paquete de
+Composer y probar por GET el acceso y la recuperación de WebAdmin
+en el artefacto que se va a publicar.
+
 ## Adopción de Core 1.41
 
 Desde BASE 1.8.1 el mínimo es CORE 1.41.2. La página 404 resuelve sus estilos
@@ -962,7 +978,7 @@ disponibles para el tema del consumidor.
 Para actualizar todo el código físico LiquidStack ya seleccionado:
 
 ```powershell
-composer require "liquidstack/core:^1.41.2" --with-all-dependencies
+composer require "liquidstack/core:^1.43.0" --with-all-dependencies
 ```
 
 No hace falta actualizar Blog, WebAdmin o Commerce por separado: comparten la
@@ -975,7 +991,7 @@ Para separar la resolución de dependencias de la escritura de ficheros
 gestionados y revisar el lote antes de aplicarlo:
 
 ```powershell
-composer require "liquidstack/core:^1.41.2" --with-all-dependencies `
+composer require "liquidstack/core:^1.43.0" --with-all-dependencies `
     --no-plugins --no-scripts
 composer liquidstack:sync --plan
 composer liquidstack:sync --dry-run --format=json

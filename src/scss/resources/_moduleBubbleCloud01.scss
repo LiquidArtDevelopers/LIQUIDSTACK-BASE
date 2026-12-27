@@ -1,0 +1,5 @@
+@use 'bubbleCloud' as cloud;
+
+.moduleBubbleCloud01 {
+    @include cloud.field;
+}

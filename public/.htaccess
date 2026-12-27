@@ -1,5 +1,14 @@
 RewriteEngine On
 
+# Tipos para navegadores y CDN cuando el alojamiento carece de estas entradas.
+<IfModule mod_mime.c>
+    AddType image/avif .avif
+    AddType image/webp .webp
+    AddType video/webm .webm
+    AddType text/vtt .vtt
+    AddType font/woff2 .woff2
+</IfModule>
+
 # PHP lee el fichero de configuración del hosting desde el disco.
 RewriteRule ^\.php\.ini(?:/|$) - [F,NC]
 

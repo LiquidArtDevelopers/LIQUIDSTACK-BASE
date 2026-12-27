@@ -5271,5 +5271,139 @@
         "text": "Kontaktua",
         "href": "#main",
         "title": "Kontaktua"
+    },
+    "navSide01_00_open": {
+        "text": "Menua"
+    },
+    "navSide01_00_close": {
+        "text": "Itxi"
+    },
+    "navSide01_00_a_link": {
+        "text": "Hasiera",
+        "href": "#main",
+        "title": "Hasiera"
+    },
+    "navSide01_00_b_link": {
+        "text": "Zerbitzuak",
+        "href": "#main",
+        "title": "Zerbitzuak"
+    },
+    "navSide01_00_c_link": {
+        "text": "Proiektuak",
+        "href": "#main",
+        "title": "Proiektuak"
+    },
+    "navSide01_00_d_link": {
+        "text": "Berriak",
+        "href": "#main",
+        "title": "Berriak"
+    },
+    "navSide01_00_e_link": {
+        "text": "Kontaktua",
+        "href": "#main",
+        "title": "Kontaktua"
+    },
+    "navSide01_80_open": {
+        "text": "navSide01 · Menua"
+    },
+    "navSide01_80_close": {
+        "text": "Itxi"
+    },
+    "navSide01_80_a_link": {
+        "text": "Hasiera",
+        "href": "#main",
+        "title": "Hasiera"
+    },
+    "navSide01_80_b_link": {
+        "text": "Zerbitzuak",
+        "href": "#main",
+        "title": "Zerbitzuak"
+    },
+    "navSide01_80_c_link": {
+        "text": "Proiektuak",
+        "href": "#main",
+        "title": "Proiektuak"
+    },
+    "navSide01_80_d_link": {
+        "text": "Berriak",
+        "href": "#main",
+        "title": "Berriak"
+    },
+    "navSide01_80_e_link": {
+        "text": "Kontaktua",
+        "href": "#main",
+        "title": "Kontaktua"
+    },
+    "sectionEditorial01_96_title": {
+        "text": "moduleBubbleCloud01 · sectionEditorial01"
+    },
+    "sectionEditorial01_96_intro": {
+        "text": ""
+    },
+    "moduleBubbleCloud01_00_hint": {
+        "text": "Arrastatu burbuilak, sakatu bultzatzeko edo erabili teklatuko geziak."
+    },
+    "moduleBubbleCloud01_00_a_text": {
+        "text": "Matrix"
+    },
+    "moduleBubbleCloud01_00_b_text": {
+        "text": "Neo"
+    },
+    "moduleBubbleCloud01_00_c_text": {
+        "text": "Trinity"
+    },
+    "moduleBubbleCloud01_00_d_text": {
+        "text": "Orakulua"
+    },
+    "moduleBubbleCloud01_00_e_text": {
+        "text": "Zion"
+    },
+    "moduleBubbleCloud01_00_f_text": {
+        "text": "Morfeo"
+    },
+    "moduleBubbleCloud01_00_g_text": {
+        "text": "Kodea"
+    },
+    "moduleBubbleCloud01_00_h_text": {
+        "text": "Seinalea"
+    },
+    "sectionEditorial01_97_title": {
+        "text": "moduleBubbleCloud02 · sectionEditorial01"
+    },
+    "sectionEditorial01_97_intro": {
+        "text": ""
+    },
+    "moduleBubbleCloud02_00_hint": {
+        "text": "Elkartu bi burbuila saguarekin edo gezi-teklekin. Urrundu burbuilak lotura luzatu eta hausteko."
+    },
+    "moduleBubbleCloud02_00_a_text": {
+        "text": "Sarea"
+    },
+    "moduleBubbleCloud02_00_b_text": {
+        "text": "Pultsua"
+    },
+    "moduleBubbleCloud02_00_c_text": {
+        "text": "Nodoa"
+    },
+    "moduleBubbleCloud02_00_d_text": {
+        "text": "Seinalea"
+    },
+    "moduleBubbleCloud02_00_e_text": {
+        "text": "Kodea"
+    },
+    "moduleBubbleCloud02_00_f_text": {
+        "text": "Uhina"
+    },
+    "moduleBubbleCloud02_00_g_text": {
+        "text": "Fluxua"
+    },
+    "moduleBubbleCloud02_00_h_text": {
+        "text": "Oihartzuna"
+    },
+    "moduleBubbleCloud02_00_i_text": {
+        "text": "Argia"
+    },
+    "moduleBubbleCloud02_00_j_text": {
+        "text": "Energia"
     }
 }

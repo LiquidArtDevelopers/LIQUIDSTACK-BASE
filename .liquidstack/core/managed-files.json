@@ -135,6 +135,13 @@
             ],
             "group": "runtime:bootstrap"
         },
+        "App/controllers/_bubbleCloud.php": {
+            "source": "stubs/App/controllers/_bubbleCloud.php",
+            "fingerprints": [
+                "sha256:4a420142cbf6ecc189aa3e0ce3c21b99e5d9a0b46d9fad031f495aa010b9ba8e"
+            ],
+            "group": "resource:bubbleCloud"
+        },
         "App/controllers/_calendarResources.php": {
             "source": "modules/webadmin/resources/project/App/controllers/_calendarResources.php",
             "fingerprints": [
@@ -703,6 +710,20 @@
             ],
             "group": "module:blog:resource-moduleBlogSearch01"
         },
+        "App/controllers/moduleBubbleCloud01.php": {
+            "source": "stubs/App/controllers/moduleBubbleCloud01.php",
+            "fingerprints": [
+                "sha256:ea0dbd68c0e5e21f0d9fcf389fbe527280a83f48b884ec7fcccd5d879929f8ef"
+            ],
+            "group": "resource:moduleBubbleCloud01"
+        },
+        "App/controllers/moduleBubbleCloud02.php": {
+            "source": "stubs/App/controllers/moduleBubbleCloud02.php",
+            "fingerprints": [
+                "sha256:1637c5c1be3144fb59bc04ca07efe9ef01d4150c3ee90f1bc3d0b83f67bff97e"
+            ],
+            "group": "resource:moduleBubbleCloud02"
+        },
         "App/controllers/moduleButtonType01.php": {
             "source": "stubs/App/controllers/moduleButtonType01.php",
             "fingerprints": [
@@ -968,6 +989,13 @@
                 "sha256:4fe7f7fcfa6f76be935f9b855a66f33c42e83e6deca9f3dd64ee097c9c8f8d9b"
             ],
             "group": "resource:navMegamenu01"
+        },
+        "App/controllers/navSide01.php": {
+            "source": "stubs/App/controllers/navSide01.php",
+            "fingerprints": [
+                "sha256:3d107e2335fea9067970e4c3a6914acaa717fd72297c04b60e459b9dc21363a6"
+            ],
+            "group": "resource:navSide01"
         },
         "App/controllers/sect01.php": {
             "source": "stubs/App/controllers/sect01.php",
@@ -1711,6 +1739,20 @@
             ],
             "group": "module:blog:resource-moduleBlogSearch01"
         },
+        "App/templates/_moduleBubbleCloud01.html": {
+            "source": "stubs/App/templates/_moduleBubbleCloud01.html",
+            "fingerprints": [
+                "sha256:460d6bc7fb07bdb399e48f4a8b6dab5505dccb51bd961bb9b5152af688b764b5"
+            ],
+            "group": "resource:moduleBubbleCloud01"
+        },
+        "App/templates/_moduleBubbleCloud02.html": {
+            "source": "stubs/App/templates/_moduleBubbleCloud02.html",
+            "fingerprints": [
+                "sha256:176af024bd7c509a0f3d2614fbe3e3ec57a6deb5f9d15a4dfdf27855b413d3bd"
+            ],
+            "group": "resource:moduleBubbleCloud02"
+        },
         "App/templates/_moduleButtonType01.html": {
             "source": "stubs/App/templates/_moduleButtonType01.html",
             "fingerprints": [
@@ -1991,6 +2033,13 @@
                 "sha256:0b978ddc3da613e873397225c62c886693e8fbef58a4a831e968f6eb9fdea9de"
             ],
             "group": "resource:navMegamenu01"
+        },
+        "App/templates/_navSide01.html": {
+            "source": "stubs/App/templates/_navSide01.html",
+            "fingerprints": [
+                "sha256:a264bbffa04692a762a1e112233295aaf4339740506fc3ae6ad628efb1828d99"
+            ],
+            "group": "resource:navSide01"
         },
         "App/templates/_sect01.html": {
             "source": "stubs/App/templates/_sect01.html",
@@ -2347,7 +2396,7 @@
         "App/views/showroom/_common.php": {
             "source": "stubs/App/views/showroom/_common.php",
             "fingerprints": [
-                "sha256:809945e71959e19ab452a1c75c9373070628f6d43dc7ece11486893ea37d5538"
+                "sha256:09a800c3efdd19e540c2f54b8cf2c0fb58d9733755589243ed28093c8cce3faa"
             ],
             "group": "catalog:showroom"
         },
@@ -2389,7 +2438,7 @@
         "App/views/showroom/_particles.php": {
             "source": "stubs/App/views/showroom/_particles.php",
             "fingerprints": [
-                "sha256:4b1cf06c796a557aec7e0fe515e69e52ff5e1e7beb181f797b3423a68d1d3ca8"
+                "sha256:dded4529175abdd253bb75701f3054001ed9ad9f2ab3ac415a3dc645e0523e0e"
             ],
             "group": "catalog:showroom"
         },
@@ -3236,7 +3285,7 @@
         "src/js/resources/_aniBackground01.js": {
             "source": "resources/js/_aniBackground01.js",
             "fingerprints": [
-                "sha256:cd84d0b7e5787b21f4b0a521f2d3c6bb289472f7655fda4b36097b809c3dc4f7"
+                "sha256:74083340d6341b0ed7689d6e33faa706fac5cdab0e6f0b8a6e51c3338663601e"
             ],
             "group": "resource:aniBackground01"
         },
@@ -3339,6 +3388,13 @@
                 "sha256:40218fa0537d1bca9dd9748df84f9529fb01b52f279c19c411d928ccfbedb1b7"
             ],
             "group": "resource:artZipper"
+        },
+        "src/js/resources/_bubbleCloud.js": {
+            "source": "resources/js/_bubbleCloud.js",
+            "fingerprints": [
+                "sha256:f1334a585e9177fabdea288ec339ba79470291ac9640c211a13801e6af7485fb"
+            ],
+            "group": "resource:bubbleCloud"
         },
         "src/js/resources/_calendarInlineEditing.js": {
             "source": "resources/js/_calendarInlineEditing.js",
@@ -3533,6 +3589,20 @@
             ],
             "group": "module:blog:resource-moduleBlogPagination01"
         },
+        "src/js/resources/_moduleBubbleCloud01.js": {
+            "source": "resources/js/_moduleBubbleCloud01.js",
+            "fingerprints": [
+                "sha256:751e07523becb0acd1078ac45fb618f562ba2123063fc5f4bbc168f8ad04b004"
+            ],
+            "group": "resource:moduleBubbleCloud01"
+        },
+        "src/js/resources/_moduleBubbleCloud02.js": {
+            "source": "resources/js/_moduleBubbleCloud02.js",
+            "fingerprints": [
+                "sha256:d05d23609f9f518bf6977729f5b2f231043988b729bcd178cf55e2317047099f"
+            ],
+            "group": "resource:moduleBubbleCloud02"
+        },
         "src/js/resources/_moduleCalendarGrid01.js": {
             "source": "modules/webadmin/resources/project/src/js/resources/_moduleCalendarGrid01.js",
             "fingerprints": [
@@ -3624,6 +3694,13 @@
                 "sha256:2f5e7dfef56b6f558943889c09a399485ccf4fce2362da88b6aeede1b7631a9c"
             ],
             "group": "resource:navMegamenu01"
+        },
+        "src/js/resources/_navSide01.js": {
+            "source": "resources/js/_navSide01.js",
+            "fingerprints": [
+                "sha256:1f0ba297a2425f80c58e2187369625703751c9869a547bca995f8db6fb8647e1"
+            ],
+            "group": "resource:navSide01"
         },
         "src/js/resources/_sectTabs01.js": {
             "source": "resources/js/_sectTabs01.js",
@@ -3777,7 +3854,7 @@
         "src/js/showroom/common.js": {
             "source": "src/js/showroom/common.js",
             "fingerprints": [
-                "sha256:f7488cce221e5b55b4f6f9d3e1d1a2e178b14931003fbe259ac254676f023b8f"
+                "sha256:81f9df1e3271217c0db6557490a21619959befbe1869326a2060ff4894a2cb3d"
             ],
             "group": "catalog:showroom"
         },
@@ -3819,7 +3896,7 @@
         "src/js/showroom/particles.js": {
             "source": "src/js/showroom/particles.js",
             "fingerprints": [
-                "sha256:27fb6cc9364e69b865d16a849ef101966fcb5b9147f2fb54f194b4f12efc70a3"
+                "sha256:3fd91e2ae581e20b2861c705b978d3014b7dc52a6e90e8031b9b4fb5f4529549"
             ],
             "group": "catalog:showroom"
         },
@@ -4267,6 +4344,13 @@
             ],
             "group": "resource:artZipper"
         },
+        "src/scss/resources/_bubbleCloud.scss": {
+            "source": "resources/scss/_bubbleCloud.scss",
+            "fingerprints": [
+                "sha256:3802fde141ebdca8bd2dea03faba3285b78d3f80d967967909c894aec02687f3"
+            ],
+            "group": "resource:bubbleCloud"
+        },
         "src/scss/resources/_cursorTracking.scss": {
             "source": "resources/scss/_cursorTracking.scss",
             "fingerprints": [
@@ -4421,6 +4505,20 @@
                 "sha256:97c6a7968d91ef2df4dc1e0bfa269ffa76d2612fcc07f3fa7b6279f6635d7a3b"
             ],
             "group": "module:blog:resource-moduleBlogSearch01"
+        },
+        "src/scss/resources/_moduleBubbleCloud01.scss": {
+            "source": "resources/scss/_moduleBubbleCloud01.scss",
+            "fingerprints": [
+                "sha256:184b71bc55b747caec6c547893d938cbfbb4463d386e2c5a38237cf9c3ce6489"
+            ],
+            "group": "resource:moduleBubbleCloud01"
+        },
+        "src/scss/resources/_moduleBubbleCloud02.scss": {
+            "source": "resources/scss/_moduleBubbleCloud02.scss",
+            "fingerprints": [
+                "sha256:dee26c110b8a5a450a42a5045844809cb546065896ecf2bb7bc8bad0c0fc6403"
+            ],
+            "group": "resource:moduleBubbleCloud02"
         },
         "src/scss/resources/_moduleButtonType01.scss": {
             "source": "resources/scss/_moduleButtonType01.scss",
@@ -4726,6 +4824,13 @@
             ],
             "group": "resource:navMegamenu01"
         },
+        "src/scss/resources/_navSide01.scss": {
+            "source": "resources/scss/_navSide01.scss",
+            "fingerprints": [
+                "sha256:c2cdc7f5f376d55ce138501305d4ec1bf3e0ae9ebbd1b61539ef689f34fa0454"
+            ],
+            "group": "resource:navSide01"
+        },
         "src/scss/resources/_rippleCursor.scss": {
             "source": "resources/scss/_rippleCursor.scss",
             "fingerprints": [
@@ -4964,7 +5069,7 @@
         "src/scss/showroom/common.scss": {
             "source": "src/scss/showroom/common.scss",
             "fingerprints": [
-                "sha256:b18a4b3cb5e6b64e1bd35e31ce7e38e1fd4a156868fcfb5742f2a4dcd522d44d"
+                "sha256:3fd04523d3b3c13693e9dbfe2012241465eb15bdb8a3071de234c76853f49b67"
             ],
             "group": "catalog:showroom"
         },
@@ -5006,7 +5111,7 @@
         "src/scss/showroom/particles.scss": {
             "source": "src/scss/showroom/particles.scss",
             "fingerprints": [
-                "sha256:2571c03f364a3c95c0ed38c9c1a131655edfcc15230952d7cfd34fc83ca67f0c"
+                "sha256:1b4a55dd51032f2ca381fbf3916236a6760a36ee17761b4c9b55cd92f2cc4761"
             ],
             "group": "catalog:showroom"
         },

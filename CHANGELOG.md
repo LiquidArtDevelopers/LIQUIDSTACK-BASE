@@ -5,6 +5,14 @@ fichero. BASE tiene un ciclo SemVer independiente de CORE.
 
 ## [Unreleased]
 
+## [1.9.0] - 2026-12-27
+
+### Añadido
+
+- CORE mínimo 1.43.0 con las dos nubes de términos, compatibilidad de rutas de Accounts, correcciones de imágenes de Commerce y diagnóstico de plantillas de WebAdmin.
+- Tipos MIME para AVIF, WebP, WebM, VTT y WOFF2 en Apache. Mantener las reglas de dominio y rutas del consumidor cuando se adopte el bloque.
+- Guías de despliegue y de primera instalación que separan comprobación, preparación del destino e invitaciones. Actualizar el paquete conserva las cuentas existentes.
+
 ## [1.8.1] - 2026-12-26
 
 ### Corregido

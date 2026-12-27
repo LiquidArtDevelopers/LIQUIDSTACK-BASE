@@ -118,3 +118,33 @@ $particlesItems = [
 echo controller('sectionParticles01', 0, [
     'items' => $particlesItems,
 ]);
+
+// moduleBubbleCloud01. 0–26 términos editables en el catálogo, con claves
+// moduleBubbleCloud01_00_a_text, ... y moduleBubbleCloud01_00_hint.
+// Para datos de servidor, sustituir items por 'labels' => ['Neo', 'Trinity']
+// y 'hint' => $instrucciones. Texto plano, sin edición de los datos externos.
+$cloud = controller('moduleBubbleCloud01', 0, [
+    'items' => 8,
+    'gravity' => 0.18, // Atracción hacia el centro, 0–1.
+    'bounce' => 0.72,  // Restitución en los choques, 0–1.
+    'links' => false,  // true añade líneas de proximidad sin fuerza magnética.
+    'scroll_push' => 0.65, // Empuje del desplazamiento, 0–1. 0 lo desactiva.
+    'pointer_push' => 0.6, // Empuje al pasar el ratón, 0–1. 0 lo desactiva.
+]);
+echo controller('sectionEditorial01', 96, ['{content}' => $cloud]);
+
+// moduleBubbleCloud02. El enlace nace al acercar dos burbujas y se afina
+// hasta romperse. Edita moduleBubbleCloud02_00_hint y _a_text … _z_text.
+// Para datos de servidor, sustituye items por 'labels' => ['Red', 'Pulso']
+// y 'hint' => $instrucciones. Los textos externos no se editan en línea.
+$magneticCloud = controller('moduleBubbleCloud02', 0, [
+    'items' => 10,        // 0–26 términos del catálogo.
+    'gravity' => 0.01,    // Atracción hacia el centro, 0–1.
+    'bounce' => 0.68,     // Restitución en los choques, 0–1.
+    'magnetism' => 0.65,  // Fuerza de los enlaces elásticos, 0–1.
+    'reach' => 200,       // Separación máxima entre bordes, 80–400 px.
+    'scroll_push' => 0.65, // Empuje del desplazamiento, 0–1.
+    'pointer_push' => 0.6, // Empuje al pasar el ratón, 0–1.
+    // '{classVar}' => 'custom-cloud',
+]);
+echo controller('sectionEditorial01', 97, ['{content}' => $magneticCloud]);
