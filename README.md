@@ -46,17 +46,18 @@ repositorio sin copiar código privado de otro cliente.
 - `example_liquidstack_dev.sql`, un snapshot demostrativo de la base modular.
 - Pruebas de contrato propias del starter.
 
-## Adopción de Core 1.45
+## Adopción de Core 1.46
 
-BASE 1.10.0 requiere CORE 1.45.0 o posterior de la serie 1. Incluye la
-selección y la cesta de Commerce, la galería de fotos de `artSlider01`,
+BASE 1.11.0 requiere CORE 1.46.0 o posterior de la serie 1. Incluye el
+correo corporativo de Liquid Art Developers, la selección y la cesta de
+Commerce, la galería de fotos de `artSlider01`,
 `moduleContactMessage01` y la demostración de `sectionParticles02`. Revisa
 si antes tenías copias experimentales en el proyecto. Compara los cambios
 antes de retirar sus inicializadores. Los sitios que ya usan un formulario
 de contacto conservan el control de su ruta y del envío de correo.
 
 Para consultar desde desarrollo las imágenes de una biblioteca de producción
-y abrir su WebAdmin, consulta la [guía de acceso compartido de CORE](https://github.com/LiquidArtDevelopers/LIQUIDSTACK-CORE/blob/v1.45.0/docs/shared-production-http.md).
+y abrir su WebAdmin, consulta la [guía de acceso compartido de CORE](https://github.com/LiquidArtDevelopers/LIQUIDSTACK-CORE/blob/v1.46.0/docs/shared-production-http.md).
 La función se activa por proyecto y requiere un origen HTTPS fijo. La base
 de datos se configura por separado.
 
@@ -519,10 +520,10 @@ capturador loopback de desarrollo; solo en ese modo se completan
 
 ### Identidad de los correos automáticos
 
-El diseño corporativo se distribuye con CORE. Tras instalar una versión
-que incluya `App\Core\Mail\TransactionalEmail`, las invitaciones y la
-recuperación del panel, los avisos de Commerce y los formularios canónicos
-usan el membrete de Liquid Art Developers. El nombre del proyecto se toma de
+CORE distribuye el diseño corporativo en `App\Core\Mail\TransactionalEmail`.
+Las invitaciones y la recuperación de acceso al panel, los avisos de Commerce
+y los formularios canónicos usan el membrete de Liquid Art Developers.
+El nombre del proyecto se toma de
 `MAIL_FROM_NAME`. El isotipo viaja en el mensaje y el texto alternativo
 permite utilizar el enlace sin cargar imágenes.
 
@@ -1080,7 +1081,7 @@ disponibles para el tema del consumidor.
 Para actualizar todo el código físico LiquidStack ya seleccionado:
 
 ```powershell
-composer require "liquidstack/core:^1.45.0" --with-all-dependencies
+composer require "liquidstack/core:^1.46.0" --with-all-dependencies
 ```
 
 No hace falta actualizar Blog, WebAdmin o Commerce por separado: comparten la
@@ -1093,7 +1094,7 @@ Para separar la resolución de dependencias de la escritura de ficheros
 gestionados y revisar el lote antes de aplicarlo:
 
 ```powershell
-composer require "liquidstack/core:^1.45.0" --with-all-dependencies `
+composer require "liquidstack/core:^1.46.0" --with-all-dependencies `
     --no-plugins --no-scripts
 composer liquidstack:sync --plan
 composer liquidstack:sync --dry-run --format=json

@@ -5,12 +5,15 @@ fichero. BASE tiene un ciclo SemVer independiente de CORE.
 
 ## [Unreleased]
 
+## [1.11.0] - 2026-12-27
+
 ### Añadido
 
-- Guía de integración y prueba del correo corporativo de CORE para proyectos
-  nuevos. La prueba comprueba el grupo de contacto instalado y genera una
-  invitación local con texto y logotipo integrado cuando el paquete incluye
-  el diseño compartido.
+- Actualiza a CORE 1.46.0. WebAdmin, Commerce y los formularios del
+  proyecto inicial usan el membrete de Liquid Art Developers, con imagen
+  integrada y versión de texto.
+- Incluye una guía para los correos propios y una prueba de invitación
+  que comprueba el mensaje completo sin enviarlo.
 
 ## [1.10.0] - 2026-12-27
 

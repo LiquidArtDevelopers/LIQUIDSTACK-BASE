@@ -68,7 +68,7 @@
         "App/app/_phpmailer.php": {
             "source": "stubs/App/app/_phpmailer.php",
             "fingerprints": [
-                "sha256:ee358b642ca709a69e50348031276e84e7106384c55ce42a933e81c0f353a7c1"
+                "sha256:56d89f0f18f03fd6ed7a7620e398f4f53d8696cd124cd400145c450f9ace85a5"
             ],
             "group": "runtime:mail"
         },
@@ -96,7 +96,7 @@
         "App/app/formContact.php": {
             "source": "stubs/App/app/formContact.php",
             "fingerprints": [
-                "sha256:fe2f613fdb908f1fa7a3016359238c8dc2e0c204754efd2deb717d9feb6afafb"
+                "sha256:184d8f469dcc72f777c70da2991b161575997c2a843f13ee10c8a56519bb58fd"
             ],
             "group": "runtime:mail"
         },
@@ -1661,6 +1661,20 @@
                 "sha256:3270411394e4c295d10875a95949565fd5c2b759067e698b1d947a7b9bcf0862"
             ],
             "group": "resource:footerInfo01"
+        },
+        "App/templates/_formContactAdmin.html": {
+            "source": "stubs/App/templates/_formContactAdmin.html",
+            "fingerprints": [
+                "sha256:bf000f3d52ed84eabdbb64d969ad8ef10d3515f8a147a5655827d56a6e5275bb"
+            ],
+            "group": "runtime:mail"
+        },
+        "App/templates/_formContactUser.html": {
+            "source": "stubs/App/templates/_formContactUser.html",
+            "fingerprints": [
+                "sha256:ecfd84aaad8a63a421030fe6cbf9e10bca1f6e063b09a0356e1e34f466900a40"
+            ],
+            "group": "runtime:mail"
         },
         "App/templates/_hero00.html": {
             "source": "stubs/App/templates/_hero00.html",

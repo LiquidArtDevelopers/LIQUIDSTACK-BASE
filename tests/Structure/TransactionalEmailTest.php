@@ -13,30 +13,9 @@ use PHPUnit\Framework\TestCase;
 
 final class TransactionalEmailTest extends TestCase
 {
-    public function testBaseDeliversTheContactRuntimeFromItsInstalledCore(): void
-    {
-        $root = dirname(__DIR__, 2);
-        foreach ([
-            '/App/app/formContact.php',
-            '/App/app/_phpmailer.php',
-            '/App/templates/_formContactUser.html',
-            '/App/templates/_formContactAdmin.html',
-        ] as $file) {
-            self::assertStringEqualsStringIgnoringLineEndings(
-                (string) file_get_contents($root . '/vendor/liquidstack/core/stubs' . $file),
-                (string) file_get_contents($root . $file)
-            );
-        }
-    }
-
     public function testWebAdminInvitationUsesTheInstalledCorporateLayoutWithoutSending(): void
     {
-        $root = dirname(__DIR__, 2);
-        if (!class_exists(TransactionalEmail::class)
-            && !str_contains((string) file_get_contents($root . '/App/app/_phpmailer.php'), 'embedLogo(')
-        ) {
-            self::markTestSkipped('La versión instalada de CORE es anterior al membrete corporativo.');
-        }
+        self::assertTrue(class_exists(TransactionalEmail::class));
         self::assertTrue(class_exists(AccountEmail::class));
         $configuration = new WebAdminMailConfiguration(
             'http://localhost:1309', '127.0.0.1', 1025,
