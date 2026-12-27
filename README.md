@@ -7,6 +7,11 @@ las skills de CORE en `.codex/skills`. Antes de modificar una vista, lee
 [`AGENTS.md`](AGENTS.md), [`dev-stack`](.codex/skills/dev-stack/SKILL.md) y
 las guías de los módulos instalados. Comprueba este paso también al actualizar.
 
+Si ya dispones de acceso al hosting, configura desde el principio la misma
+[DB y biblioteca Media de producción](#conexión-de-base-de-datos) para el
+trabajo editorial desde tu equipo y desde el servidor. Reserva la instalación
+demo para pruebas aisladas.
+
 Arranca la aplicación con `npm run lad` y comprueba la página de referencia
 y el showroom. Conserva los comportamientos de BASE, incluidos el scroll
 suave, el cursor y las ondas de clic. Construye con los snippets, controladores,
@@ -335,17 +340,19 @@ cuentas y no ejecuta onboarding. Después sigue este orden:
    autenticación para otra dependencia, usa `COMPOSER_AUTH` o el almacén global
    del operador. Nunca copies `.npmrc` o `auth.json` al repositorio ni al
    archive del cliente.
-6. Decide el destino antes de operar: DB local o remota segura, y snapshot de
-   demo o DB vacía. Sigue exactamente una de las dos rutas documentadas abajo.
+6. Para una instalación nueva con contenido real, usa la opción B en el
+   hosting. Solo si todavía no tienes acceso, usa temporalmente una DB y
+   Media locales. La opción A instala una demostración aislada.
 7. Ejecuta en orden `doctor`, plan y dry-run. Si hay migraciones pendientes,
    detente, crea un backup y aplica solo el plan revisado; repite el dry-run
    hasta obtener cero pendientes.
-8. Sigue el cierre común documentado abajo: inicializa Media, arranca
-   `npm run lad`, usa el origen real que anuncie LAD para el onboarding, abre
-   las dos invitaciones y realiza el smoke de `/admin`, Blog, Commerce y web
-   pública.
-9. Ejecuta `composer test`, `npm run build`, revisa `git status`/`git diff` y
-   solo entonces crea el primer commit del proyecto personalizado.
+8. Sigue el cierre común documentado abajo. Inicializa Media y ejecuta el
+   onboarding en el servidor con su origen HTTPS. Usa el origen de LAD solo
+   para instalaciones locales temporales o pruebas. Abre las dos invitaciones
+   y comprueba `/admin`, Blog, Commerce y web pública.
+9. Ejecuta `composer test` con datos aislados y `npm run build`. Recupera el
+   perfil de desarrollo, revisa `git status` y `git diff` y crea el primer
+   commit del proyecto personalizado.
 
 El primer repositorio del cliente se prepara, sustituyendo la URL de ejemplo,
 con:
@@ -528,9 +535,11 @@ su color hexadecimal. El widget sigue siendo la fuente de verdad de las
 preferencias y el proyecto no debe cargar analítica, marketing o embeds antes
 del consentimiento correspondiente.
 
-`LIQUIDSTACK_WEBADMIN_MEDIA_STORAGE_ROOT` puede quedar vacía en loopback, pero
-si se usa Media en producción debe señalar un directorio absoluto, privado y
-persistente fuera del release. `LIQUIDSTACK_BLOG_SITEMAP_CACHE_ROOT` solo es
+En el servidor configura `LIQUIDSTACK_WEBADMIN_MEDIA_STORAGE_ROOT` con un
+directorio absoluto, privado y persistente fuera de la raíz pública y del
+árbol reemplazado por el despliegue. En loopback, dejarla vacía activa un
+almacenamiento local, válido solo para instalaciones temporales sin hosting
+o para pruebas aisladas. `LIQUIDSTACK_BLOG_SITEMAP_CACHE_ROOT` solo es
 obligatoria si se activa expresamente `sitemap_cache.enabled=true`; con la
 caché desactivada puede quedar vacía. Git ignore evita versionar esos datos,
 pero no impide que un despliegue borre una ruta mal situada: DB y storage deben
@@ -578,12 +587,27 @@ particularidades de BASE, su snapshot y su primer arranque.
 
 ## Conexión de base de datos
 
+En cuanto el hosting esté disponible, utiliza la misma DB de producción y
+una única biblioteca Media de producción para todo el trabajo editorial.
+Desde tu equipo, guarda el artículo, su imagen destacada y las imágenes
+interiores directamente en el hosting. Aplica la misma regla a las fichas y
+galerías de Commerce. Los borradores siguen siendo privados y la publicación
+desde WebAdmin no espera al siguiente push.
+
 | Escenario | DB | Media |
 | --- | --- | --- |
-| Desarrollo local y promoción posterior | Trabaja en local y exporta la DB al destino. | Trabaja en local y copia el storage al destino junto con la DB. |
-| Desarrollo contra DB remota | El `.env` apunta a la DB remota. | Sigue siendo filesystem local: cópialo también al servidor. |
-| Producción | Usa la conexión visible desde el hosting. | Configura una ruta absoluta, privada y persistente fuera del release. |
-| DB heredada de otra instalación | Composer y las migraciones conservan sus datos demo anteriores. | El instalador demo solo copia ficheros; no crea assets ni referencias en la DB. |
+| Desarrollo con hosting | Usa una conexión segura a la DB de producción. | Lee y guarda en la biblioteca del servidor. |
+| Producción | Usa el endpoint de esa misma DB visible desde el hosting. | Conserva la biblioteca privada y persistente fuera de cada release. |
+| Sin acceso inicial al hosting | Crea una DB temporal y migra los datos una sola vez cuando tengas acceso. | Migra la biblioteca local junto con la DB tras verificar las copias. |
+| Pruebas y demos | Usa una DB de pruebas aislada. | Usa un almacenamiento de pruebas independiente. |
+
+Conectar a la DB remota solo da acceso a las referencias de los archivos.
+Verifica también dónde se procesan y guardan las subidas. Si PHP local no
+tiene acceso seguro a la biblioteca productiva, configura el proyecto para
+abrir el WebAdmin del servidor por HTTPS desde tu equipo. Bloquea la edición
+local paralela y sirve las variantes públicas desde el hosting. Si se pierde
+el acceso, detén la operación y muestra el error. Nunca actives una copia
+local de forma automática.
 
 BASE configura WebAdmin, Blog y Commerce con el perfil `liquidstack` en sus
 ficheros `App/config/modules/*.php`. Los tres módulos comparten una sola
@@ -606,14 +630,15 @@ LIQUIDSTACK_DB_CHARSET=utf8mb4
 - un hostname interno del proveedor cuando el stack ya se ejecuta en
   producción.
 
-Nombre, usuario, contraseña y charset se escriben una sola vez en el `.env`
-privado. Los perfiles `.env.development` y `.env.production` pueden sustituir
-el host y, si el endpoint lo exige, el puerto al ejecutar `npm run lad` o
-`npm run build`; así no se duplican las credenciales. Revisa siempre el mensaje
-de `swap-env` antes de ejecutar un comando que pueda escribir en DB.
+Cada entorno mantiene su `.env` privado con las credenciales y permisos que
+necesita. En tu equipo conserva `DEV_MODE=1`, el origen local y HMR. Los
+perfiles `.env.development` y `.env.production` pueden sustituir el host y
+el puerto al ejecutar `npm run lad` o `npm run build`. Mantén los secretos
+fuera de esos perfiles versionados. Revisa el mensaje de `swap-env` y confirma
+la identidad del servidor y la DB antes de escribir.
 
 Por ejemplo, si el desarrollo accede mediante una red privada y el hosting ve
-su propia DB en loopback, solo cambia esta clave entre perfiles:
+su propia DB en loopback, los perfiles pueden usar estos endpoints.
 
 ```dotenv
 # .env.development: endpoint accesible por VPN o red privada desde el equipo.
@@ -662,8 +687,8 @@ contactos y agregados sociales de Commerce. Tampoco contiene hashes de
 contraseña, usuarios SQL ni permisos del servidor. Sus tablas vacías sí
 forman parte del esquema. El SQL es una fotografía reproducible para BASE; las
 migraciones de CORE siguen siendo la fuente canónica. Impórtalo únicamente en
-una DB de desarrollo vacía: el dump reconstruye sus tablas y no debe
-ejecutarse sobre datos que se quieran conservar.
+una DB de pruebas vacía y aislada. El dump reconstruye sus tablas y nunca
+debe ejecutarse sobre la DB de producción compartida con desarrollo.
 
 Volver a ejecutar `create-project`, actualizar CORE, aplicar migraciones o
 instalar los AVIF demo no refresca una DB importada anteriormente. Si reutilizas
@@ -705,9 +730,11 @@ cierre común.
 Las cuentas del snapshot no tienen acceso utilizable y el bootstrap permanece
 deliberadamente en estado `pending`. Durante esta primera reconciliación, las
 variables bootstrap deben conservar exactamente `aranaz@webda.eus` y
-`aranaz@gmail.com`. `onboard` completa las filas técnicas, genera las
-invitaciones y contacta el SMTP: puede enviar mensajes reales. Abre ambos
-enlaces y establece las contraseñas. Hasta entonces «He olvidado mi contraseña»
+`aranaz@gmail.com`. Antes de ejecutar `onboard`, configura
+`local_capture_smtp` y verifica que el capturador escucha en loopback sin
+reenvío externo. El comando completa las filas técnicas y genera las
+invitaciones. Abre ambos enlaces en el capturador y establece las
+contraseñas. Hasta entonces «He olvidado mi contraseña»
 no envía correo porque una identidad `invited` todavía no tiene credencial que
 recuperar.
 
@@ -716,9 +743,11 @@ operativa deliberada. Después de activar las dos cuentas, la DB es la fuente de
 verdad y las identidades se administran desde WebAdmin, no editando el snapshot
 ni cambiando las variables bootstrap.
 
-## Opción B: comenzar con una DB vacía local o de producción
+## Opción B: comenzar con una DB vacía
 
-Con una DB vacía y el `.env` ya configurado, usa este orden:
+Empieza en producción si el hosting ya es utilizable. Si aún no tienes
+acceso, prepara una instalación local temporal. Con una DB vacía y el
+`.env` ya configurado, usa este orden.
 
 ```powershell
 composer liquidstack:doctor --format=json
@@ -751,7 +780,8 @@ Cuando el esquema esté al día, sigue el cierre común.
 
 ## Cierre común: Media, onboarding y smoke
 
-Con el dry-run a cero, inicializa el storage privado de Media:
+Con el dry-run a cero, inicializa Media una sola vez en el servidor. Usa
+la raíz local únicamente en la instalación temporal o de pruebas.
 
 ```powershell
 composer liquidstack:media:init --yes --format=json
@@ -766,11 +796,29 @@ composer liquidstack:demo-blog-media:install
 
 El instalador es explícito e idempotente: valida los AVIF versionados, exige
 un storage Media ya inicializado y no conecta a la DB ni sobrescribe assets.
-No lo ejecutes sobre una DB vacía, que no contiene los posts demo. Si una misma
-DB remota se sirve desde desarrollo y producción, ejecuta el comando una vez en
-cada entorno: comparten filas, pero cada uno conserva su propio storage.
+Limita su uso a la instalación de pruebas con el snapshot demo. Nunca lo
+ejecutes contra la biblioteca de producción, tampoco desde localhost.
 
-Arranca el proyecto en una primera consola y conserva el proceso abierto:
+### Onboarding en el hosting
+
+Ejecuta estos dos comandos en el servidor con el origen HTTPS real del
+proyecto y el transporte de producción. Comprueba los enlaces y activa las
+dos cuentas. Repite el diagnóstico tras retirar las variables bootstrap del
+`.env` privado. Ante una actualización ordinaria de un sitio ya activo, evita
+repetir el onboarding.
+
+```powershell
+composer liquidstack:webadmin:onboard --yes --format=json
+composer liquidstack:doctor --format=json
+```
+
+Inicia el desarrollo con `npm run lad` y verifica en ambos entornos una
+publicación autorizada y todas sus imágenes antes de desplegar código.
+Comprueba también el acceso a WebAdmin, Blog y Commerce.
+
+### Onboarding solo para instalación local temporal o de pruebas
+
+Arranca el proyecto en una primera consola y conserva el proceso abierto.
 
 ```powershell
 npm run lad
@@ -789,8 +837,6 @@ composer liquidstack:doctor --format=json
 Mantén esa segunda consola abierta. El override solo la afecta a ella y evita
 generar invitaciones hacia un puerto distinto. Los enlaces `localhost` solo se
 abren en esa misma máquina.
-En una instalación ya desplegada, el onboarding debe usar el origen HTTPS real
-y accesible del proyecto, no un puerto local ni el valor `example.com`.
 
 Abre las dos invitaciones, define las contraseñas y comprueba `/admin`, Blog y
 la web pública. En la segunda consola, repite `onboard`; al verificar el par
@@ -815,14 +861,32 @@ no invalida el 2/2 ya verificado.
 
 - Para una DB productiva nueva y vacía, configura el perfil de producción y
   sigue la opción B en el entorno que realmente vaya a servir la aplicación.
-- Para trasladar contenido existente, respalda y restaura conjuntamente la DB
-  completa —incluida `ls_module_migrations`— y el storage Media. Cambiar
-  `LIQUIDSTACK_DB_*` o la ruta de storage no mueve ni adopta datos.
+- Si empezaste sin hosting, al obtener acceso congela la edición, respalda
+  origen y destino, comprueba la restauración y migra la DB, incluido
+  `ls_module_migrations`, y Media en un solo corte. Sigue la
+  [guía de promoción](.codex/skills/liquidstack-module-operations/references/production-db-media-promotion.md).
+  Si el destino ya tiene datos, concilia los contenidos sin sobrescribirlos.
+  Cambiar `LIQUIDSTACK_DB_*` o la ruta de almacenamiento no mueve los datos.
 - Antes de escribir en el destino, verifica credenciales, origen HTTPS,
   storage persistente, `doctor`, plan y dry-run. Conserva una copia recuperable
   hasta terminar el smoke.
-- El despliegue debe preservar el storage fuera del release; `.gitignore` no
-  protege frente a limpiezas, extracciones o sincronizaciones con borrado.
+- Verifica recuentos, referencias, tamaños y hashes. Conecta el perfil de
+  desarrollo a producción, revisa las imágenes desde ambos entornos y retira
+  la copia local del flujo editorial. No sincronices periódicamente esa copia.
+
+### Despliegue de código
+
+Compila con `npm run build` y entrega el resultado por SSH con clave
+restringida y verificación del servidor. Tras la primera entrega completa,
+compara los archivos gestionados y sus hashes con la versión instalada para
+transferir los cambios de forma incremental. Si falta un inventario fiable,
+prepara una versión completa aislada. Conserva los archivos ajenos al código.
+
+Mantén la DB, Media, cachés persistentes, copias, secretos y `.env` privados
+fuera del paquete y del alcance de las limpiezas. Comprueba que las imágenes
+publicadas siguen disponibles tras el despliegue. La
+[guía de GitHub Actions](.codex/skills/liquidstack-github-actions/SKILL.md)
+detalla las verificaciones para cada topología.
 
 ## Desarrollo local
 
@@ -854,10 +918,11 @@ En producción la separación se deriva del dominio/proyecto, no de un puerto.
 Los perfiles `.env.development` y `.env.production` solo deben incluir claves
 que cambian entre entornos. `scripts/swap-env.mjs` fusiona esas claves en
 `.env`; no borra las credenciales privadas que ya existen. BASE incluye
-`LIQUIDSTACK_DB_HOST=127.0.0.1` en ambos como default seguro. Si desarrollo debe
-usar una DB remota mediante túnel/VPN, cambia únicamente el host del perfil de
-desarrollo; conserva el endpoint visto desde el hosting en producción. El
-script informa de las claves aplicadas y no selecciona una DB por `DEV_MODE`.
+`LIQUIDSTACK_DB_HOST=127.0.0.1` en ambos como ejemplo. Si usas un túnel o
+VPN, configura en desarrollo el host y puerto correspondientes y conserva
+en producción el endpoint del hosting. Verifica que ambos llegan a la misma
+DB editorial. El script informa de las claves aplicadas y no selecciona una
+DB por `DEV_MODE`.
 
 El cambio de perfil es físico: `npm run build` aplica `.env.production` sobre
 `.env` y deja esos valores activos al terminar. Antes de volver a ejecutar

@@ -5,6 +5,14 @@ fichero. BASE tiene un ciclo SemVer independiente de CORE.
 
 ## [Unreleased]
 
+## [1.9.1] - 2026-12-27
+
+### Corregido
+
+- Adopta CORE 1.43.1 para reconocer MariaDB detrás de un router y distribuye
+  las instrucciones de edición con base de datos y Media de producción. Los
+  proyectos iniciados sin hosting migran sus contenidos al obtener acceso.
+
 ## [1.9.0] - 2026-12-27
 
 ### Añadido

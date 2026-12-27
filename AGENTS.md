@@ -22,6 +22,29 @@
    los idiomas y la edición en línea de cada elemento editable tras guardar
    y recargar. Comprueba también el uso con teclado, móvil y tableta.
 
+## Contenido y despliegue
+
+- En cuanto el hosting sea utilizable, usa también desde desarrollo la misma
+  DB de producción y la misma biblioteca Media privada y persistente del
+  servidor. Conserva el `.env` local privado con perfil de desarrollo.
+  Verifica ambos destinos y, ante un fallo de conexión, detén la edición y
+  avisa. Nunca cambies automáticamente a una copia local.
+- Guarda el artículo, la imagen destacada y las imágenes interiores directamente
+  en el hosting, igual que los productos y sus galerías. Si PHP local carece de
+  acceso seguro a esa biblioteca, abre el WebAdmin del servidor por HTTPS para
+  editar desde tu equipo y bloquea la edición local paralela. Respeta el estado
+  editorial y verifica los cambios en ambos entornos antes de hacer push.
+- Solo si falta el acceso inicial al hosting, trabaja temporalmente con DB y
+  Media locales. Al obtenerlo, respalda origen y destino, migra ambos una vez
+  según la [guía de promoción](.codex/skills/liquidstack-module-operations/references/production-db-media-promotion.md)
+  y verifica el resultado. Mantén las pruebas, el correo de prueba y los datos
+  de demostración aislados de producción.
+- Ejecuta `npm run build` y entrega el código de forma incremental por SSH.
+  Excluye del paquete y de las limpiezas la DB, Media, copias, secretos y
+  configuración privada. Recupera el perfil de desarrollo al volver a local.
+
+## Guías operativas
+
 Las instrucciones operativas viven en `.codex/skills`:
 
 - `dev-stack`: desarrollo y recursos LiquidStack.
