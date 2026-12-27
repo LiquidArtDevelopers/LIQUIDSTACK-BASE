@@ -5,6 +5,16 @@ fichero. BASE tiene un ciclo SemVer independiente de CORE.
 
 ## [Unreleased]
 
+## [1.10.0] - 2026-12-27
+
+### Añadido
+
+- Actualiza a CORE 1.45.0 y sincroniza los recursos gestionados de Commerce,
+  la galería de fotos, el formulario de contacto y el showroom. Retira
+  el ejemplo local de partículas que ya distribuye CORE.
+- Documenta el uso optativo de la biblioteca de producción en desarrollo.
+  Se mantienen WebAdmin, Blog, Commerce y PHPMailer como dependencias directas.
+
 ## [1.9.2] - 2026-12-27
 
 ### Corregido

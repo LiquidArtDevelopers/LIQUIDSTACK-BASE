@@ -1,407 +1,304 @@
-const SECTION_PARTICLES02_DEFAULTS = Object.freeze({
-  blackHoleMass: 0.4,
-  gravitationalLensing: 2.4,
-  dopplerStrength: 1.0,
-  diskInnerRadius: 4.1,
-  diskOuterRadius: 14.5,
-  diskBrightness: 5.0,
-  diskTemperature: 50.0,
-  temperatureFalloff: 5.22,
-  diskEdgeSoftnessInner: 0.18,
-  diskEdgeSoftnessOuter: 0.5,
-  turbulenceScale: 1.81,
-  turbulenceStretch: 0.75,
-  turbulenceSharpness: 7.4,
-  diskRotationSpeed: -8.7,
-  turbulenceCycleTime: 5.0,
-  turbulenceLacunarity: 3.0,
-  turbulencePersistence: 0.8,
-  starsEnabled: true,
-  starBackgroundColor: '#000000',
-  starDensity: 0.1,
-  starSize: 1.2,
-  starBrightness: 0.1,
-  starDrift: 0.04,
-  nebulaEnabled: true,
-  nebula1Scale: 2.0,
-  nebula1Density: 0.5,
-  nebula1Brightness: 0.08,
-  nebula1Color: '#113844',
-  nebula2Scale: 5.5,
-  nebula2Density: 0.05,
-  nebula2Brightness: 0.21,
-  nebula2Color: '#1b214a',
-  bloomStrength: 0.68,
-  bloomRadius: 0.2,
-  bloomThreshold: 0.4,
-  stepSize: 1.0,
-  lensChroma: 0.16,
-  holeX: 0.68,
-  holeY: 0.52,
-  mouseInfluence: 0.06,
-  maxPixelRatio: 2,
-  zoomBase: 20.62,
-  yawBase: Math.PI * 0.5,
-  pitchBase: -0.245,
-});
+// [default, min, max, optional GLSL name]. A color uses [hex, optional GLSL name].
+const controls = {
+  blackHoleMass: [0.4, 0.1, 1.25, 'mass'],
+  gravitationalLensing: [2.4, 0.5, 3, 'lensing'],
+  dopplerStrength: [1, 0, 2],
+  diskInnerRadius: [4.1, 2, 5, 'diskInner'],
+  diskOuterRadius: [14.5, 6, 20, 'diskOuter'],
+  diskBrightness: [5, 0.5, 5],
+  diskTemperature: [50, 1, 50],
+  temperatureFalloff: [5.22, 0.25, 15, 'tempFalloff'],
+  diskEdgeSoftnessInner: [0.18, 0, 0.5, 'diskEdgeInner'],
+  diskEdgeSoftnessOuter: [0.5, 0, 0.5, 'diskEdgeOuter'],
+  turbulenceScale: [1.81, 0.1, 2],
+  turbulenceStretch: [0.75, 0.1, 10],
+  turbulenceSharpness: [7.4, 0.1, 10],
+  diskRotationSpeed: [-8.7, -20, 20],
+  turbulenceCycleTime: [5, 5, 30],
+  turbulenceLacunarity: [3, 1.2, 4, 'turbLacunarity'],
+  turbulencePersistence: [0.8, 0.1, 0.98, 'turbPersistence'],
+  starsEnabled: [true],
+  starBackgroundColor: ['#020816', 'starBgColor'],
+  starDensity: [0.1, 0.004, 0.18],
+  starSize: [1.2, 0.6, 2.5],
+  starBrightness: [0.1, 0.05, 3],
+  starDrift: [0.04, -1.5, 1.5],
+  nebulaEnabled: [true],
+  nebula1Scale: [2, 0.5, 10],
+  nebula1Density: [0.5, -1, 1],
+  nebula1Brightness: [0.08, 0, 1],
+  nebula1Color: ['#113844'],
+  nebula2Scale: [5.5, 0.5, 12],
+  nebula2Density: [0.05, -1, 1],
+  nebula2Brightness: [0.21, 0, 1],
+  nebula2Color: ['#1b214a'],
+  bloomStrength: [0.68, 0, 3],
+  bloomRadius: [0.2, 0, 1],
+  bloomThreshold: [0.4, 0, 1],
+  stepSize: [1, 0.2, 3],
+  lensChroma: [0.16, 0, 1, 'chromatic'],
+  holeX: [0.68, 0.08, 0.92],
+  holeY: [0.52, 0.08, 0.92],
+  mouseInfluence: [0.06, 0, 0.2],
+};
 
-const activeInstances = [];
+const mounted = new WeakMap();
+const selector = '[data-section-particles02]';
+const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
 
-export default function initSectionParticles02() {
-  const roots = Array.from(document.querySelectorAll('[data-section-particles02]'));
-  if (roots.length === 0) {
-    return;
-  }
-
-  roots.forEach((root) => {
-    if (root.dataset.sectionParticles02Init === 'true') {
-      return;
-    }
-    root.dataset.sectionParticles02Init = 'true';
-
+// Resolve a fresh owner after a partial page update. A previous disposer cannot
+// tear down its successor, even when both were initialized against the same root.
+export default function initSectionParticles02(scope = document) {
+  const roots = scope.matches?.(selector) ? [scope] : Array.from(scope.querySelectorAll(selector));
+  const instances = roots.map((root) => {
+    mounted.get(root)?.();
     const canvas = root.querySelector('[data-section-particles02-canvas]');
-    if (!canvas) {
-      return;
-    }
-
-    const instance = createSectionParticles02Instance(root, canvas);
-    if (instance) {
-      activeInstances.push(instance);
-    }
+    const button = root.querySelector('[data-section-particles02-playback]');
+    if (!canvas || !button) return null;
+    const dispose = mount(root, canvas, button);
+    mounted.set(root, dispose);
+    return dispose;
   });
+  return () => instances.splice(0).forEach((dispose) => dispose?.());
 }
 
 if (import.meta.hot) {
-  import.meta.hot.dispose(() => {
-    activeInstances.forEach((instance) => instance.destroy());
-    activeInstances.length = 0;
-  });
+  import.meta.hot.dispose(() => document.querySelectorAll(selector).forEach((root) => mounted.get(root)?.()));
 }
 
-function createSectionParticles02Instance(root, canvas) {
-  const gl = canvas.getContext('webgl', {
-    alpha: false,
-    antialias: false,
-    depth: false,
-    stencil: false,
-    preserveDrawingBuffer: false,
-    powerPreference: 'high-performance',
-  });
-
-  if (!gl) {
-    root.classList.add('sectionParticles02--fallback');
-    return null;
+function settingsFor(root) {
+  const values = {};
+  for (const [name, [fallback, min, max]] of Object.entries(controls)) {
+    const raw = root.dataset['bh' + name[0].toUpperCase() + name.slice(1)]?.trim() ?? '';
+    if (typeof fallback === 'boolean') {
+      values[name] = !['0', 'false', 'no'].includes(raw.toLowerCase());
+    } else if (typeof fallback === 'string') {
+      let hex = (/^#(?:[0-9a-f]{3}|[0-9a-f]{6})$/i.test(raw) ? raw : fallback).slice(1);
+      if (hex.length === 3) hex = hex.replace(/./g, '$&$&');
+      values[name] = hex.match(/../g).map((part) => parseInt(part, 16) / 255);
+    } else {
+      const n = Number(raw);
+      values[name] = raw && Number.isFinite(n) ? clamp(n, min, max) : fallback;
+    }
   }
+  return values;
+}
 
-  const settings = buildSettings(root);
-  const program = createProgram(gl, VERTEX_SHADER, FRAGMENT_SHADER);
-  if (!program) {
-    root.classList.add('sectionParticles02--fallback');
-    return null;
-  }
-
-  gl.useProgram(program);
-
-  const locations = {
-    aPos: gl.getAttribLocation(program, 'a_pos'),
-    uTime: gl.getUniformLocation(program, 'u_time'),
-    uRes: gl.getUniformLocation(program, 'u_res'),
-    uBhCenter: gl.getUniformLocation(program, 'u_bhCenter'),
-    uLensing: gl.getUniformLocation(program, 'u_lensing'),
-    uChromatic: gl.getUniformLocation(program, 'u_chromatic'),
-    uStarsEnabled: gl.getUniformLocation(program, 'u_starsEnabled'),
-    uStarBgColor: gl.getUniformLocation(program, 'u_starBgColor'),
-    uStarDensity: gl.getUniformLocation(program, 'u_starDensity'),
-    uStarSize: gl.getUniformLocation(program, 'u_starSize'),
-    uStarBrightness: gl.getUniformLocation(program, 'u_starBrightness'),
-    uStarDrift: gl.getUniformLocation(program, 'u_starDrift'),
-    uDiskBrightness: gl.getUniformLocation(program, 'u_diskBrightness'),
-    uDiskTemperature: gl.getUniformLocation(program, 'u_diskTemperature'),
-    uTempFalloff: gl.getUniformLocation(program, 'u_tempFalloff'),
-    uDopplerStrength: gl.getUniformLocation(program, 'u_dopplerStrength'),
-    uTurbulenceScale: gl.getUniformLocation(program, 'u_turbulenceScale'),
-    uTurbulenceStretch: gl.getUniformLocation(program, 'u_turbulenceStretch'),
-    uTurbulenceSharpness: gl.getUniformLocation(program, 'u_turbulenceSharpness'),
-    uTurbulenceCycleTime: gl.getUniformLocation(program, 'u_turbulenceCycleTime'),
-    uDiskRotationSpeed: gl.getUniformLocation(program, 'u_diskRotationSpeed'),
-    uDiskEdgeInner: gl.getUniformLocation(program, 'u_diskEdgeInner'),
-    uDiskEdgeOuter: gl.getUniformLocation(program, 'u_diskEdgeOuter'),
-    uCamRadius: gl.getUniformLocation(program, 'u_camRadius'),
-    uCamYaw: gl.getUniformLocation(program, 'u_camYaw'),
-    uCamPitch: gl.getUniformLocation(program, 'u_camPitch'),
-    uStepSize: gl.getUniformLocation(program, 'u_stepSize'),
-    uDiskInner: gl.getUniformLocation(program, 'u_diskInner'),
-    uDiskOuter: gl.getUniformLocation(program, 'u_diskOuter'),
-    uMass: gl.getUniformLocation(program, 'u_mass'),
-    uTurbLacunarity: gl.getUniformLocation(program, 'u_turbLacunarity'),
-    uTurbPersistence: gl.getUniformLocation(program, 'u_turbPersistence'),
-    uNebulaEnabled: gl.getUniformLocation(program, 'u_nebulaEnabled'),
-    uNebula1Scale: gl.getUniformLocation(program, 'u_nebula1Scale'),
-    uNebula1Density: gl.getUniformLocation(program, 'u_nebula1Density'),
-    uNebula1Brightness: gl.getUniformLocation(program, 'u_nebula1Brightness'),
-    uNebula1Color: gl.getUniformLocation(program, 'u_nebula1Color'),
-    uNebula2Scale: gl.getUniformLocation(program, 'u_nebula2Scale'),
-    uNebula2Density: gl.getUniformLocation(program, 'u_nebula2Density'),
-    uNebula2Brightness: gl.getUniformLocation(program, 'u_nebula2Brightness'),
-    uNebula2Color: gl.getUniformLocation(program, 'u_nebula2Color'),
-    uBloomStrength: gl.getUniformLocation(program, 'u_bloomStrength'),
-    uBloomRadius: gl.getUniformLocation(program, 'u_bloomRadius'),
-    uBloomThreshold: gl.getUniformLocation(program, 'u_bloomThreshold'),
-  };
-
-  const vertexBuffer = gl.createBuffer();
-  gl.bindBuffer(gl.ARRAY_BUFFER, vertexBuffer);
-  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
-  gl.enableVertexAttribArray(locations.aPos);
-  gl.vertexAttribPointer(locations.aPos, 2, gl.FLOAT, false, 0, 0);
-
-  gl.disable(gl.DEPTH_TEST);
-  gl.disable(gl.CULL_FACE);
-
-  const state = {
-    width: 1,
-    height: 1,
-    visible: true,
-    dragging: false,
-    pointerId: -1,
-    lastX: 0,
-    lastY: 0,
-    yaw: settings.yawBase,
-    pitch: settings.pitchBase,
-    targetYaw: settings.yawBase,
-    targetPitch: settings.pitchBase,
-    zoom: settings.zoomBase,
-    targetZoom: settings.zoomBase,
-  };
-
-  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const cleanupController = new AbortController();
-  const { signal } = cleanupController;
-
-  canvas.addEventListener(
-    'pointerdown',
-    (event) => {
-      state.dragging = true;
-      state.pointerId = event.pointerId;
-      state.lastX = event.clientX;
-      state.lastY = event.clientY;
-      canvas.setPointerCapture(event.pointerId);
-    },
-    { signal, passive: true }
-  );
-
-  canvas.addEventListener(
-    'pointermove',
-    (event) => {
-      if (!state.dragging || event.pointerId !== state.pointerId) {
-        return;
-      }
-
-      const dx = event.clientX - state.lastX;
-      const dy = event.clientY - state.lastY;
-      state.lastX = event.clientX;
-      state.lastY = event.clientY;
-
-      const sensitivity = 0.002 + settings.mouseInfluence * 0.012;
-      state.targetYaw -= dx * sensitivity;
-      state.targetPitch -= dy * sensitivity * 0.9;
-      state.targetPitch = clamp(state.targetPitch, -1.16, 1.16);
-    },
-    { signal, passive: true }
-  );
-
-  const releasePointer = (event) => {
-    if (event.pointerId !== state.pointerId) {
-      return;
-    }
-    state.dragging = false;
-    if (canvas.hasPointerCapture(event.pointerId)) {
-      canvas.releasePointerCapture(event.pointerId);
-    }
-    state.pointerId = -1;
-  };
-
-  canvas.addEventListener('pointerup', releasePointer, { signal, passive: true });
-  canvas.addEventListener('pointercancel', releasePointer, { signal, passive: true });
-
-  canvas.addEventListener(
-    'pointerleave',
-    () => {
-      state.dragging = false;
-      state.pointerId = -1;
-    },
-    { signal, passive: true }
-  );
-
-  canvas.addEventListener(
-    'wheel',
-    (event) => {
-      event.preventDefault();
-      const delta = event.deltaY * 0.015;
-      state.targetZoom = clamp(state.targetZoom + delta, settings.zoomMin, settings.zoomMax);
-    },
-    { signal, passive: false }
-  );
-
-  const resizeObserver = new ResizeObserver(() => {
-    resize();
-  });
-  resizeObserver.observe(root);
-
-  const viewportObserver = new IntersectionObserver(
-    (entries) => {
-      state.visible = entries.some((entry) => entry.isIntersecting);
-      if (state.visible && rafId === 0 && !destroyed) {
-        lastTime = performance.now();
-        rafId = requestAnimationFrame(render);
-      }
-    },
-    { threshold: 0 }
-  );
-  viewportObserver.observe(root);
-
-  const visibilityHandler = () => {
-    if (document.hidden) {
-      state.visible = false;
-      return;
-    }
-    state.visible = true;
-    if (rafId === 0 && !destroyed) {
-      lastTime = performance.now();
-      rafId = requestAnimationFrame(render);
-    }
-  };
-  document.addEventListener('visibilitychange', visibilityHandler, { signal });
-
-  resize();
-
+function mount(root, canvas, button) {
+  const settings = settingsFor(root);
+  const [pause, play] = button.children;
+  const hasControls = Boolean(pause?.textContent.trim() && play?.textContent.trim());
+  const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const events = new AbortController();
+  const options = { signal: events.signal, passive: true };
+  const camera = { yaw: Math.PI / 2, pitch: -0.245 };
+  let paused = motion.matches || !hasControls;
+  let manuallyPaused = false;
+  let visible = false;
   let destroyed = false;
-  let rafId = requestAnimationFrame(render);
-  let lastTime = performance.now();
+  let drag = null;
+  let frame = null;
+  let lastTime = null;
+  let elapsed = 0;
+  let renderer = null;
+  let viewport;
+  let resize;
+  root.classList.remove('sectionParticles02--fallback');
 
-  return {
-    destroy() {
-      destroyed = true;
-      if (rafId !== 0) {
-        cancelAnimationFrame(rafId);
-      }
-      rafId = 0;
+  function stop() {
+    if (frame !== null) cancelAnimationFrame(frame);
+    frame = null;
+    lastTime = null;
+    drag = null;
+  }
 
-      cleanupController.abort();
-      resizeObserver.disconnect();
-      viewportObserver.disconnect();
-      document.removeEventListener('visibilitychange', visibilityHandler);
+  function dispose() {
+    if (destroyed) return;
+    destroyed = true;
+    mounted.delete(root);
+    stop();
+    events.abort();
+    viewport?.disconnect();
+    resize?.disconnect();
+    button.hidden = true;
+    canvas.hidden = true;
+    renderer?.destroy();
+    renderer = null;
+  }
 
-      gl.bindBuffer(gl.ARRAY_BUFFER, null);
-      gl.useProgram(null);
-      if (vertexBuffer) {
-        gl.deleteBuffer(vertexBuffer);
-      }
-      if (program) {
-        gl.deleteProgram(program);
-      }
-    },
-  };
-
-  function resize() {
-    const rect = root.getBoundingClientRect();
-    const width = Math.max(1, Math.round(rect.width));
-    const height = Math.max(1, Math.round(rect.height));
-    state.width = width;
-    state.height = height;
-
-    const dpr = Math.min(window.devicePixelRatio || 1, SECTION_PARTICLES02_DEFAULTS.maxPixelRatio);
-    const pixelW = Math.max(1, Math.round(width * dpr));
-    const pixelH = Math.max(1, Math.round(height * dpr));
-    if (canvas.width !== pixelW || canvas.height !== pixelH) {
-      canvas.width = pixelW;
-      canvas.height = pixelH;
-    }
-    canvas.style.width = `${width}px`;
-    canvas.style.height = `${height}px`;
-    gl.viewport(0, 0, pixelW, pixelH);
-    gl.uniform2f(locations.uRes, pixelW, pixelH);
+  function fallback() {
+    dispose();
+    root.classList.add('sectionParticles02--fallback');
   }
 
   function render(now) {
-    if (destroyed) {
+    frame = null;
+    if (destroyed || paused || !visible || document.hidden) return;
+    // Keep shader time frozen while paused or off screen. Limit GPU work to 30 fps.
+    if (lastTime === null || now - lastTime >= 1000 / 30 - 1) {
+      if (lastTime !== null) elapsed += clamp(now - lastTime, 0, 100) / 1000;
+      lastTime = now;
+      renderer.draw(elapsed, camera);
+    }
+    frame = requestAnimationFrame(render);
+  }
+
+  function sync() {
+    if (destroyed) return;
+    stop();
+    if (!visible || document.hidden) return;
+    const { width, height } = root.getBoundingClientRect();
+    if (!(width > 0 && height > 0)) return;
+    try {
+      renderer ??= createRenderer(canvas, settings);
+      renderer.resize(width, height);
+      renderer.draw(elapsed, camera);
+    } catch {
+      fallback();
       return;
     }
+    canvas.hidden = false;
+    if (hasControls) {
+      button.hidden = false;
+      play.hidden = !paused;
+      pause.hidden = paused;
+    }
+    if (!paused) frame = requestAnimationFrame(render);
+  }
 
-    if (!state.visible) {
-      rafId = 0;
-      return;
+  button.addEventListener('click', () => {
+    if (!hasControls) return;
+    paused = !paused;
+    manuallyPaused = paused;
+    sync();
+  }, options);
+  motion.addEventListener('change', () => {
+    paused = motion.matches || manuallyPaused || !hasControls;
+    sync();
+  }, options);
+  document.addEventListener('visibilitychange', sync, options);
+  canvas.addEventListener('webglcontextlost', fallback, options);
+
+  // The decoration never captures a pointer or suppresses native page gestures.
+  canvas.addEventListener('pointerdown', (event) => {
+    if (event.button !== 0 || !settings.mouseInfluence || paused || !visible) return;
+    drag = { id: event.pointerId, x: event.clientX, y: event.clientY };
+  }, options);
+  canvas.addEventListener('pointermove', (event) => {
+    if (!drag || drag.id !== event.pointerId) return;
+    const sensitivity = settings.mouseInfluence * 0.045;
+    camera.yaw -= (event.clientX - drag.x) * sensitivity;
+    camera.pitch = clamp(camera.pitch - (event.clientY - drag.y) * sensitivity, -1.16, 1.16);
+    drag.x = event.clientX;
+    drag.y = event.clientY;
+  }, options);
+  for (const type of ['pointerup', 'pointercancel', 'pointerleave']) {
+    canvas.addEventListener(type, () => { drag = null; }, options);
+  }
+
+  // With no visibility observer the static CSS background stays in place.
+  if (typeof IntersectionObserver !== 'undefined') {
+    viewport = new IntersectionObserver((entries) => {
+      visible = entries[entries.length - 1].isIntersecting;
+      sync();
+    });
+    viewport.observe(root);
+    if (typeof ResizeObserver !== 'undefined') {
+      resize = new ResizeObserver(sync);
+      resize.observe(root);
+    } else {
+      window.addEventListener('resize', sync, options);
+    }
+  }
+  return dispose;
+}
+
+function createRenderer(canvas, settings) {
+  const gl = canvas.getContext('webgl', {
+    alpha: false, antialias: false, depth: false, stencil: false, powerPreference: 'low-power',
+  });
+  if (!gl) throw new Error('WebGL unavailable');
+
+  const shaders = [];
+  let program;
+  let buffer;
+  function destroy() {
+    shaders.splice(0).forEach((shader) => gl.deleteShader(shader));
+    gl.useProgram(null);
+    gl.bindBuffer(gl.ARRAY_BUFFER, null);
+    if (buffer) gl.deleteBuffer(buffer);
+    if (program) gl.deleteProgram(program);
+    // A lost context cannot be reused on immediate reinitialization.
+    const extension = gl.getExtension('WEBGL_lose_context');
+    if (extension || gl.isContextLost()) {
+      canvas.hidden = true;
+      canvas.replaceWith(canvas.cloneNode(false));
+      extension?.loseContext();
+    }
+  }
+
+  try {
+    program = gl.createProgram();
+    if (!program) throw new Error('WebGL program unavailable');
+    for (const [type, source] of [[gl.VERTEX_SHADER, VERTEX_SHADER], [gl.FRAGMENT_SHADER, FRAGMENT_SHADER]]) {
+      const shader = gl.createShader(type);
+      if (!shader) throw new Error('Shader unavailable');
+      shaders.push(shader);
+      gl.shaderSource(shader, source);
+      gl.compileShader(shader);
+      if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) throw new Error('Shader compilation failed');
+      gl.attachShader(program, shader);
+    }
+    gl.linkProgram(program);
+    if (!gl.getProgramParameter(program, gl.LINK_STATUS)) throw new Error('Shader link failed');
+    for (const shader of shaders.splice(0)) {
+      gl.detachShader(program, shader);
+      gl.deleteShader(shader);
+    }
+    gl.useProgram(program);
+    buffer = gl.createBuffer();
+    if (!buffer) throw new Error('WebGL buffer unavailable');
+    gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+    const position = gl.getAttribLocation(program, 'a_pos');
+    gl.enableVertexAttribArray(position);
+    gl.vertexAttribPointer(position, 2, gl.FLOAT, false, 0, 0);
+
+    const uniform = (name) => gl.getUniformLocation(program, 'u_' + name);
+    const resolution = uniform('res');
+    const time = uniform('time');
+    const yaw = uniform('camYaw');
+    const pitch = uniform('camPitch');
+    gl.uniform2f(uniform('bhCenter'), settings.holeX, settings.holeY);
+    gl.uniform1f(uniform('camRadius'), clamp(20.62 * settings.diskOuterRadius / 14.5, 18, 48));
+    for (const [name, value] of Object.entries(settings)) {
+      if (['holeX', 'holeY', 'mouseInfluence'].includes(name)) continue;
+      if (Array.isArray(value)) gl.uniform3f(uniform(controls[name][1] ?? name), ...value);
+      else gl.uniform1f(uniform(controls[name][3] ?? name), Number(value));
     }
 
-    const deltaMs = Math.min(50, Math.max(0, now - lastTime));
-    lastTime = now;
-    const smoothing = 1.0 - Math.exp(-deltaMs * 0.016);
-
-    state.yaw += (state.targetYaw - state.yaw) * smoothing;
-    state.pitch += (state.targetPitch - state.pitch) * smoothing;
-    state.zoom += (state.targetZoom - state.zoom) * smoothing;
-
-    const time = reducedMotion ? 0 : now * 0.001;
-    gl.uniform1f(locations.uTime, time);
-    gl.uniform2f(locations.uBhCenter, settings.holeX, settings.holeY);
-    gl.uniform1f(locations.uLensing, settings.lensingStrength);
-    gl.uniform1f(locations.uChromatic, settings.chromaticStrength);
-    gl.uniform1f(locations.uStarsEnabled, settings.starsEnabled ? 1 : 0);
-    gl.uniform3f(
-      locations.uStarBgColor,
-      settings.starBackgroundColor[0],
-      settings.starBackgroundColor[1],
-      settings.starBackgroundColor[2]
-    );
-    gl.uniform1f(locations.uStarDensity, settings.starDensity);
-    gl.uniform1f(locations.uStarSize, settings.starSize);
-    gl.uniform1f(locations.uStarBrightness, settings.starBrightness);
-    gl.uniform1f(locations.uStarDrift, settings.starDrift);
-    gl.uniform1f(locations.uDiskBrightness, settings.diskBrightness);
-    gl.uniform1f(locations.uDiskTemperature, settings.diskTemperature);
-    gl.uniform1f(locations.uTempFalloff, settings.temperatureFalloff);
-    gl.uniform1f(locations.uDopplerStrength, settings.dopplerStrength);
-    gl.uniform1f(locations.uTurbulenceScale, settings.turbulenceScale);
-    gl.uniform1f(locations.uTurbulenceStretch, settings.turbulenceStretch);
-    gl.uniform1f(locations.uTurbulenceSharpness, settings.turbulenceSharpness);
-    gl.uniform1f(locations.uTurbulenceCycleTime, settings.turbulenceCycleTime);
-    gl.uniform1f(locations.uDiskRotationSpeed, settings.diskRotationSpeed);
-    gl.uniform1f(locations.uDiskEdgeInner, settings.diskEdgeSoftnessInner);
-    gl.uniform1f(locations.uDiskEdgeOuter, settings.diskEdgeSoftnessOuter);
-    gl.uniform1f(locations.uCamRadius, state.zoom);
-    gl.uniform1f(locations.uCamYaw, state.yaw);
-    gl.uniform1f(locations.uCamPitch, state.pitch);
-    gl.uniform1f(locations.uStepSize, settings.stepSize);
-    gl.uniform1f(locations.uDiskInner, settings.diskInner);
-    gl.uniform1f(locations.uDiskOuter, settings.diskOuter);
-    gl.uniform1f(locations.uMass, settings.mass);
-    gl.uniform1f(locations.uTurbLacunarity, settings.turbLacunarity);
-    gl.uniform1f(locations.uTurbPersistence, settings.turbPersistence);
-    gl.uniform1f(locations.uNebulaEnabled, settings.nebulaEnabled ? 1 : 0);
-    gl.uniform1f(locations.uNebula1Scale, settings.nebula1Scale);
-    gl.uniform1f(locations.uNebula1Density, settings.nebula1Density);
-    gl.uniform1f(locations.uNebula1Brightness, settings.nebula1Brightness);
-    gl.uniform3f(
-      locations.uNebula1Color,
-      settings.nebula1Color[0],
-      settings.nebula1Color[1],
-      settings.nebula1Color[2]
-    );
-    gl.uniform1f(locations.uNebula2Scale, settings.nebula2Scale);
-    gl.uniform1f(locations.uNebula2Density, settings.nebula2Density);
-    gl.uniform1f(locations.uNebula2Brightness, settings.nebula2Brightness);
-    gl.uniform3f(
-      locations.uNebula2Color,
-      settings.nebula2Color[0],
-      settings.nebula2Color[1],
-      settings.nebula2Color[2]
-    );
-    gl.uniform1f(locations.uBloomStrength, settings.bloomStrength);
-    gl.uniform1f(locations.uBloomRadius, settings.bloomRadius);
-    gl.uniform1f(locations.uBloomThreshold, settings.bloomThreshold);
-
-    gl.drawArrays(gl.TRIANGLES, 0, 3);
-    rafId = requestAnimationFrame(render);
+    return {
+      destroy,
+      resize(width, height) {
+        const ratio = Math.min(window.devicePixelRatio || 1, 1.5, 2048 / Math.max(width, height),
+          Math.sqrt(480000 / (width * height)));
+        const w = Math.max(1, Math.floor(width * ratio));
+        const h = Math.max(1, Math.floor(height * ratio));
+        if (canvas.width !== w) canvas.width = w;
+        if (canvas.height !== h) canvas.height = h;
+        gl.viewport(0, 0, w, h);
+        gl.uniform2f(resolution, w, h);
+      },
+      draw(seconds, camera) {
+        gl.uniform1f(time, seconds);
+        gl.uniform1f(yaw, camera.yaw);
+        gl.uniform1f(pitch, camera.pitch);
+        gl.drawArrays(gl.TRIANGLES, 0, 3);
+      },
+    };
+  } catch (error) {
+    destroy();
+    throw error;
   }
 }
 
@@ -459,8 +356,7 @@ uniform float u_bloomStrength;
 uniform float u_bloomRadius;
 uniform float u_bloomThreshold;
 
-const float PI = 3.14159265359;
-const float TAU = 6.28318530718;
+float square(float x) { return x * x; }
 
 float hash12(vec2 p) {
   vec3 p3 = fract(vec3(p.xyx) * 0.1031);
@@ -489,17 +385,6 @@ float noise3(vec3 p) {
   float nxy0 = mix(nx00, nx10, u.y);
   float nxy1 = mix(nx01, nx11, u.y);
   return mix(nxy0, nxy1, u.z);
-}
-
-float fbm(vec3 p) {
-  float value = 0.0;
-  float amp = 0.5;
-  for (int i = 0; i < 4; i++) {
-    value += noise3(p) * amp;
-    p = p * 2.1 + vec3(19.0, 41.0, 23.0);
-    amp *= 0.48;
-  }
-  return value;
 }
 
 float fbmTuned(vec3 p, float lacunarity, float persistence) {
@@ -540,19 +425,6 @@ vec3 rotateZ3(vec3 p, float angle) {
   return vec3(c * p.x - s * p.y, s * p.x + c * p.y, p.z);
 }
 
-float cloudMask(vec3 dir, float scale, vec3 offset, float densityBias, float detailBias) {
-  vec3 p = normalize(dir) * scale + offset;
-  float broad = fbmTuned(p, 2.0, 0.56);
-  float detail = fbmTuned(p.zxy * (2.1 + detailBias), 2.24, 0.5);
-  float wisps = fbmTuned(p.yzx * (4.1 + detailBias * 0.8), 2.62, 0.46);
-  float structure = broad * 0.58 + detail * 0.27 + wisps * 0.15;
-  float density = clamp(densityBias * 0.5 + 0.5, 0.0, 1.0);
-  float edge0 = mix(0.54, 0.28, density);
-  float edge1 = mix(0.86, 0.98, density);
-  float mask = smoothstep(edge0, edge1, structure);
-  return pow(mask, mix(1.7, 0.88, density));
-}
-
 float starMask(vec3 dir, float scale, vec3 offset, float threshold, float sharpness) {
   float n = noise3(normalize(dir) * scale + offset);
   float peak = max(n - threshold, 0.0) / max(0.0001, 1.0 - threshold);
@@ -568,52 +440,18 @@ vec3 starField(vec3 dir, float time) {
   float starBright = clamp(u_starBrightness, 0.05, 3.0);
   vec3 skyBaseA = rotateZ3(rotateX3(skyDir, 0.24), -0.42);
   vec3 skyBaseB = rotateX3(rotateY3(skyDir, -0.78), 0.58);
-  vec3 skyBaseC = rotateZ3(rotateY3(skyDir, 1.12), -0.38);
 
   float starVisibility = 1.0;
 
   if (u_nebulaEnabled > 0.5) {
-    float layer1Scale = max(0.001, u_nebula1Scale);
-    float layer2Scale = max(0.001, u_nebula2Scale);
-    float dens1 = clamp(u_nebula1Density, -1.0, 1.0);
-    float dens2 = clamp(u_nebula2Density, -1.0, 1.0);
-
-    float neb1Mask =
-      cloudMask(skyBaseA, layer1Scale * 1.7, vec3(1.7 + drift * 1.9, -4.1, 2.8), dens1, 0.0) * 0.44 +
-      cloudMask(skyBaseB, layer1Scale * 2.05, vec3(-5.8 + drift * 1.4, 2.9, 4.5), dens1, 0.35) * 0.38 +
-      cloudMask(skyBaseC, layer1Scale * 2.35, vec3(4.1 - drift * 1.2, 5.4, -3.6), dens1, 0.55) * 0.36 +
-      cloudMask(-skyBaseA, layer1Scale * 1.95, vec3(-3.6, 7.4 - drift * 1.3, 4.8), dens1, 0.2) * 0.32 +
-      cloudMask(-skyBaseB, layer1Scale * 2.15, vec3(6.9, -5.1 + drift * 1.1, 2.3), dens1, 0.48) * 0.28 +
-      cloudMask(-skyBaseC, layer1Scale * 1.85, vec3(-7.8, -1.8, -5.7 - drift * 0.9), dens1, 0.26) * 0.26;
-
-    float neb2Mask =
-      cloudMask(skyBaseB, layer2Scale * 1.1, vec3(7.8 - drift * 0.9, -4.8, 2.5), dens2, 0.15) * 0.42 +
-      cloudMask(skyBaseC, layer2Scale * 1.28, vec3(-2.4, 5.8 + drift * 0.7, -8.6), dens2, 0.44) * 0.36 +
-      cloudMask(skyBaseA, layer2Scale * 1.45, vec3(9.1, 3.4, 6.3 - drift * 0.7), dens2, 0.62) * 0.32 +
-      cloudMask(-skyBaseA, layer2Scale * 1.24, vec3(-6.2, -6.0 + drift * 0.8, 4.2), dens2, 0.34) * 0.28 +
-      cloudMask(-skyBaseB, layer2Scale * 1.34, vec3(4.8, 7.2, -2.6 - drift * 0.5), dens2, 0.52) * 0.24 +
-      cloudMask(-skyBaseC, layer2Scale * 1.18, vec3(-8.4, -5.7, 3.7 + drift * 0.6), dens2, 0.28) * 0.22;
-
-    float wisps = smoothstep(0.56, 0.92, fbmTuned((skyBaseA + skyBaseB * 0.72 - skyBaseC * 0.54) * 8.6 + vec3(3.6, -7.2, 5.4 + drift * 0.7), 2.34, 0.48));
-    float haze = smoothstep(0.48, 0.86, fbmTuned((skyBaseA * 0.78 + skyBaseB * 0.68 - skyBaseC * 0.34) * 3.8 + vec3(1.8, -4.9, 5.2), 2.08, 0.54));
-    float puffs = smoothstep(0.62, 0.92, fbmTuned((skyBaseA * 1.14 + skyBaseC * 0.82) * 6.6 + vec3(-7.1 + drift * 0.5, 3.4, -2.3), 2.18, 0.5));
-    float filaments = smoothstep(0.58, 0.92, fbmTuned((skyBaseB * 1.36 - skyBaseC * 0.72 + skyBaseA * 0.24) * 10.8 + vec3(4.6, -8.0, 1.4 + drift * 0.5), 2.5, 0.46));
-
-    neb1Mask = pow(clamp(neb1Mask, 0.0, 1.0), mix(1.26, 0.92, dens1 * 0.5 + 0.5));
-    neb2Mask = pow(clamp(neb2Mask, 0.0, 1.0), mix(1.32, 0.94, dens2 * 0.5 + 0.5));
-
-    vec3 neb1Tint = mix(u_nebula1Color, vec3(0.24, 0.42, 0.78), 0.22);
-    vec3 neb2Tint = mix(u_nebula2Color, vec3(0.1, 0.18, 0.34), 0.16);
-    vec3 nebMix = mix(neb1Tint, neb2Tint, clamp(neb2Mask * 0.64 + filaments * 0.18, 0.0, 1.0));
-
-    col += neb1Tint * neb1Mask * clamp(u_nebula1Brightness, 0.0, 1.0) * 1.96;
-    col += neb2Tint * neb2Mask * clamp(u_nebula2Brightness, 0.0, 1.0) * 1.82;
-    col += nebMix * wisps * 0.12;
-    col += mix(neb1Tint, vec3(0.78, 0.87, 1.0), 0.34) * puffs * 0.09;
-    col += nebMix * filaments * 0.09;
-    col += nebMix * haze * 0.06;
-
-    starVisibility = clamp(1.0 + neb1Mask * 0.22 + neb2Mask * 0.24 + wisps * 0.08 + puffs * 0.07, 0.9, 1.65);
+    // A single octave stack per layer keeps the fragment cost bounded.
+    float noise1 = fbmTuned(skyBaseA * u_nebula1Scale + vec3(1.7 + drift, -4.1, 2.8), 2.24, 0.53);
+    float noise2 = fbmTuned(skyBaseB * u_nebula2Scale + vec3(7.8, -4.8, 2.5 - drift), 2.62, 0.48);
+    float clouds1 = smoothstep(0.42 - 0.18 * u_nebula1Density, 0.86, noise1);
+    float clouds2 = smoothstep(0.42 - 0.18 * u_nebula2Density, 0.86, noise2);
+    col += u_nebula1Color * clouds1 * u_nebula1Brightness * 1.96;
+    col += u_nebula2Color * clouds2 * u_nebula2Brightness * 1.82;
+    starVisibility += clouds1 * 0.22 + clouds2 * 0.24;
   }
 
   if (u_starsEnabled < 0.5) {
@@ -680,7 +518,7 @@ vec4 shadeDisk(float hitR, float hitAngle, vec3 rayDir, float time, float innerR
   float ringOpacity = pow(clamp(turbulence, 0.0, 1.0), turbSharpness);
   float edgeInner = max(0.001, clamp(u_diskEdgeInner, 0.0, 0.5));
   float edgeOuter = max(0.001, clamp(u_diskEdgeOuter, 0.0, 0.5));
-  float edge = smoothstep(0.0, edgeInner, normR) * smoothstep(1.0, 1.0 - edgeOuter, normR);
+  float edge = smoothstep(0.0, edgeInner, normR) * (1.0 - smoothstep(1.0 - edgeOuter, 1.0, normR));
   ringOpacity = mix(ringOpacity, 1.0, exp(-normR * 5.2) * 0.14);
   ringOpacity *= edge;
 
@@ -697,7 +535,7 @@ vec4 shadeDisk(float hitR, float hitAngle, vec3 rayDir, float time, float innerR
   vec3 amberBand = vec3(1.0, 0.9, 0.72);
   float hotCore = exp(-normR * 6.5);
   float outerWarm = smoothstep(0.22, 1.0, normR);
-  float middleBand = exp(-pow(normR - 0.2, 2.0) * 24.0);
+  float middleBand = exp(-square(normR - 0.2) * 24.0);
   float outerBand = smoothstep(0.38, 0.98, normR);
 
   diskColor = mix(diskColor, amberBand, middleBand * 0.22);
@@ -707,9 +545,9 @@ vec4 shadeDisk(float hitR, float hitAngle, vec3 rayDir, float time, float innerR
 
   vec3 finalColor = diskColor * dopplerBoost * u_diskBrightness;
   finalColor *= mix(1.12, 0.72, normR);
-  finalColor += whiteHot * exp(-pow(normR - 0.12, 2.0) * 60.0) * 0.22;
-  finalColor += amberBand * exp(-pow(normR - 0.24, 2.0) * 18.0) * 0.1;
-  finalColor += orangeBand * exp(-pow(normR - 0.88, 2.0) * 10.0) * 0.16;
+  finalColor += whiteHot * exp(-square(normR - 0.12) * 60.0) * 0.22;
+  finalColor += amberBand * exp(-square(normR - 0.24) * 18.0) * 0.1;
+  finalColor += orangeBand * exp(-square(normR - 0.88) * 10.0) * 0.16;
 
   float alpha = clamp(ringOpacity * mix(1.06, 0.86, normR), 0.0, 0.995);
 
@@ -759,17 +597,18 @@ void main() {
       break;
     }
 
-    if (r > 120.0) {
+    if (r > outerR + 2.0 && dot(rayPos, rayDir) > 0.0) {
       escaped = 1.0;
       break;
     }
 
     vec3 toCenter = -rayPos / max(r, 0.0001);
-    float bendStrength = rs / (r * r) * u_stepSize * u_lensing;
+    float stepLength = max(u_stepSize, r * 0.08);
+    float bendStrength = rs / (r * r) * stepLength * u_lensing;
     rayDir = normalize(rayDir + toCenter * bendStrength);
 
     prevPos = rayPos;
-    rayPos += rayDir * u_stepSize;
+    rayPos += rayDir * stepLength;
 
     if (prevPos.y * rayPos.y < 0.0 && alpha < 0.992) {
       float t = prevPos.y / (prevPos.y - rayPos.y);
@@ -789,7 +628,7 @@ void main() {
   float screenR = length(uv);
   float holeUvRadius = (rs / max(u_camRadius, 0.001)) * 4.0;
 
-  if (escaped > 0.5 && alpha < 0.995) {
+  if (captured < 0.5 && alpha < 0.995) {
     vec3 bg = starField(normalize(rayDir), u_time);
     color += bg * (1.0 - alpha);
   }
@@ -802,9 +641,12 @@ void main() {
   float visibleHoleMask = holeMask * (1.0 - smoothstep(0.004, 0.065, alpha));
   color = mix(color, holeBase, visibleHoleMask);
 
-  float horizonLine = exp(-pow(screenR - holeUvRadius * 1.0012, 2.0) * 92000.0);
-  float horizonHalo = exp(-pow(screenR - holeUvRadius * 1.014, 2.0) * 11000.0);
-  float horizonWide = exp(-pow(screenR - holeUvRadius * 1.052, 2.0) * 1200.0);
+  float fringe = (screenR - holeUvRadius) / max(holeUvRadius, 0.001);
+  color += vec3(max(fringe, 0.0), 0.0, max(-fringe, 0.0)) *
+    u_chromatic * exp(-square(fringe) * 55.0);
+  float horizonLine = exp(-square(screenR - holeUvRadius * 1.0012) * 92000.0);
+  float horizonHalo = exp(-square(screenR - holeUvRadius * 1.014) * 11000.0);
+  float horizonWide = exp(-square(screenR - holeUvRadius * 1.052) * 1200.0);
   float darkGap = smoothstep(holeUvRadius * 1.01, holeUvRadius * 1.042, screenR) *
     (1.0 - smoothstep(holeUvRadius * 1.042, holeUvRadius * 1.15, screenR));
 
@@ -821,8 +663,8 @@ void main() {
   color += vec3(1.0, 0.995, 0.972) * ringHalo * (0.18 + bloomStrength * 0.26 + bloomRadius * 0.12);
   color += vec3(1.0, 0.9, 0.66) * ringMid * (0.09 + bloomStrength * 0.14);
 
-  float nearPhotonRing = exp(-pow(minR - rs * 1.014, 2.0) * 16000.0);
-  float farPhotonGlow = exp(-pow(minR - rs * 1.08, 2.0) * 640.0);
+  float nearPhotonRing = exp(-square(minR - rs * 1.014) * 16000.0);
+  float farPhotonGlow = exp(-square(minR - rs * 1.08) * 640.0);
   color += vec3(1.0, 0.995, 0.984) * nearPhotonRing * (0.05 + bloomStrength * 0.05);
   color += vec3(1.0, 0.94, 0.82) * farPhotonGlow * (0.01 + bloomStrength * 0.025);
 
@@ -835,292 +677,3 @@ void main() {
   gl_FragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
 }
 `;
-
-function buildSettings(root) {
-  const blackHoleMass = clamp(readNumber(root.dataset.bhBlackHoleMass, SECTION_PARTICLES02_DEFAULTS.blackHoleMass), 0.05, 1.25);
-  const gravitationalLensing = clamp(
-    readNumber(root.dataset.bhGravitationalLensing, SECTION_PARTICLES02_DEFAULTS.gravitationalLensing),
-    0.2,
-    6.0
-  );
-  const dopplerStrength = clamp(
-    readNumber(root.dataset.bhDopplerStrength, SECTION_PARTICLES02_DEFAULTS.dopplerStrength),
-    0.0,
-    2.2
-  );
-  const diskInnerRadius = clamp(
-    readNumber(root.dataset.bhDiskInnerRadius, SECTION_PARTICLES02_DEFAULTS.diskInnerRadius),
-    1.0,
-    12.0
-  );
-  const diskOuterRadius = clamp(
-    readNumber(root.dataset.bhDiskOuterRadius, SECTION_PARTICLES02_DEFAULTS.diskOuterRadius),
-    diskInnerRadius + 0.5,
-    28.0
-  );
-  const diskBrightness = clamp(
-    readNumber(root.dataset.bhDiskBrightness, SECTION_PARTICLES02_DEFAULTS.diskBrightness),
-    0.1,
-    12.0
-  );
-  const diskTemperature = clamp(
-    readNumber(root.dataset.bhDiskTemperature, SECTION_PARTICLES02_DEFAULTS.diskTemperature),
-    1.0,
-    80.0
-  );
-  const temperatureFalloff = clamp(
-    readNumber(root.dataset.bhTemperatureFalloff, SECTION_PARTICLES02_DEFAULTS.temperatureFalloff),
-    0.25,
-    16.0
-  );
-  const diskEdgeSoftnessInner = clamp(
-    readNumber(root.dataset.bhDiskEdgeSoftnessInner, SECTION_PARTICLES02_DEFAULTS.diskEdgeSoftnessInner),
-    0.0,
-    0.6
-  );
-  const diskEdgeSoftnessOuter = clamp(
-    readNumber(root.dataset.bhDiskEdgeSoftnessOuter, SECTION_PARTICLES02_DEFAULTS.diskEdgeSoftnessOuter),
-    0.0,
-    0.7
-  );
-  const turbulenceScale = clamp(
-    readNumber(root.dataset.bhTurbulenceScale, SECTION_PARTICLES02_DEFAULTS.turbulenceScale),
-    0.05,
-    4.0
-  );
-  const turbulenceStretch = clamp(
-    readNumber(root.dataset.bhTurbulenceStretch, SECTION_PARTICLES02_DEFAULTS.turbulenceStretch),
-    0.05,
-    4.0
-  );
-  const turbulenceSharpness = clamp(
-    readNumber(root.dataset.bhTurbulenceSharpness, SECTION_PARTICLES02_DEFAULTS.turbulenceSharpness),
-    0.1,
-    14.0
-  );
-  const diskRotationSpeed = clamp(
-    readNumber(root.dataset.bhDiskRotationSpeed, SECTION_PARTICLES02_DEFAULTS.diskRotationSpeed),
-    -24.0,
-    24.0
-  );
-  const turbulenceCycleTime = clamp(
-    readNumber(root.dataset.bhTurbulenceCycleTime, SECTION_PARTICLES02_DEFAULTS.turbulenceCycleTime),
-    0.25,
-    40.0
-  );
-  const turbulenceLacunarity = clamp(
-    readNumber(root.dataset.bhTurbulenceLacunarity, SECTION_PARTICLES02_DEFAULTS.turbulenceLacunarity),
-    1.2,
-    6.0
-  );
-  const turbulencePersistence = clamp(
-    readNumber(root.dataset.bhTurbulencePersistence, SECTION_PARTICLES02_DEFAULTS.turbulencePersistence),
-    0.1,
-    0.98
-  );
-  const starsEnabled = readBool(root.dataset.bhStarsEnabled, SECTION_PARTICLES02_DEFAULTS.starsEnabled);
-  const starBackgroundColor = readColorVec3(
-    root.dataset.bhStarBackgroundColor,
-    SECTION_PARTICLES02_DEFAULTS.starBackgroundColor
-  );
-  const starDensity = clamp(readNumber(root.dataset.bhStarDensity, SECTION_PARTICLES02_DEFAULTS.starDensity), 0.0, 0.5);
-  const starSize = clamp(readNumber(root.dataset.bhStarSize, SECTION_PARTICLES02_DEFAULTS.starSize), 0.2, 4.0);
-  const starBrightness = clamp(
-    readNumber(root.dataset.bhStarBrightness, SECTION_PARTICLES02_DEFAULTS.starBrightness),
-    0.0,
-    4.0
-  );
-  const starDrift = clamp(readNumber(root.dataset.bhStarDrift, SECTION_PARTICLES02_DEFAULTS.starDrift), -1.5, 1.5);
-  const nebulaEnabled = readBool(root.dataset.bhNebulaEnabled, SECTION_PARTICLES02_DEFAULTS.nebulaEnabled);
-  const nebula1Scale = clamp(readNumber(root.dataset.bhNebula1Scale, SECTION_PARTICLES02_DEFAULTS.nebula1Scale), 0.1, 10.0);
-  const nebula1Density = clamp(
-    readNumber(root.dataset.bhNebula1Density, SECTION_PARTICLES02_DEFAULTS.nebula1Density),
-    -1.0,
-    1.0
-  );
-  const nebula1Brightness = clamp(
-    readNumber(root.dataset.bhNebula1Brightness, SECTION_PARTICLES02_DEFAULTS.nebula1Brightness),
-    0.0,
-    1.0
-  );
-  const nebula1Color = readColorVec3(root.dataset.bhNebula1Color, SECTION_PARTICLES02_DEFAULTS.nebula1Color);
-  const nebula2Scale = clamp(readNumber(root.dataset.bhNebula2Scale, SECTION_PARTICLES02_DEFAULTS.nebula2Scale), 0.1, 12.0);
-  const nebula2Density = clamp(
-    readNumber(root.dataset.bhNebula2Density, SECTION_PARTICLES02_DEFAULTS.nebula2Density),
-    -1.0,
-    1.0
-  );
-  const nebula2Brightness = clamp(
-    readNumber(root.dataset.bhNebula2Brightness, SECTION_PARTICLES02_DEFAULTS.nebula2Brightness),
-    0.0,
-    1.0
-  );
-  const nebula2Color = readColorVec3(root.dataset.bhNebula2Color, SECTION_PARTICLES02_DEFAULTS.nebula2Color);
-  const bloomStrength = clamp(
-    readNumber(root.dataset.bhBloomStrength, SECTION_PARTICLES02_DEFAULTS.bloomStrength),
-    0.0,
-    3.0
-  );
-  const bloomRadius = clamp(readNumber(root.dataset.bhBloomRadius, SECTION_PARTICLES02_DEFAULTS.bloomRadius), 0.0, 1.0);
-  const bloomThreshold = clamp(
-    readNumber(root.dataset.bhBloomThreshold, SECTION_PARTICLES02_DEFAULTS.bloomThreshold),
-    0.0,
-    1.0
-  );
-  const stepSize = clamp(readNumber(root.dataset.bhStepSize, SECTION_PARTICLES02_DEFAULTS.stepSize), 0.2, 3.0);
-  const lensChroma = clamp(readNumber(root.dataset.bhLensChroma, SECTION_PARTICLES02_DEFAULTS.lensChroma), 0.0, 1.0);
-  const holeX = clamp(readNumber(root.dataset.bhHoleX, SECTION_PARTICLES02_DEFAULTS.holeX), 0.08, 0.92);
-  const holeY = clamp(readNumber(root.dataset.bhHoleY, SECTION_PARTICLES02_DEFAULTS.holeY), 0.08, 0.92);
-  const mouseInfluence = clamp(
-    readNumber(root.dataset.bhMouseInfluence, SECTION_PARTICLES02_DEFAULTS.mouseInfluence),
-    0.0,
-    0.2
-  );
-
-  const zoomBase = clamp(
-    SECTION_PARTICLES02_DEFAULTS.zoomBase * (diskOuterRadius / SECTION_PARTICLES02_DEFAULTS.diskOuterRadius),
-    18.0,
-    48.0
-  );
-
-  return {
-    holeX,
-    holeY,
-    mouseInfluence,
-    mass: blackHoleMass,
-    lensingStrength: gravitationalLensing,
-    chromaticStrength: lensChroma,
-    dopplerStrength,
-    diskInner: diskInnerRadius,
-    diskOuter: diskOuterRadius,
-    diskBrightness,
-    diskTemperature,
-    temperatureFalloff,
-    turbulenceScale,
-    turbulenceStretch,
-    turbulenceSharpness,
-    diskRotationSpeed,
-    turbulenceCycleTime,
-    turbLacunarity: turbulenceLacunarity,
-    turbPersistence: turbulencePersistence,
-    diskEdgeSoftnessInner,
-    diskEdgeSoftnessOuter,
-    starsEnabled,
-    starBackgroundColor,
-    starDensity,
-    starSize,
-    starBrightness,
-    starDrift,
-    nebulaEnabled,
-    nebula1Scale,
-    nebula1Density,
-    nebula1Brightness,
-    nebula1Color,
-    nebula2Scale,
-    nebula2Density,
-    nebula2Brightness,
-    nebula2Color,
-    bloomStrength,
-    bloomRadius,
-    bloomThreshold,
-    stepSize,
-    zoomBase,
-    zoomMin: 10.0,
-    zoomMax: 62.0,
-    yawBase: SECTION_PARTICLES02_DEFAULTS.yawBase,
-    pitchBase: SECTION_PARTICLES02_DEFAULTS.pitchBase,
-  };
-}
-
-function createProgram(gl, vertexSource, fragmentSource) {
-  const vs = compileShader(gl, gl.VERTEX_SHADER, vertexSource);
-  const fs = compileShader(gl, gl.FRAGMENT_SHADER, fragmentSource);
-  if (!vs || !fs) {
-    return null;
-  }
-
-  const program = gl.createProgram();
-  gl.attachShader(program, vs);
-  gl.attachShader(program, fs);
-  gl.linkProgram(program);
-
-  gl.deleteShader(vs);
-  gl.deleteShader(fs);
-
-  if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
-    console.error('sectionParticles02 program link error:', gl.getProgramInfoLog(program));
-    gl.deleteProgram(program);
-    return null;
-  }
-
-  return program;
-}
-
-function compileShader(gl, type, source) {
-  const shader = gl.createShader(type);
-  gl.shaderSource(shader, source);
-  gl.compileShader(shader);
-
-  if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) {
-    console.error('sectionParticles02 shader compile error:', gl.getShaderInfoLog(shader), '\n', source);
-    gl.deleteShader(shader);
-    return null;
-  }
-
-  return shader;
-}
-
-function readNumber(rawValue, fallback) {
-  const value = Number(rawValue);
-  return Number.isFinite(value) ? value : fallback;
-}
-
-function readBool(rawValue, fallback) {
-  if (typeof rawValue !== 'string' || rawValue.length === 0) {
-    return fallback;
-  }
-
-  const value = rawValue.trim().toLowerCase();
-  if (value === 'true' || value === '1' || value === 'yes') {
-    return true;
-  }
-  if (value === 'false' || value === '0' || value === 'no') {
-    return false;
-  }
-
-  return fallback;
-}
-
-function readColorVec3(rawValue, fallbackHex) {
-  const candidate = typeof rawValue === 'string' ? rawValue.trim() : '';
-  return hexToRgb01(isValidHex(candidate) ? candidate : fallbackHex);
-}
-
-function hexToRgb01(hex) {
-  let normalized = String(hex).trim().replace('#', '');
-  if (normalized.length === 3) {
-    normalized = normalized
-      .split('')
-      .map((part) => `${part}${part}`)
-      .join('');
-  }
-
-  if (!/^[0-9a-fA-F]{6}$/.test(normalized)) {
-    normalized = String(SECTION_PARTICLES02_DEFAULTS.starBackgroundColor).trim().replace('#', '');
-  }
-
-  return [
-    Number.parseInt(normalized.slice(0, 2), 16) / 255,
-    Number.parseInt(normalized.slice(2, 4), 16) / 255,
-    Number.parseInt(normalized.slice(4, 6), 16) / 255,
-  ];
-}
-
-function isValidHex(value) {
-  const normalized = String(value).trim().replace('#', '');
-  return /^[0-9a-fA-F]{3}$/.test(normalized) || /^[0-9a-fA-F]{6}$/.test(normalized);
-}
-
-function clamp(value, min, max) {
-  return Math.max(min, Math.min(max, value));
-}

@@ -46,9 +46,21 @@ repositorio sin copiar código privado de otro cliente.
 - `example_liquidstack_dev.sql`, un snapshot demostrativo de la base modular.
 - Pruebas de contrato propias del starter.
 
-## Adopción de Core 1.43
+## Adopción de Core 1.45
 
-BASE 1.9.2 requiere CORE 1.43.2 o posterior de la serie 1. Incluye
+BASE 1.10.0 requiere CORE 1.45.0 o posterior de la serie 1. Incluye la
+selección y la cesta de Commerce, la galería de fotos de `artSlider01`,
+`moduleContactMessage01` y la demostración de `sectionParticles02`. Revisa
+si antes tenías copias experimentales en el proyecto. Compara los cambios
+antes de retirar sus inicializadores. Los sitios que ya usan un formulario
+de contacto conservan el control de su ruta y del envío de correo.
+
+Para consultar desde desarrollo las imágenes de una biblioteca de producción
+y abrir su WebAdmin, consulta la [guía de acceso compartido de CORE](https://github.com/LiquidArtDevelopers/LIQUIDSTACK-CORE/blob/v1.45.0/docs/shared-production-http.md).
+La función se activa por proyecto y requiere un origen HTTPS fijo. La base
+de datos se configura por separado.
+
+Se mantienen
 las dos nubes de términos editables, rutas de Accounts con barra final
 configurable, entrega de imágenes de Commerce y diagnóstico de plantillas
 de WebAdmin. El procesador de imágenes admite AVIF también cuando
@@ -1045,7 +1057,7 @@ disponibles para el tema del consumidor.
 Para actualizar todo el código físico LiquidStack ya seleccionado:
 
 ```powershell
-composer require "liquidstack/core:^1.43.2" --with-all-dependencies
+composer require "liquidstack/core:^1.45.0" --with-all-dependencies
 ```
 
 No hace falta actualizar Blog, WebAdmin o Commerce por separado: comparten la
@@ -1058,7 +1070,7 @@ Para separar la resolución de dependencias de la escritura de ficheros
 gestionados y revisar el lote antes de aplicarlo:
 
 ```powershell
-composer require "liquidstack/core:^1.43.2" --with-all-dependencies `
+composer require "liquidstack/core:^1.45.0" --with-all-dependencies `
     --no-plugins --no-scripts
 composer liquidstack:sync --plan
 composer liquidstack:sync --dry-run --format=json

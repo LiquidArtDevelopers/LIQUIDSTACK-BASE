@@ -1,5 +1,4 @@
-<section class="sectionParticles02 {classVar}"
-  data-section-particles02
+<section class="sectionParticles02 {classVar}" data-section-particles02
   data-bh-black-hole-mass="{black-hole-mass}"
   data-bh-gravitational-lensing="{gravitational-lensing}"
   data-bh-doppler-strength="{doppler-strength}"
@@ -22,6 +21,7 @@
   data-bh-star-density="{star-density}"
   data-bh-star-size="{star-size}"
   data-bh-star-brightness="{star-brightness}"
+  data-bh-star-drift="{star-drift}"
   data-bh-nebula-enabled="{nebula-enabled}"
   data-bh-nebula1-scale="{nebula1-scale}"
   data-bh-nebula1-density="{nebula1-density}"
@@ -35,16 +35,18 @@
   data-bh-bloom-radius="{bloom-radius}"
   data-bh-bloom-threshold="{bloom-threshold}"
   data-bh-step-size="{step-size}"
-  data-bh-star-drift="{star-drift}"
   data-bh-lens-chroma="{lens-chroma}"
   data-bh-hole-x="{hole-x}"
   data-bh-hole-y="{hole-y}"
   data-bh-mouse-influence="{mouse-influence}">
-  <canvas class="sectionParticles02-canvas" data-section-particles02-canvas aria-hidden="true"></canvas>
-
-  <div class="sectionParticles02-overlay">
-    <article class="sectionParticles02-panel">
-      {content}
-    </article>
+  <canvas data-section-particles02-canvas aria-hidden="true" hidden></canvas>
+  <div>
+    <{heading} data-lang="{prefix}headerPrimary" data-lang-format="text">{title}</{heading}>
+    <p data-lang="{prefix}p" data-lang-format="text">{text}</p>
+    {content}
+    <button type="button" data-section-particles02-playback{editor} hidden>
+      <span data-lang="{prefix}pause" data-lang-format="text">{pause}</span>
+      <span data-lang="{prefix}play" data-lang-format="text" hidden>{play}</span>
+    </button>
   </div>
 </section>

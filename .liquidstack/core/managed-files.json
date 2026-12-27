@@ -79,6 +79,13 @@
             ],
             "group": "module:commerce:commerce-public-support"
         },
+        "App/app/commerce/CommerceSelection.php": {
+            "source": "modules/commerce/resources/project/App/app/commerce/CommerceSelection.php",
+            "fingerprints": [
+                "sha256:da4e9780f550945256e6b19f08d40d1421d532c002354f552fe1d4a8ec79731d"
+            ],
+            "group": "module:commerce:commerce-public-support"
+        },
         "App/app/commerce/CommerceStockCard.php": {
             "source": "modules/commerce/resources/project/App/app/commerce/CommerceStockCard.php",
             "fingerprints": [
@@ -134,6 +141,13 @@
                 "sha256:06446170601d2b758cec7c3cde45ab66913e3dccd9fff5962f0e0967c3979d1f"
             ],
             "group": "runtime:bootstrap"
+        },
+        "App/controllers/_artSlider01Gallery.php": {
+            "source": "stubs/App/controllers/_artSlider01Gallery.php",
+            "fingerprints": [
+                "sha256:bde8800db39ac99d599e051e593a5957f9ea26d92982c018a5be1e49b4b85445"
+            ],
+            "group": "resource:artSlider01"
         },
         "App/controllers/_bubbleCloud.php": {
             "source": "stubs/App/controllers/_bubbleCloud.php",
@@ -531,7 +545,7 @@
         "App/controllers/artSlider01.php": {
             "source": "stubs/App/controllers/artSlider01.php",
             "fingerprints": [
-                "sha256:22704e541df4280238e84d142d5b83907e156fe9998a067433c20202755361bf"
+                "sha256:3c0fefd4ca2862c76a6f8421c5aaf1cbb441461a591cec2dc7c77a2113384482"
             ],
             "group": "resource:artSlider01"
         },
@@ -759,6 +773,13 @@
             ],
             "group": "module:webadmin:resource-moduleCalendarGrid01"
         },
+        "App/controllers/moduleContactMessage01.php": {
+            "source": "stubs/App/controllers/moduleContactMessage01.php",
+            "fingerprints": [
+                "sha256:5ccbec87145c30970d4d2b9025eebedeee951aee76138fb8755a25fb27c31c77"
+            ],
+            "group": "resource:moduleContactMessage01"
+        },
         "App/controllers/moduleContacts01.php": {
             "source": "stubs/App/controllers/moduleContacts01.php",
             "fingerprints": [
@@ -913,6 +934,13 @@
             ],
             "group": "resource:moduleImgType01"
         },
+        "App/controllers/moduleInstagram01.php": {
+            "source": "stubs/App/controllers/moduleInstagram01.php",
+            "fingerprints": [
+                "sha256:706a969644e8b15016af2fba3558a6164da3ff0c654e3612eeeab264c229753c"
+            ],
+            "group": "resource:moduleInstagram01"
+        },
         "App/controllers/moduleList01.php": {
             "source": "stubs/App/controllers/moduleList01.php",
             "fingerprints": [
@@ -972,7 +1000,7 @@
         "App/controllers/moduleVideo01.php": {
             "source": "stubs/App/controllers/moduleVideo01.php",
             "fingerprints": [
-                "sha256:09c66d5fe87f7a3fc7d637e8774a06ed71677bc9b6c9595b69d98abfa8a0b071"
+                "sha256:70b865349dfec73c65d2116c140d7421f1e54779be69c241d07c8f92f4fd2c95"
             ],
             "group": "resource:moduleVideo01"
         },
@@ -1119,7 +1147,7 @@
         "App/controllers/sectionCommerceInquiry01.php": {
             "source": "modules/commerce/resources/project/App/controllers/sectionCommerceInquiry01.php",
             "fingerprints": [
-                "sha256:640c7f4be9e205e12c6637913f63300e6c87de0e95c1a88d65187a77b71262eb"
+                "sha256:3407d892220fc1266f5816ce08b8e4ca50a79b7a812c232c36d9c417da1505be"
             ],
             "group": "module:commerce:resource-sectionCommerceInquiry01"
         },
@@ -1185,6 +1213,13 @@
                 "sha256:dafc68bf5b67f17e2ca2c0b3957abb6697d5247fe3e645771391bed0e6552ebd"
             ],
             "group": "resource:sectionParticles01"
+        },
+        "App/controllers/sectionParticles02.php": {
+            "source": "stubs/App/controllers/sectionParticles02.php",
+            "fingerprints": [
+                "sha256:4d32a3deea12520f81e909e5e80ef0d579036e614d7dd1c61232a3d7ab16826d"
+            ],
+            "group": "resource:sectionParticles02"
         },
         "App/controllers/sectionSkewGallery01.php": {
             "source": "stubs/App/controllers/sectionSkewGallery01.php",
@@ -1563,6 +1598,20 @@
             ],
             "group": "resource:artSlider01"
         },
+        "App/templates/_artSlider01Photo.html": {
+            "source": "stubs/App/templates/_artSlider01Photo.html",
+            "fingerprints": [
+                "sha256:aab841823b85ce9b6393bc6635cb32a22ba04b906c4e9319d3f0bec037687200"
+            ],
+            "group": "resource:artSlider01"
+        },
+        "App/templates/_artSlider01Viewer.html": {
+            "source": "stubs/App/templates/_artSlider01Viewer.html",
+            "fingerprints": [
+                "sha256:3d032b03ff283cb686df0d62854efb5d390fd37f94ca14cc02abc98aeae6cd89"
+            ],
+            "group": "resource:artSlider01"
+        },
         "App/templates/_artSlider02.html": {
             "source": "stubs/App/templates/_artSlider02.html",
             "fingerprints": [
@@ -1789,6 +1838,27 @@
             ],
             "group": "module:webadmin:resource-moduleCalendarGrid01"
         },
+        "App/templates/_moduleContactMessage01.html": {
+            "source": "stubs/App/templates/_moduleContactMessage01.html",
+            "fingerprints": [
+                "sha256:331488380c3e0d6db06a5d2b3c285e7a164016742a22ed086a85c4c1439e6e43"
+            ],
+            "group": "resource:moduleContactMessage01"
+        },
+        "App/templates/_moduleContactMessage01Phone.html": {
+            "source": "stubs/App/templates/_moduleContactMessage01Phone.html",
+            "fingerprints": [
+                "sha256:9c8be6c82fb9e4d23ea961b172cf13e44133d7e07c7fe230ba2edd772653e9b7"
+            ],
+            "group": "resource:moduleContactMessage01"
+        },
+        "App/templates/_moduleContactMessage01Post.html": {
+            "source": "stubs/App/templates/_moduleContactMessage01Post.html",
+            "fingerprints": [
+                "sha256:8c252b0a1a6866cd8b01ebfc703f395ccb1e0e6373f13029d68395271c733a0a"
+            ],
+            "group": "resource:moduleContactMessage01"
+        },
         "App/templates/_moduleContacts01.html": {
             "source": "stubs/App/templates/_moduleContacts01.html",
             "fingerprints": [
@@ -1955,6 +2025,27 @@
                 "sha256:fb6a2437115fb96496ebc265b390e38f625054225b6204dccfff862ce67cf511"
             ],
             "group": "resource:moduleImgType01"
+        },
+        "App/templates/_moduleInstagram01.html": {
+            "source": "stubs/App/templates/_moduleInstagram01.html",
+            "fingerprints": [
+                "sha256:5ea177b1992a255d371e0b74d1e7dba45b7e3f951ea2e3e15122cd95aa3088fb"
+            ],
+            "group": "resource:moduleInstagram01"
+        },
+        "App/templates/_moduleInstagram01Consent.html": {
+            "source": "stubs/App/templates/_moduleInstagram01Consent.html",
+            "fingerprints": [
+                "sha256:ae029411dcf1538dffa31f3ed92f16bd226015928ee9577e4ea7c39209c05b16"
+            ],
+            "group": "resource:moduleInstagram01Consent"
+        },
+        "App/templates/_moduleInstagram01Item.html": {
+            "source": "stubs/App/templates/_moduleInstagram01Item.html",
+            "fingerprints": [
+                "sha256:e8a9f091a6a1da91e37b7d6e090d713770cbf53277895b3d1f11cc8007fcc620"
+            ],
+            "group": "resource:moduleInstagram01Item"
         },
         "App/templates/_moduleList01.html": {
             "source": "stubs/App/templates/_moduleList01.html",
@@ -2267,6 +2358,13 @@
             ],
             "group": "resource:sectionParticles01"
         },
+        "App/templates/_sectionParticles02.html": {
+            "source": "stubs/App/templates/_sectionParticles02.html",
+            "fingerprints": [
+                "sha256:86a3176eed1ffa6d174ba605dc48f8fc96086ca457e7a45b558bfd20efcec0a7"
+            ],
+            "group": "resource:sectionParticles02"
+        },
         "App/templates/_sectionSkewGallery01.html": {
             "source": "stubs/App/templates/_sectionSkewGallery01.html",
             "fingerprints": [
@@ -2354,7 +2452,7 @@
         "App/views/commerce-inquiry.php": {
             "source": "modules/commerce/resources/project/App/views/commerce-inquiry.php",
             "fingerprints": [
-                "sha256:643ddb05beebbc333f76ae26af5d596edb83835b033cc0769cc2d31d3a22470d"
+                "sha256:73cae2b5995f8ce96e35dec2c4ab43438e57c3e82c64742bdea91e859ef7bf92"
             ],
             "group": "module:commerce:commerce-public-shells"
         },
@@ -2389,7 +2487,7 @@
         "App/views/showroom/_commerce.php": {
             "source": "modules/commerce/resources/project/App/views/showroom/_commerce.php",
             "fingerprints": [
-                "sha256:50418ef42455da550a15186cf5e8e2b2c66c3c4129a147ba3c0d31fc6f97a394"
+                "sha256:5cceffc68b902699339e4b1c282148daea7a75ab9c91fad8c70614b0a02fac08"
             ],
             "group": "module:commerce:showroom-hooks"
         },
@@ -2403,7 +2501,7 @@
         "App/views/showroom/_forms-interactive.php": {
             "source": "stubs/App/views/showroom/_forms-interactive.php",
             "fingerprints": [
-                "sha256:30b484aefc646e10b9397ac9c567e2f932c0f3b5b5bc72a8a6e9f18e4e4aafa7"
+                "sha256:eed40bb83a0cf39f67f189b2845d1e4778fa6e59a5e4d70f94acad01911cd0f8"
             ],
             "group": "catalog:showroom"
         },
@@ -2424,7 +2522,7 @@
         "App/views/showroom/_media.php": {
             "source": "stubs/App/views/showroom/_media.php",
             "fingerprints": [
-                "sha256:731f6723244c0e093322c90785dc73ac9868a13b5c8d3cd06bbe36a98d2cd5b4"
+                "sha256:e817fe96b864fd565113c39a938d211715e4541a080fc79e5533cea0fdb2f2b5"
             ],
             "group": "catalog:showroom"
         },
@@ -2438,14 +2536,14 @@
         "App/views/showroom/_particles.php": {
             "source": "stubs/App/views/showroom/_particles.php",
             "fingerprints": [
-                "sha256:dded4529175abdd253bb75701f3054001ed9ad9f2ab3ac415a3dc645e0523e0e"
+                "sha256:176ad485b6b7efd4cb57084cb8354f2f1e0c083719ed413b280910e9993c5e33"
             ],
             "group": "catalog:showroom"
         },
         "README.LIQUIDSTACK.md": {
             "source": "stubs/README.LIQUIDSTACK.md",
             "fingerprints": [
-                "sha256:0f21f0df82cdc9c1c3a19cc996c0794f979708fc4bd82213c4d1610da474c634"
+                "sha256:f8b68ad4acb46a7efde4754b435880bf4b81f5b559fb721e8021ea668b647562"
             ],
             "group": null
         },
@@ -3184,6 +3282,27 @@
             ],
             "group": "module:webadmin:public/assets/modules/webadmin"
         },
+        "public/assets/modules/webadmin/webadmin-school-documents.css": {
+            "source": "modules/webadmin/published/assets/webadmin-school-documents.css",
+            "fingerprints": [
+                "sha256:4cc035e8e652b96ceaae0549899076da26d55ad40b1526ea1612710559f0d77a"
+            ],
+            "group": "module:webadmin:public/assets/modules/webadmin"
+        },
+        "public/assets/modules/webadmin/webadmin-social.css": {
+            "source": "modules/webadmin/published/assets/webadmin-social.css",
+            "fingerprints": [
+                "sha256:97f3a6d3db2a2c3a9e4355dd71aafba13113e88051d5f3163b12f4c2a90d302f"
+            ],
+            "group": "module:webadmin:public/assets/modules/webadmin"
+        },
+        "public/assets/modules/webadmin/webadmin-social.js": {
+            "source": "modules/webadmin/published/assets/webadmin-social.js",
+            "fingerprints": [
+                "sha256:1dce358f890eb19029b2e7f325c9c577b0797359b01707aed044666882e5ae21"
+            ],
+            "group": "module:webadmin:public/assets/modules/webadmin"
+        },
         "public/assets/modules/webadmin/webadmin.css": {
             "source": "modules/webadmin/published/assets/webadmin.css",
             "fingerprints": [
@@ -3363,7 +3482,14 @@
         "src/js/resources/_artSlider01.js": {
             "source": "resources/js/_artSlider01.js",
             "fingerprints": [
-                "sha256:939aa1c865425f2cc107289e7c6e724a826d89d476a6526264e40931c1582f4e"
+                "sha256:be1c27d1ea349ad09c69c53fa8564af0c9cb52273c37e39249f9b9adebf0677a"
+            ],
+            "group": "resource:artSlider01"
+        },
+        "src/js/resources/_artSlider01Gallery.js": {
+            "source": "resources/js/_artSlider01Gallery.js",
+            "fingerprints": [
+                "sha256:2204f951195d4c2b791af1a6d0d55c45eadee43d96b4350a9b7b8729f1b76fef"
             ],
             "group": "resource:artSlider01"
         },
@@ -3406,9 +3532,16 @@
         "src/js/resources/_commerce.js": {
             "source": "modules/commerce/resources/project/src/js/resources/_commerce.js",
             "fingerprints": [
-                "sha256:25182a17ce12e02eb85a38a9c56759ea532276884a62459137869613e9dee06c"
+                "sha256:26f2b4f78276040488bccc2b9d24b531e81d23be69ef0df3a1c72c1d70bcf969"
             ],
             "group": "module:commerce:commerce-resource-support"
+        },
+        "src/js/resources/_commerceBasket.js": {
+            "source": "modules/commerce/resources/project/src/js/resources/_commerceBasket.js",
+            "fingerprints": [
+                "sha256:6f4c1a37454bd6f63ed9b37708a9cb78d4b0b36b841b03e8977bb0ad2c8b2877"
+            ],
+            "group": "module:commerce:commerce-basket"
         },
         "src/js/resources/_createCursorRippleEffect.js": {
             "source": "resources/js/_createCursorRippleEffect.js",
@@ -3561,6 +3694,13 @@
             ],
             "group": "runtime:translations"
         },
+        "src/js/resources/_mediaConsent.js": {
+            "source": "resources/js/_mediaConsent.js",
+            "fingerprints": [
+                "sha256:c7260102a218affccc3c255993ed9758bcd5ed3779653bf6edb4861c89a3dd40"
+            ],
+            "group": "resource:mediaConsent"
+        },
         "src/js/resources/_moduleBirthCategory01.js": {
             "source": "resources/js/_moduleBirthCategory01.js",
             "fingerprints": [
@@ -3610,6 +3750,13 @@
             ],
             "group": "module:webadmin:resource-moduleCalendarGrid01"
         },
+        "src/js/resources/_moduleContactMessage01.js": {
+            "source": "resources/js/_moduleContactMessage01.js",
+            "fingerprints": [
+                "sha256:fac4c9b9b40bd67dc00ab42f8548d92ab0969ac45d39792761143f69fe48006d"
+            ],
+            "group": "resource:moduleContactMessage01"
+        },
         "src/js/resources/_moduleContacts01.js": {
             "source": "resources/js/_moduleContacts01.js",
             "fingerprints": [
@@ -3620,7 +3767,7 @@
         "src/js/resources/_moduleForm01.js": {
             "source": "resources/js/_moduleForm01.js",
             "fingerprints": [
-                "sha256:d3574aad888ff700a2316c72ff97f72fd915c66b1b573a24091c2d46b1551f55"
+                "sha256:deb438cbb0eaa5c130920f0550065121cea1d06c857d6fce6bf1d1d6ab334df9"
             ],
             "group": "resource:moduleForm01"
         },
@@ -3660,6 +3807,13 @@
             ],
             "group": "resource:moduleImageGrid01"
         },
+        "src/js/resources/_moduleInstagram01.js": {
+            "source": "resources/js/_moduleInstagram01.js",
+            "fingerprints": [
+                "sha256:6ee600a055e218a06efee4163be89b1ad2a3ae8a58a02ce4f30eedfc0c382a46"
+            ],
+            "group": "resource:moduleInstagram01"
+        },
         "src/js/resources/_moduleReleaseNotice01.js": {
             "source": "resources/js/_moduleReleaseNotice01.js",
             "fingerprints": [
@@ -3670,7 +3824,7 @@
         "src/js/resources/_moduleVideo01.js": {
             "source": "resources/js/_moduleVideo01.js",
             "fingerprints": [
-                "sha256:18aca5f6e5b3c784da00bbb8153f998ce121fa6cb3158156e591466e2bda15d9"
+                "sha256:ae607789abe21a4dceb6bacfefa78c2132a9aff656e99ed90d1f4519788b550f"
             ],
             "group": "resource:moduleVideo01"
         },
@@ -3780,6 +3934,13 @@
             ],
             "group": "resource:sectionParticles01"
         },
+        "src/js/resources/_sectionParticles02.js": {
+            "source": "resources/js/_sectionParticles02.js",
+            "fingerprints": [
+                "sha256:8eb92207985c29bdc3e8ac87bced8cd131ae3b2b4ee6972b3559de075bd75055"
+            ],
+            "group": "resource:sectionParticles02"
+        },
         "src/js/resources/_sectionSkewGallery01.js": {
             "source": "resources/js/_sectionSkewGallery01.js",
             "fingerprints": [
@@ -3861,7 +4022,7 @@
         "src/js/showroom/forms-interactive.js": {
             "source": "src/js/showroom/forms-interactive.js",
             "fingerprints": [
-                "sha256:15349380f572018a9a78b064e6c016ab0a8215a8688ba39bbdc2a86e368733b0"
+                "sha256:6e8478f25ae45e4bf9f3b9cb45269e3590583de12b6a183f971cad305138f569"
             ],
             "group": "catalog:showroom"
         },
@@ -3882,7 +4043,7 @@
         "src/js/showroom/media.js": {
             "source": "src/js/showroom/media.js",
             "fingerprints": [
-                "sha256:a075f1a5f08b0ef24a3febb1f6ef59b141f7775422dc4a19f0632ea787cddc76"
+                "sha256:468a1559f9e4d50d540f5db2a2969a9655b9211cb1a9baf1ef138d2f8f6c4df6"
             ],
             "group": "catalog:showroom"
         },
@@ -3896,7 +4057,7 @@
         "src/js/showroom/particles.js": {
             "source": "src/js/showroom/particles.js",
             "fingerprints": [
-                "sha256:3fd91e2ae581e20b2861c705b978d3014b7dc52a6e90e8031b9b4fb5f4529549"
+                "sha256:6e0387f3ec204adc47bd7b0947962cbb8f0a989405068ef9af21d6ab19caa27d"
             ],
             "group": "catalog:showroom"
         },
@@ -4304,7 +4465,7 @@
         "src/scss/resources/_artSlider01.scss": {
             "source": "resources/scss/_artSlider01.scss",
             "fingerprints": [
-                "sha256:2b874b1c11f2028ca096b53e71378397b6bed649330daee7121bcb3a87148de4"
+                "sha256:004ce44f82a7eefac9c07a931442d3d3563204a09da046cc67442929a7140e92"
             ],
             "group": "resource:artSlider01"
         },
@@ -4556,6 +4717,13 @@
             ],
             "group": "module:webadmin:resource-moduleCalendarGrid01"
         },
+        "src/scss/resources/_moduleContactMessage01.scss": {
+            "source": "resources/scss/_moduleContactMessage01.scss",
+            "fingerprints": [
+                "sha256:28123656a6c3cd5d097171dfb85466fa7c4a647c5d12b6243d9661c0aec1e101"
+            ],
+            "group": "resource:moduleContactMessage01"
+        },
         "src/scss/resources/_moduleContacts01.scss": {
             "source": "resources/scss/_moduleContacts01.scss",
             "fingerprints": [
@@ -4730,6 +4898,13 @@
                 "sha256:616c699fc1f30c8d6365b8a5e49f0c629c0c7e5b73d2ce37dde56a08970a1220"
             ],
             "group": "resource:moduleImgType01"
+        },
+        "src/scss/resources/_moduleInstagram01.scss": {
+            "source": "resources/scss/_moduleInstagram01.scss",
+            "fingerprints": [
+                "sha256:269157e58071eb8abdbaff2ee0948a32241946f9c3b487f5d06c90ac45b1af17"
+            ],
+            "group": "resource:moduleInstagram01"
         },
         "src/scss/resources/_moduleLiquidCaptcha.scss": {
             "source": "resources/scss/_moduleLiquidCaptcha.scss",
@@ -5030,6 +5205,13 @@
             ],
             "group": "resource:sectionParticles01"
         },
+        "src/scss/resources/_sectionParticles02.scss": {
+            "source": "resources/scss/_sectionParticles02.scss",
+            "fingerprints": [
+                "sha256:17c65ac54590d4e769900e630342e5018a7d3c2cede373633b02d17ce9fe0702"
+            ],
+            "group": "resource:sectionParticles02"
+        },
         "src/scss/resources/_sectionSkewGallery01.scss": {
             "source": "resources/scss/_sectionSkewGallery01.scss",
             "fingerprints": [
@@ -5076,7 +5258,7 @@
         "src/scss/showroom/forms-interactive.scss": {
             "source": "src/scss/showroom/forms-interactive.scss",
             "fingerprints": [
-                "sha256:82c7bd66cc56624c44f59bfb7f2577490073aa7821b447285a8049c69a1f52ec"
+                "sha256:068e3a8c1c1354ddf254167ec567dc2c0563fb8230ab2907c33af92b91cd6c6b"
             ],
             "group": "catalog:showroom"
         },
@@ -5097,7 +5279,7 @@
         "src/scss/showroom/media.scss": {
             "source": "src/scss/showroom/media.scss",
             "fingerprints": [
-                "sha256:b3b502148599e031d97a5cd876b1d88693ea6b922ac55ba80e7a960391f5739c"
+                "sha256:1c12d868c66a9de79da1b83de8c3c21f3af189dd7f08d86ad9aa01c07731c2c8"
             ],
             "group": "catalog:showroom"
         },
@@ -5111,7 +5293,7 @@
         "src/scss/showroom/particles.scss": {
             "source": "src/scss/showroom/particles.scss",
             "fingerprints": [
-                "sha256:1b4a55dd51032f2ca381fbf3916236a6760a36ee17761b4c9b55cd92f2cc4761"
+                "sha256:78daf3992c8d223314daeea00c96691f7d29dc0cf86c6d35af6ac8ef46b974dc"
             ],
             "group": "catalog:showroom"
         },

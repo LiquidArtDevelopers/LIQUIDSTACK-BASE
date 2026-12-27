@@ -21,6 +21,8 @@ echo controller('art19', 0, [
 
 // Sliders: items 1-26. Ambos mantienen autoplay de 6 s y transición de 2 s.
 echo controller('artSlider01', 0, ['items' => 10]);
+// Galería con visor. Otra fuente posible es items_data con src, alt, width y height.
+echo controller('artSlider01', 1, ['gallery' => true, 'items' => 4]);
 echo controller('artSlider02', 0, ['items' => 3]);
 
 // artVideo01 + moduleVideo01:
@@ -61,5 +63,15 @@ echo controller('artVideo02', 0, [
 ]);
 
 echo controller('moduleImgType01', 0);
+
+// moduleInstagram01 · 1–3 perfiles o publicaciones públicas vía items_data.
+// La galería funciona sin el módulo Social. Solo carga con ambos permisos.
+echo controller('moduleH2Type01', 11);
+echo controller('moduleInstagram01', 0, [
+    'items' => 1,
+    'items_data' => [
+        ['permalink' => 'https://www.instagram.com/instagram/'],
+    ],
+]);
 ?>
 </section>

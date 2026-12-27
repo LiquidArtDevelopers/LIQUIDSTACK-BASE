@@ -2,99 +2,85 @@
 
 .sectionParticles02 {
   position: relative;
+  isolation: isolate;
+  box-sizing: border-box;
   width: 100%;
-  max-width: 100%;
   min-height: 100svh;
-  padding: clamp(1rem, 4vw, 2.4rem);
-  overflow: hidden;
-  display: flex;
-  align-items: stretch;
-  justify-content: center;
-  background:
-    radial-gradient(circle at 68% 44%, rgba(47, 63, 92, 0.24), transparent 48%),
-    radial-gradient(circle at 18% 70%, rgba(14, 26, 49, 0.44), transparent 62%),
-    c.$color01;
-
-  @media (min-width: c.$tablet) {
-    padding: clamp(1.5rem, 3.6vw, 3rem);
-  }
-
-  @media (min-width: c.$desktop) {
-    padding: clamp(2.1rem, 3vw, 3.8rem);
-  }
-}
-
-.sectionParticles02-canvas {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  display: block;
-  z-index: 0;
-}
-
-.sectionParticles02-overlay {
-  position: relative;
-  z-index: 2;
-  width: min(100%, c.$anchoMax);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  pointer-events: none;
-  padding: clamp(0.4rem, 2vw, 1.2rem);
-
-  @media (min-width: c.$tablet) {
-    justify-content: flex-start;
-  }
-}
-
-.sectionParticles02-panel {
-  width: min(34rem, 100%);
-  pointer-events: auto;
+  padding: clamp(1rem, 4vw, 3.8rem);
   display: grid;
-  gap: clamp(0.8rem, 1.6vw, 1.2rem);
-  padding: clamp(1rem, 2.6vw, 1.8rem);
-  border-radius: clamp(0.85rem, 2.2vw, 1.4rem);
-  border: 1px solid rgba(255, 255, 255, 0.24);
-  background: linear-gradient(
-    160deg,
-    rgba(255, 255, 255, 0.1) 0%,
-    rgba(255, 255, 255, 0.03) 100%
-  );
-  box-shadow:
-    inset 0 0 0.4rem rgba(255, 255, 255, 0.12),
-    0 0.9rem 2.6rem rgba(0, 0, 0, 0.33);
-  backdrop-filter: blur(4px);
-}
-
-.sectionParticles02-title {
-  margin: 0;
-  font-family: c.$fuente01;
-  font-size: clamp(2rem, 10vw, 3.2rem);
-  line-height: 0.94;
-  letter-spacing: 0.01em;
-  text-transform: uppercase;
+  align-items: end;
+  justify-items: center;
+  background:
+    radial-gradient(ellipse at 68% 32%, rgba(c.$color02, 0.45), transparent 49%),
+    radial-gradient(ellipse at 20% 75%, rgba(c.$color00, 0.10), transparent 58%),
+    c.$color01;
   color: c.$color00;
 
+  > canvas {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    width: 100%;
+    height: 100%;
+    touch-action: auto;
+  }
+
+  > div {
+    box-sizing: border-box;
+    display: grid;
+    gap: clamp(0.8rem, 1.6vw, 1.2rem);
+    width: min(34rem, 100%);
+    min-width: 0;
+    padding: clamp(1rem, 2.6vw, 1.8rem);
+    overflow-wrap: anywhere;
+    border-radius: clamp(0.85rem, 2.2vw, 1.4rem);
+    border: 1px solid rgba(c.$color00, 0.24);
+    background-color: rgba(c.$color01, 0.82);
+
+    > :is(h2, h3, h4, h5, h6) {
+      margin: 0;
+      font-family: c.$fuente01;
+      font-size: clamp(1.5rem, 6vw, 3rem);
+      line-height: 1.05;
+      color: inherit;
+    }
+
+    > p {
+      max-width: 42ch;
+      margin: 0;
+      color: inherit;
+      font-size: 1rem;
+      line-height: 1.5;
+
+      &:empty { display: none; }
+    }
+
+    > [data-section-particles02-playback] {
+      justify-self: start;
+      min-height: 2.75rem;
+      max-width: 100%;
+      padding: 0.65rem 1rem;
+      color: c.$color01;
+      background: c.$color00;
+      font: inherit;
+      overflow-wrap: anywhere;
+      border: 1px solid currentColor;
+      cursor: pointer;
+
+      &:hover { text-decoration: underline; }
+      &:focus-visible { outline: 2px solid c.$color00; outline-offset: 4px; }
+    }
+  }
+
+  > canvas[hidden],
+  > div > [data-section-particles02-playback][hidden],
+  > div > [data-section-particles02-playback] > [hidden] { display: none; }
+
   @media (min-width: c.$tablet) {
-    font-size: clamp(2.4rem, 5vw, 4.2rem);
-  }
+    align-items: center;
+    justify-items: start;
+    padding-inline: max(4vw, (100% - c.$anchoMax) * 0.5);
 
-  @media (min-width: c.$desktop) {
-    font-size: clamp(3rem, 4vw, 5rem);
-  }
-}
-
-.sectionParticles02-text {
-  margin: 0;
-  color: rgba(255, 255, 255, 0.92);
-  font-size: clamp(0.82rem, 2.1vw, 1rem);
-  line-height: 1.5;
-  max-width: 42ch;
-}
-
-.sectionParticles02--fallback {
-  .sectionParticles02-canvas {
-    opacity: 0;
+    > div { width: min(43%, 34rem); }
   }
 }
