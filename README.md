@@ -505,6 +505,29 @@ como compatibilidad y ambos usan el bloque anterior. `local_capture_smtp` se res
 capturador loopback de desarrollo; solo en ese modo se completan
 `LIQUIDSTACK_WEBADMIN_SMTP_HOST`, `..._PORT` y los dos `..._MAIL_FROM_*`.
 
+### Identidad de los correos automáticos
+
+El diseño corporativo se distribuye con CORE. Tras instalar una versión
+que incluya `App\Core\Mail\TransactionalEmail`, las invitaciones y la
+recuperación del panel, los avisos de Commerce y los formularios canónicos
+usan el membrete de Liquid Art Developers. El nombre del proyecto se toma de
+`MAIL_FROM_NAME`. El isotipo viaja en el mensaje y el texto alternativo
+permite utilizar el enlace sin cargar imágenes.
+
+Para correos propios, usa `TransactionalEmail::fromText()` o
+`TransactionalEmail::render()` y el transporte del stack. En Accounts,
+delega el alta y la recuperación en `App\Core\Mail\AccountEmail::create()`
+con la URL generada por el proyecto. El diseño no necesita nuevas variables
+de entorno. Consulta `vendor/liquidstack/core/docs/transactional-email.md`.
+
+Al actualizar un proyecto, revisa el resultado de la sincronización de
+`runtime:mail`. Si alguno de los dos PHP o de los dos HTML de contacto
+está personalizado, se conserva todo el conjunto. Antes de probar el envío,
+ejecuta `php vendor/bin/phpunit tests/Structure/TransactionalEmailTest.php`
+para comprobar el membrete, el enlace único y el MIME sin conexión SMTP.
+
+### Captura local de correo
+
 Ejemplo local, suponiendo que ya existe un capturador externo escuchando solo
 en loopback y sin relay:
 
