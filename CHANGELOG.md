@@ -5,6 +5,14 @@ fichero. BASE tiene un ciclo SemVer independiente de CORE.
 
 ## [Unreleased]
 
+## [1.9.2] - 2026-12-27
+
+### Corregido
+
+- Adopta CORE 1.43.2 para que WebAdmin pueda generar y verificar imágenes
+  AVIF cuando ImageMagick identifica el decodificador como HEIC y PHP
+  confirma el tipo AVIF y sus dimensiones. No requiere migraciones.
+
 ## [1.9.1] - 2026-12-27
 
 ### Corregido

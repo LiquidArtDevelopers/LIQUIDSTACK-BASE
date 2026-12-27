@@ -48,10 +48,12 @@ repositorio sin copiar código privado de otro cliente.
 
 ## Adopción de Core 1.43
 
-BASE 1.9.1 requiere CORE 1.43.1 o posterior de la serie 1. Incluye
+BASE 1.9.2 requiere CORE 1.43.2 o posterior de la serie 1. Incluye
 las dos nubes de términos editables, rutas de Accounts con barra final
 configurable, entrega de imágenes de Commerce y diagnóstico de plantillas
-de WebAdmin. La instalación no crea usuarios ni envía invitaciones.
+de WebAdmin. El procesador de imágenes admite AVIF también cuando
+ImageMagick indica HEIC y PHP confirma el formato y las dimensiones.
+La instalación no crea usuarios ni envía invitaciones.
 Para una instalación nueva, seguir el apartado de primera instalación de la
 [guía de operaciones](.codex/skills/liquidstack-module-operations/SKILL.md).
 
@@ -1043,7 +1045,7 @@ disponibles para el tema del consumidor.
 Para actualizar todo el código físico LiquidStack ya seleccionado:
 
 ```powershell
-composer require "liquidstack/core:^1.43.1" --with-all-dependencies
+composer require "liquidstack/core:^1.43.2" --with-all-dependencies
 ```
 
 No hace falta actualizar Blog, WebAdmin o Commerce por separado: comparten la
@@ -1056,7 +1058,7 @@ Para separar la resolución de dependencias de la escritura de ficheros
 gestionados y revisar el lote antes de aplicarlo:
 
 ```powershell
-composer require "liquidstack/core:^1.43.1" --with-all-dependencies `
+composer require "liquidstack/core:^1.43.2" --with-all-dependencies `
     --no-plugins --no-scripts
 composer liquidstack:sync --plan
 composer liquidstack:sync --dry-run --format=json
