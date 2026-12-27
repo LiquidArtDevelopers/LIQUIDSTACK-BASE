@@ -5,6 +5,13 @@ fichero. BASE tiene un ciclo SemVer independiente de CORE.
 
 ## [Unreleased]
 
+### Añadido
+
+- Guía de integración y prueba del correo corporativo de CORE para proyectos
+  nuevos. La prueba comprueba el grupo de contacto instalado y genera una
+  invitación local con texto y logotipo integrado cuando el paquete incluye
+  el diseño compartido.
+
 ## [1.10.0] - 2026-12-27
 
 ### Añadido
