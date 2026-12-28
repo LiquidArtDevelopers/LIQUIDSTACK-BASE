@@ -5,6 +5,23 @@ fichero. BASE tiene un ciclo SemVer independiente de CORE.
 
 ## [Unreleased]
 
+## [1.13.0] - 2026-12-28
+
+### Añadido
+
+- Adopta CORE 1.49.0. El head público usa `GTM_ID`, `COOKIE_LAD_KEY` y
+  `COOKIE_LAD_COLOR`. Las integraciones quedan desactivadas hasta configurar
+  sus identificadores. Blog y Calendar conservan la protección de sus scripts.
+- El proyecto nuevo arranca en local. Tras verificar el primer despliegue,
+  activa `LIQUIDSTACK_SHARED_PRODUCTION` en desarrollo con `DOMAIN_URL` y
+  la conexión de lectura al hosting. WebAdmin y las cuentas se abren allí.
+
+### Actualización
+
+- Consulta las guías de CORE para adoptar los helpers en un head existente
+  y configurar el entorno antes de publicar los cambios. La instalación
+  conserva las credenciales, contenidos y archivos de cada proyecto.
+
 ## [1.12.0] - 2026-12-28
 
 ### Añadido

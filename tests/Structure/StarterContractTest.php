@@ -110,10 +110,14 @@ final class StarterContractTest extends TestCase
             '/^COOKIE_LAD_KEY=\s*$/m',
             $environment
         );
-        self::assertStringContainsString(
-            "\$_ENV['COOKIE_LAD_KEY']",
-            $head
-        );
+        self::assertMatchesRegularExpression('/^GTM_ID=\s*$/m', $environment);
+        self::assertMatchesRegularExpression('/^LIQUIDSTACK_SHARED_PRODUCTION=0$/m', $environment);
+        self::assertSame(1, substr_count($head, 'PublicHeadTags::gtm($_ENV, $cspNonce ?? null)'));
+        self::assertSame(1, substr_count($head, 'PublicHeadTags::cookieLad($_ENV, $cspNonce ?? null)'));
+        self::assertStringNotContainsString('googletagmanager.com/gtm.js', $head);
+        $composer = json_decode(file_get_contents($root . '/composer.json'), true, flags: JSON_THROW_ON_ERROR);
+        self::assertContains('scripts/shared-production.php', $composer['autoload-dev']['files']);
+        self::assertFileExists($root . '/scripts/shared-production.php');
         self::assertStringNotContainsString('loader.js?key=1QO', $head);
         self::assertStringNotContainsString('atleticosansebastian', $head);
         self::assertStringNotContainsString('isotipo.svg', $head);

@@ -19,6 +19,9 @@ $headScriptNonceAttribute = $headCspNonce === null
     ? ''
     : ' nonce="' . $escapeMeta($headCspNonce) . '"';
 
+?>
+<?= \App\Core\Http\PublicHeadTags::gtm($_ENV, $cspNonce ?? null) ?>
+<?php
 $pageMeta = isset($pageMeta) && is_array($pageMeta)
     ? $pageMeta
     : [];
@@ -208,22 +211,7 @@ window.__APP_CONFIG__ = <?= json_encode($appConfig, $jsonScriptFlags) ?>;
     <?php endif; ?>
 <?php endif; ?>
 
-<!-- CookieLad is optional and only starts with a project-owned key. -->
-<?php
-$cookieLadKey = trim((string) ($_ENV['COOKIE_LAD_KEY'] ?? ''));
-$cookieLadColorCandidate = trim((string) (
-    $_ENV['COOKIE_LAD_COLOR'] ?? '000000'
-));
-$cookieLadColor = preg_match(
-    '/\A[0-9a-f]{6}\z/i',
-    $cookieLadColorCandidate
-) === 1
-    ? strtolower($cookieLadColorCandidate)
-    : '000000';
-?>
-<?php if ($cookieLadKey !== ''): ?>
-<script<?= $headScriptNonceAttribute ?> defer src="https://webda.eus/apis/cookielad/loader.js?key=<?= rawurlencode($cookieLadKey) ?>&amp;color=<?= rawurlencode($cookieLadColor) ?>"></script>
-<?php endif; ?>
+<?= \App\Core\Http\PublicHeadTags::cookieLad($_ENV, $cspNonce ?? null) ?>
 
 <!-- Page schema -->
 <?php if ($metaType !== 'article'): ?>

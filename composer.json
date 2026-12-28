@@ -10,7 +10,7 @@
         "ext-pdo_mysql": "*",
         "vlucas/phpdotenv": "^5.6",
         "phpmailer/phpmailer": "^7.5",
-        "liquidstack/core": "^1.48.0",
+        "liquidstack/core": "^1.49.0",
         "liquidstack/webadmin": "*",
         "liquidstack/blog": "*",
         "liquidstack/commerce": "*"
@@ -20,6 +20,9 @@
             "tools/ProjectInitializer.php",
             "tools/ReleaseScript.php"
         ]
+    },
+    "autoload-dev": {
+        "files": ["scripts/shared-production.php"]
     },
     "scripts": {
         "post-create-project-cmd": [

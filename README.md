@@ -46,9 +46,9 @@ repositorio sin copiar código privado de otro cliente.
 - `example_liquidstack_dev.sql`, un snapshot demostrativo de la base modular.
 - Pruebas de contrato propias del starter.
 
-## Adopción de CORE 1.48
+## Adopción de CORE 1.49
 
-BASE 1.12.0 requiere CORE 1.48.0 o posterior de la serie 1. Composer instala
+BASE 1.13.0 requiere CORE 1.49.0 o posterior de la serie 1. Composer instala
 la guía de [CookieLad y Google Tag Manager](#cookielad-y-google-tag-manager).
 Cada proyecto decide si activa estos servicios.
 
@@ -60,9 +60,18 @@ antes de retirar sus inicializadores. Los sitios que ya usan un formulario
 de contacto conservan el control de su ruta y del envío de correo.
 
 Para consultar desde desarrollo las imágenes de una biblioteca de producción
-y abrir su WebAdmin, consulta la [guía de acceso compartido de CORE](https://github.com/LiquidArtDevelopers/LIQUIDSTACK-CORE/blob/v1.48.0/docs/shared-production-http.md).
-La función se activa por proyecto y requiere un origen HTTPS fijo. La base
-de datos se configura por separado.
+y abrir su WebAdmin, consulta la [guía de acceso compartido de CORE](https://github.com/LiquidArtDevelopers/LIQUIDSTACK-CORE/blob/v1.49.0/docs/shared-production-http.md).
+El acceso compartido viene preparado y desactivado. Mientras no haya hosting,
+trabaja con base, archivos y panel locales. Para la primera publicación,
+sigue la [guía de traslado inicial](.codex/skills/liquidstack-module-operations/references/production-db-media-promotion.md)
+y configura [GitHub Actions](.codex/skills/liquidstack-github-actions/SKILL.md).
+Una vez comprobado el destino, aplica la [guía de acceso compartido](.codex/skills/liquidstack-module-operations/references/shared-production.md).
+En el `.env` privado de desarrollo configura el origen HTTPS oficial en
+`DOMAIN_URL`, conserva `RAIZ` de localhost, usa `LIQUIDSTACK_DB_*` para la
+conexión de lectura al servidor y activa `LIQUIDSTACK_SHARED_PRODUCTION=1`.
+El arranque de Composer para desarrollo carga `scripts/shared-production.php`.
+El panel y las páginas de cuentas se abren en el dominio oficial. El servidor
+de desarrollo necesita cURL para las imágenes públicas de Blog y Commerce.
 
 Se mantienen las dos nubes de términos editables, rutas de Accounts con barra final
 configurable, entrega de imágenes de Commerce y diagnóstico de plantillas
@@ -629,23 +638,21 @@ particularidades de BASE, su snapshot y su primer arranque.
 
 En cuanto el hosting esté disponible, utiliza la misma DB de producción y
 una única biblioteca Media de producción para todo el trabajo editorial.
-Desde tu equipo, guarda el artículo, su imagen destacada y las imágenes
-interiores directamente en el hosting. Aplica la misma regla a las fichas y
-galerías de Commerce. Los borradores siguen siendo privados y la publicación
+Abre `/admin` desde el proyecto local y comprueba el dominio de destino.
+Crea los artículos, eventos y productos en el panel HTTPS del servidor.
+Sube allí también las imágenes y archivos. Los borradores siguen siendo privados y la publicación
 desde WebAdmin no espera al siguiente push.
 
 | Escenario | DB | Media |
 | --- | --- | --- |
-| Desarrollo con hosting | Usa una conexión segura a la DB de producción. | Lee y guarda en la biblioteca del servidor. |
+| Desarrollo con hosting | Usa una conexión segura a la DB de producción. | Consulta las variantes públicas y sube los archivos en el panel del servidor. |
 | Producción | Usa el endpoint de esa misma DB visible desde el hosting. | Conserva la biblioteca privada y persistente fuera de cada release. |
 | Sin acceso inicial al hosting | Crea una DB temporal y migra los datos una sola vez cuando tengas acceso. | Migra la biblioteca local junto con la DB tras verificar las copias. |
 | Pruebas y demos | Usa una DB de pruebas aislada. | Usa un almacenamiento de pruebas independiente. |
 
 Conectar a la DB remota solo da acceso a las referencias de los archivos.
-Verifica también dónde se procesan y guardan las subidas. Si PHP local no
-tiene acceso seguro a la biblioteca productiva, configura el proyecto para
-abrir el WebAdmin del servidor por HTTPS desde tu equipo. Bloquea la edición
-local paralela y sirve las variantes públicas desde el hosting. Si se pierde
+Verifica que los enlaces de gestión abren el panel remoto. Las subidas se
+procesan en el servidor y las variantes públicas se consultan desde el hosting. Si se pierde
 el acceso, detén la operación y muestra el error. Nunca actives una copia
 local de forma automática.
 
@@ -990,8 +997,11 @@ deben declarar `'sitemap' => false`.
 Para configurar o revisar el consentimiento y la medición, sigue
 [`liquidstack-cookielad-gtm`](.codex/skills/liquidstack-cookielad-gtm/SKILL.md).
 Composer distribuye la guía y los metadatos del agente. La instalación deja
-`COOKIE_LAD_KEY` vacío y conserva el proyecto sin un contenedor de Google Tag
-Manager (GTM) preconfigurado. Activar CookieLad permite recoger preferencias.
+vacíos `GTM_ID` y `COOKIE_LAD_KEY`. El head ya llama a `PublicHeadTags` de
+CORE. Rellena en el entorno privado de cada destino únicamente los valores
+que quieras activar. Usa el ID `GTM-…` del contenedor, la clave de CookieLAD
+del dominio y el color hexadecimal de seis dígitos en `COOKIE_LAD_COLOR`.
+El Blog y el Calendario reciben el nonce de la respuesta en cada script.
 Comprueba por separado la carga del contenedor y el envío de eventos.
 
 1. Revisa el encabezado público `App/includes/_globalHead.php` y cualquier
@@ -1101,7 +1111,7 @@ disponibles para el tema del consumidor.
 Para actualizar todo el código físico LiquidStack ya seleccionado:
 
 ```powershell
-composer require "liquidstack/core:^1.48.0" --with-all-dependencies
+composer require "liquidstack/core:^1.49.0" --with-all-dependencies
 ```
 
 No hace falta actualizar Blog, WebAdmin o Commerce por separado: comparten la
@@ -1114,7 +1124,7 @@ Para separar la resolución de dependencias de la escritura de ficheros
 gestionados y revisar el lote antes de aplicarlo:
 
 ```powershell
-composer require "liquidstack/core:^1.48.0" --with-all-dependencies `
+composer require "liquidstack/core:^1.49.0" --with-all-dependencies `
     --no-plugins --no-scripts
 composer liquidstack:sync --plan
 composer liquidstack:sync --dry-run --format=json
