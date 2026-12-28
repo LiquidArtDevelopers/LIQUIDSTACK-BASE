@@ -5,6 +5,11 @@ fichero. BASE tiene un ciclo SemVer independiente de CORE.
 
 ## [Unreleased]
 
+## [1.14.0] - 2026-12-28
+
+- CORE 1.50.0 e índice automático para instalaciones nuevas. Un único anuncio en
+  robots, proveedores por contenido, alias de transición y auditoría de entrega.
+
 ## [1.13.0] - 2026-12-28
 
 ### Añadido

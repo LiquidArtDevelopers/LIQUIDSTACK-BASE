@@ -46,9 +46,9 @@ repositorio sin copiar código privado de otro cliente.
 - `example_liquidstack_dev.sql`, un snapshot demostrativo de la base modular.
 - Pruebas de contrato propias del starter.
 
-## Adopción de CORE 1.49
+## Adopción de CORE 1.50
 
-BASE 1.13.0 requiere CORE 1.49.0 o posterior de la serie 1. Composer instala
+BASE 1.14.0 requiere CORE 1.50.0 o posterior de la serie 1. Composer instala
 la guía de [CookieLad y Google Tag Manager](#cookielad-y-google-tag-manager).
 Cada proyecto decide si activa estos servicios.
 
@@ -60,7 +60,7 @@ antes de retirar sus inicializadores. Los sitios que ya usan un formulario
 de contacto conservan el control de su ruta y del envío de correo.
 
 Para consultar desde desarrollo las imágenes de una biblioteca de producción
-y abrir su WebAdmin, consulta la [guía de acceso compartido de CORE](https://github.com/LiquidArtDevelopers/LIQUIDSTACK-CORE/blob/v1.49.0/docs/shared-production-http.md).
+y abrir su WebAdmin, consulta la [guía de acceso compartido de CORE](https://github.com/LiquidArtDevelopers/LIQUIDSTACK-CORE/blob/v1.50.0/docs/shared-production-http.md).
 El acceso compartido viene preparado y desactivado. Mientras no haya hosting,
 trabaja con base, archivos y panel locales. Para la primera publicación,
 sigue la [guía de traslado inicial](.codex/skills/liquidstack-module-operations/references/production-db-media-promotion.md)
@@ -127,12 +127,14 @@ dispongas de ella.
 
 ### Índices de sitemaps, Calendar e idiomas
 
-En una instalación nueva, `App/config/sitemaps.php` activa `/sitemap_index.xml` en la
-compilación. El índice apunta al mapa de rutas estáticas, Blog, Commerce público y
-al XML de Calendar si está habilitado. Los componentes dinámicos reflejan los
-cambios de Admin sin recompilar. No copiar los archivos XML de otro cliente.
-Si el proyecto ya sirve un índice dinámico con la misma URL, conservar su
-controlador y omitir esta configuración de índice físico.
+En instalaciones nuevas, `App/config/sitemaps.php` utiliza `mode => auto`.
+El build publica las páginas en `/sitemap.xml` y anuncia únicamente
+`/sitemap_index.xml` en robots. Con módulos públicos el índice se resuelve
+en PHP y omite las fuentes sin publicaciones. En una web de solo páginas se
+genera en disco. Registrar catálogos en `providers` y antiguos XML en
+`aliases`. Retirar controladores duplicados y verificar el receptor remoto.
+En previos usar `publish => false` y mantener las páginas con noindex.
+Consultar la [guía de CORE](https://github.com/LiquidArtDevelopers/LIQUIDSTACK-CORE/blob/v1.50.0/docs/sitemaps-1.50.md).
 
 Para publicar el mapa de una agenda ya activa, añadir
 `'sitemap_path' => '/calendar-sitemap.xml'` junto a `'public_enabled' => true`
@@ -168,7 +170,7 @@ return [
 ];
 ```
 
-Al compilar con el perfil de producción, comprobar que el índice incluye
+Con eventos públicos, comprobar que el índice incluye
 `/calendar-sitemap.xml` una sola vez. Las fichas publicadas y las categorías
 con actividad se actualizan desde Admin. Para cambiar el prefijo del idioma
 principal y la barra de las páginas, seguir los pasos que figuran a continuación.
@@ -1111,7 +1113,7 @@ disponibles para el tema del consumidor.
 Para actualizar todo el código físico LiquidStack ya seleccionado:
 
 ```powershell
-composer require "liquidstack/core:^1.49.0" --with-all-dependencies
+composer require "liquidstack/core:^1.50.0" --with-all-dependencies
 ```
 
 No hace falta actualizar Blog, WebAdmin o Commerce por separado: comparten la
@@ -1124,7 +1126,7 @@ Para separar la resolución de dependencias de la escritura de ficheros
 gestionados y revisar el lote antes de aplicarlo:
 
 ```powershell
-composer require "liquidstack/core:^1.49.0" --with-all-dependencies `
+composer require "liquidstack/core:^1.50.0" --with-all-dependencies `
     --no-plugins --no-scripts
 composer liquidstack:sync --plan
 composer liquidstack:sync --dry-run --format=json

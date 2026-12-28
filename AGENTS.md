@@ -24,6 +24,11 @@
 
 ## Contenido y despliegue
 
+- Usar el índice automático de CORE. Conservar los orígenes externos y
+  registrar catálogos adicionales en `App/config/sitemaps.php`. Aplicar la
+  guía `liquidstack-github-actions` a la compilación, recepción y verificación
+  de los mapas después del despliegue.
+
 - En cuanto el hosting sea utilizable, usa también desde desarrollo la misma
   DB de producción y la misma biblioteca Media privada y persistente del
   servidor. Conserva el `.env` local privado con perfil de desarrollo.

@@ -37,14 +37,9 @@ final class StarterDistributionContractTest extends TestCase
         self::assertMatchesRegularExpression('/^ES_SIMPLIFICADO=1\r?$/m', $example);
         self::assertMatchesRegularExpression('/^LANG_DEFAULT_PREFIX=1\r?$/m', $example);
         self::assertMatchesRegularExpression('/^URL_TRAILING_SLASH=0\r?$/m', $example);
-        $xml = new DOMDocument();
-        self::assertTrue($xml->load($this->root . '/public/sitemap_index.xml', LIBXML_NONET));
-        $locations = [];
-        foreach ($xml->getElementsByTagName('loc') as $node) {
-            $locations[] = $node->textContent;
-        }
-        self::assertSame(['https://example.com/sitemap.xml', 'https://example.com/blog-sitemap.xml',
-            'https://example.com/commerce-sitemap.xml'], $locations);
+        self::assertSame('auto', $options['mode']);
+        self::assertFileDoesNotExist($this->root . '/public/sitemap_index.xml');
+        self::assertSame(1, substr_count(file_get_contents($this->root . '/public/robots.txt'), 'Sitemap:'));
         self::assertStringContainsString('Sitemap: https://example.com/sitemap_index.xml',
             file_get_contents($this->root . '/public/robots.txt'));
     }
@@ -110,7 +105,7 @@ final class StarterDistributionContractTest extends TestCase
         self::assertSame('*', $composer['require']['ext-dom'] ?? null);
         self::assertSame('*', $composer['require']['ext-pdo_mysql'] ?? null);
         $coreConstraint = $composer['require']['liquidstack/core'] ?? null;
-        self::assertSame('^1.49.0', $coreConstraint);
+        self::assertSame('^1.50.0', $coreConstraint);
         self::assertStringStartsWith('^', $coreConstraint);
         self::assertSame('*', $composer['require']['liquidstack/webadmin'] ?? null);
         self::assertSame('*', $composer['require']['liquidstack/blog'] ?? null);
@@ -242,7 +237,7 @@ final class StarterDistributionContractTest extends TestCase
         $coreVersion = ltrim((string) (
             $packages['liquidstack/core']['version'] ?? ''
         ), 'v');
-        self::assertTrue(version_compare($coreVersion, '1.49.0', '>='));
+        self::assertTrue(version_compare($coreVersion, '1.50.0', '>='));
         self::assertTrue(version_compare($coreVersion, '2.0.0', '<'));
         self::assertMatchesRegularExpression(
             '/^[0-9a-f]{40}$/D',

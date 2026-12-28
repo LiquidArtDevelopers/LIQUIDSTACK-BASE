@@ -88,7 +88,7 @@ RewriteRule ^ index.php [L,QSA]
 # Los documentos de descubrimiento se pueden almacenar, pero
 # deben revalidarse para no heredar la caché general de activos.
 <IfModule mod_expires.c>
-    <FilesMatch "^(?:sitemap\.xml|robots\.txt)$">
+    <FilesMatch "^(?:sitemap(?:_index)?\.xml|robots\.txt)$">
         ExpiresActive Off
     </FilesMatch>
     # PHP/HTML conservan la política de caché de la aplicación.
@@ -98,7 +98,7 @@ RewriteRule ^ index.php [L,QSA]
 </IfModule>
 
 <IfModule mod_headers.c>
-    <FilesMatch "^(?:sitemap\.xml|robots\.txt)$">
+    <FilesMatch "^(?:sitemap(?:_index)?\.xml|robots\.txt)$">
         Header set Cache-Control "public, no-cache, must-revalidate"
         Header unset Expires
     </FilesMatch>
