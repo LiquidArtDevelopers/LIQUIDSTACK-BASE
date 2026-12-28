@@ -5,6 +5,12 @@ fichero. BASE tiene un ciclo SemVer independiente de CORE.
 
 ## [Unreleased]
 
+## [1.14.1] - 2026-12-28
+
+- Las instalaciones nuevas requieren Core 1.50.1 para detectar claves
+  duplicadas de traducción antes de generar los mapas, aceptar índices
+  solo dinámicos y respetar la desactivación de publicación en previos.
+
 ## [1.14.0] - 2026-12-28
 
 - CORE 1.50.0 e índice automático para instalaciones nuevas. Un único anuncio en

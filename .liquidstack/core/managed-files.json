@@ -2403,7 +2403,7 @@
         "App/tools/build-sitemap.php": {
             "source": "stubs/App/tools/build-sitemap.php",
             "fingerprints": [
-                "sha256:596fe63a11d4ab8aeef5c1bc099b3849b61b827a41190230748d998f9a8fc239"
+                "sha256:5d967ca0ef023d65164b4fab0ff9df89092548a3341bab0fa44ee9ec3635980a"
             ],
             "group": null
         },
