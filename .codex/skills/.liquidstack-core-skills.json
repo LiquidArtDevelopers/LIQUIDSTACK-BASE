@@ -2,6 +2,7 @@
     "managed": [
         "dev-stack",
         "liquidstack-content-localization",
+        "liquidstack-cookielad-gtm",
         "liquidstack-deployment",
         "liquidstack-github-actions",
         "liquidstack-module-operations",

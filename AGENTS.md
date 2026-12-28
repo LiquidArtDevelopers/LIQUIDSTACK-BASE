@@ -52,6 +52,7 @@ Las instrucciones operativas viven en `.codex/skills`:
 - `liquidstack-resource-migration`: promoción entre un consumidor y CORE.
 - `liquidstack-deployment`: publicación, mapas, correo de WebAdmin y verificación del entorno.
 - `liquidstack-github-actions`: automatización y comprobación de la revisión desplegada.
+- Usa [`liquidstack-cookielad-gtm`](.codex/skills/liquidstack-cookielad-gtm/SKILL.md) para integrar o auditar CookieLad y Google Tag Manager en páginas públicas. Verifica el consentimiento, los permisos CSP y las solicitudes de medición por separado.
 - `seo-content`: arquitectura y redacción SEO comunes.
 
 Las skills sincronizadas por CORE son la fuente de verdad. Cada proyecto

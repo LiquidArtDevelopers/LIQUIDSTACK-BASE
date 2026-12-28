@@ -5,6 +5,16 @@ fichero. BASE tiene un ciclo SemVer independiente de CORE.
 
 ## [Unreleased]
 
+## [1.12.0] - 2026-12-28
+
+### Añadido
+
+- Adopta CORE 1.48.0 y distribuye la guía `liquidstack-cookielad-gtm` para
+  revisar el consentimiento, la carga de Google Tag Manager y la medición
+  en páginas públicas, incluido Blog. La integración sigue siendo opcional.
+- Comprueba que Composer entrega la guía y los metadatos del agente en BASE
+  y que coinciden con la versión instalada de CORE.
+
 ## [1.11.0] - 2026-12-27
 
 ### Añadido

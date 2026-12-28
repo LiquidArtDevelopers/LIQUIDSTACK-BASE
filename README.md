@@ -46,23 +46,25 @@ repositorio sin copiar código privado de otro cliente.
 - `example_liquidstack_dev.sql`, un snapshot demostrativo de la base modular.
 - Pruebas de contrato propias del starter.
 
-## Adopción de Core 1.46
+## Adopción de CORE 1.48
 
-BASE 1.11.0 requiere CORE 1.46.0 o posterior de la serie 1. Incluye el
-correo corporativo de Liquid Art Developers, la selección y la cesta de
-Commerce, la galería de fotos de `artSlider01`,
+BASE 1.12.0 requiere CORE 1.48.0 o posterior de la serie 1. Composer instala
+la guía de [CookieLad y Google Tag Manager](#cookielad-y-google-tag-manager).
+Cada proyecto decide si activa estos servicios.
+
+BASE incluye el correo corporativo de Liquid Art Developers, la selección
+y la cesta de Commerce, la galería de fotos de `artSlider01`,
 `moduleContactMessage01` y la demostración de `sectionParticles02`. Revisa
 si antes tenías copias experimentales en el proyecto. Compara los cambios
 antes de retirar sus inicializadores. Los sitios que ya usan un formulario
 de contacto conservan el control de su ruta y del envío de correo.
 
 Para consultar desde desarrollo las imágenes de una biblioteca de producción
-y abrir su WebAdmin, consulta la [guía de acceso compartido de CORE](https://github.com/LiquidArtDevelopers/LIQUIDSTACK-CORE/blob/v1.46.0/docs/shared-production-http.md).
+y abrir su WebAdmin, consulta la [guía de acceso compartido de CORE](https://github.com/LiquidArtDevelopers/LIQUIDSTACK-CORE/blob/v1.48.0/docs/shared-production-http.md).
 La función se activa por proyecto y requiere un origen HTTPS fijo. La base
 de datos se configura por separado.
 
-Se mantienen
-las dos nubes de términos editables, rutas de Accounts con barra final
+Se mantienen las dos nubes de términos editables, rutas de Accounts con barra final
 configurable, entrega de imágenes de Commerce y diagnóstico de plantillas
 de WebAdmin. El procesador de imágenes admite AVIF también cuando
 ImageMagick indica HEIC y PHP confirma el formato y las dimensiones.
@@ -983,9 +985,27 @@ Las rutas privadas de los módulos pertenecen a los providers de CORE y no se
 duplican en `App/config/routes/get.php`. Las rutas privadas propias del proyecto
 deben declarar `'sitemap' => false`.
 
-CookieLad permanece desactivado mientras `COOKIE_LAD_KEY` esté vacío. El shell
-de artículo usa los includes globales del proyecto, de modo que navegación,
-footer y consentimiento pueden mantenerse coherentes con el resto de la web.
+## CookieLad y Google Tag Manager
+
+Para configurar o revisar el consentimiento y la medición, sigue
+[`liquidstack-cookielad-gtm`](.codex/skills/liquidstack-cookielad-gtm/SKILL.md).
+Composer distribuye la guía y los metadatos del agente. La instalación deja
+`COOKIE_LAD_KEY` vacío y conserva el proyecto sin un contenedor de Google Tag
+Manager (GTM) preconfigurado. Activar CookieLad permite recoger preferencias.
+Comprueba por separado la carga del contenedor y el envío de eventos.
+
+1. Revisa el encabezado público `App/includes/_globalHead.php` y cualquier
+   cabecera propia. Identifica los scripts existentes antes de añadir la
+   configuración del proyecto. Evita duplicar el contenedor o medir dos veces
+   la misma visita. Mantén fuera de esta integración las pantallas privadas.
+2. En Blog, comprueba el índice y un artículo publicado. Si la respuesta lleva
+   CSP, verifica el nonce de los scripts y los permisos de conexión, imagen y
+   marco en `App/config/modules/blog-public.php`. Autoriza solo los orígenes
+   necesarios para los servicios elegidos.
+3. Prueba en el navegador la portada y las páginas interiores en los idiomas
+   activos. Contrasta las preferencias y las solicitudes de red antes de elegir,
+   al rechazar, al aceptar y al revocar el consentimiento. Si faltan artículos
+   publicados o acceso al contenedor, indica qué parte queda sin comprobar.
 
 ## Commerce: activo por defecto
 
@@ -1081,7 +1101,7 @@ disponibles para el tema del consumidor.
 Para actualizar todo el código físico LiquidStack ya seleccionado:
 
 ```powershell
-composer require "liquidstack/core:^1.46.0" --with-all-dependencies
+composer require "liquidstack/core:^1.48.0" --with-all-dependencies
 ```
 
 No hace falta actualizar Blog, WebAdmin o Commerce por separado: comparten la
@@ -1094,7 +1114,7 @@ Para separar la resolución de dependencias de la escritura de ficheros
 gestionados y revisar el lote antes de aplicarlo:
 
 ```powershell
-composer require "liquidstack/core:^1.46.0" --with-all-dependencies `
+composer require "liquidstack/core:^1.48.0" --with-all-dependencies `
     --no-plugins --no-scripts
 composer liquidstack:sync --plan
 composer liquidstack:sync --dry-run --format=json
